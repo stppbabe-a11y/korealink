@@ -42,13 +42,13 @@ function renderForm({ root }, meetup) {
     coverFile: null, removeCover: false,
   };
 
-  const title = field({ label: t('meet.f.title'), name: 'title', required: true, minlength: 3, maxlength: 80, value: meetup?.title ?? draft?.title ?? '', placeholder: t('meet.f.titlePlaceholder') });
+  const title = field({ label: t('meet.f.title'), name: 'title', required: true, minlength: 1, maxlength: 80, value: meetup?.title ?? draft?.title ?? '', placeholder: t('meet.f.titlePlaceholder') });
   const when = field({ label: t('meet.f.when'), name: 'when', type: 'datetime-local', required: true,
     value: draft?.when && !meetup ? draft.when : toLocalInput(meetup ? new Date(meetup.starts_at) : new Date(soon.setMinutes(0, 0, 0))), min: toLocalInput(new Date()) });
   const capacity = field({ label: t('meet.f.capacity'), name: 'capacity', type: 'number', required: true, min: Math.max(2, meetup?.joined_count ?? 2), max: 20, step: 1, inputmode: 'numeric',
     value: meetup?.capacity ?? draft?.capacity ?? 6, hint: t('meet.f.capacityHint') });
   const cost = field({ label: t('meet.f.cost'), name: 'cost', maxlength: 80, value: meetup?.cost_note ?? draft?.cost ?? '', placeholder: t('meet.f.costPlaceholder') });
-  const desc = field({ label: t('meet.f.desc'), name: 'desc', type: 'textarea', required: true, minlength: 10, maxlength: 1500, rows: 7, value: meetup?.description ?? draft?.desc ?? '', placeholder: t('meet.f.descPlaceholder') });
+  const desc = field({ label: t('meet.f.desc'), name: 'desc', type: 'textarea', required: true, minlength: 1, maxlength: 1500, rows: 7, value: meetup?.description ?? draft?.desc ?? '', placeholder: t('meet.f.descPlaceholder') });
   const err = formError();
 
   // 종류
@@ -155,7 +155,7 @@ function renderForm({ root }, meetup) {
       region: state.region, startsAt: startsAt.toISOString(), place: state.place, capacity: cap, approval: state.approval,
       languages: state.languages, costNote: cost.input.value.trim(),
     };
-    if (values.title.length < 3 || values.description.length < 10) return err.set(t('meet.err.short'));
+    if (values.title.length < 1 || values.description.length < 1) return err.set(t('meet.err.short'));
     try {
       const res = await runBusy(form, async () => {
         if (!editing) return { id: await createMeetup(values, state.coverFile), changed: true };

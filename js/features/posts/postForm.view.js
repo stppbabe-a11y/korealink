@@ -26,14 +26,14 @@ export async function editPostView(ctx) {
 
 function renderForm({ root }, post) {
   const editing = !!post;
-  const title = field({ label: t('post.title'), name: 'title', required: true, minlength: 3, maxlength: 120, value: post?.title ?? '' });
+  const title = field({ label: t('post.title'), name: 'title', required: true, minlength: 1, maxlength: 120, value: post?.title ?? '' });
   const category = field({ label: t('post.category'), name: 'category', type: 'select', value: post?.category ?? 'sightseeing',
     options: CATEGORIES.map((c) => ({ value: c, label: t(`cat.${c}`) })) });
   const region = field({ label: t('region.label'), name: 'region', type: 'select', value: post?.region ?? '', options: [{ value: '', label: t('region.select') }, ...REGION_IDS.map((r) => ({ value: r, label: t(`region.${r}`) }))] });
   let regionTouched = !!post?.region;
   region.input.addEventListener('change', () => { regionTouched = true; });
   const area = field({ label: t('post.area'), name: 'area', maxlength: 60, value: post?.area ?? '', placeholder: t('post.areaPlaceholder') });
-  const body = field({ label: t('post.body'), name: 'body', type: 'textarea', required: true, minlength: 10, maxlength: 5000, rows: 8,
+  const body = field({ label: t('post.body'), name: 'body', type: 'textarea', required: true, minlength: 1, maxlength: 5000, rows: 8,
     value: post?.body ?? '', placeholder: t('post.bodyPlaceholder') });
   const err = formError();
 
@@ -146,7 +146,7 @@ function renderForm({ root }, post) {
       category: category.input.value, region: region.input.value, area: area.input.value.trim(),
       place, rating: rating.get(),
     };
-    if (values.title.length < 3 || values.body.length < 10) return err.set(t('post.tooShort'));
+    if (values.title.length < 1 || values.body.length < 1) return err.set(t('post.tooShort'));
     try {
       const result = await runBusy(form, async () => {
         if (!editing) return { id: await createPost({ ...values, files }), changed: true };

@@ -61,7 +61,7 @@ export default {
   'post.area': 'Area', 'post.areaPlaceholder': 'e.g. Haeundae, Gamcheon, Gwangalli',
   'post.body': 'Description', 'post.bodyPlaceholder': 'What makes this place special? Tips on how to get there, best time to visit…',
   'post.photos': 'Photos', 'post.addPhotos': 'Add', 'post.photoHint': 'Up to {n} photos. Location data is removed automatically.',
-  'post.maxPhotos': 'You can add up to {n} photos.', 'post.tooShort': 'Please write a longer title (3+) and description (10+).',
+  'post.maxPhotos': 'You can add up to {n} photos.', 'post.tooShort': 'Please enter a title and content.',
   'post.publish': 'Publish', 'post.published': 'Posted!', 'post.deleteConfirm': 'Delete this post and its comments? This cannot be undone.',
   'post.notFound': 'This post does not exist or was removed.', 'post.hidden': 'Hidden', 'post.like': 'Like', 'post.comments': 'Comments',
 

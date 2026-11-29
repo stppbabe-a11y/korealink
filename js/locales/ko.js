@@ -61,7 +61,7 @@ export default {
   'post.area': '지역', 'post.areaPlaceholder': '예: 해운대, 감천, 광안리',
   'post.body': '설명', 'post.bodyPlaceholder': '이곳의 매력은 무엇인가요? 가는 방법, 방문하기 좋은 시간 등 팁을 알려 주세요…',
   'post.photos': '사진', 'post.addPhotos': '추가', 'post.photoHint': '최대 {n}장. 촬영 위치 정보는 자동으로 삭제돼요.',
-  'post.maxPhotos': '사진은 최대 {n}장까지 추가할 수 있어요.', 'post.tooShort': '제목은 3자 이상, 설명은 10자 이상 써 주세요.',
+  'post.maxPhotos': '사진은 최대 {n}장까지 추가할 수 있어요.', 'post.tooShort': '제목과 내용을 입력해 주세요.',
   'post.publish': '올리기', 'post.published': '게시되었어요!', 'post.deleteConfirm': '이 글과 댓글을 삭제할까요? 되돌릴 수 없어요.',
   'post.notFound': '존재하지 않거나 삭제된 글이에요.', 'post.hidden': '숨김', 'post.like': '좋아요', 'post.comments': '댓글',
 
