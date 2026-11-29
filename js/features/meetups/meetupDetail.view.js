@@ -1,4 +1,5 @@
 // meetupDetail.view.js | 모임 상세: 일정/장소/참여자/참여 신청/방장 관리/단체 채팅
+import { translateButton } from '../translate/translate.button.js';
 import { h, icon, clear } from '../../core/dom.js';
 import { t, formatDateTime, formatTime, LANGS } from '../../core/i18n.js';
 import { userId, isLoggedIn, isAdmin } from '../../core/store.js';
@@ -195,6 +196,8 @@ export async function meetupDetailView({ root, params }) {
   function paint() {
     stopMap(); stopMap = () => {};
     const mini = h('div', { class: 'map-mini' });
+    const titleEl = h('h1', null, m.title);
+    const descEl = h('p', { class: 'md-desc' }, m.description);
     const langs = (m.languages ?? []).map((c) => LANGS.find((l) => l.code === c)?.label ?? c);
     const crew = joined();
     const my = mine();
@@ -205,7 +208,7 @@ export async function meetupDetailView({ root, params }) {
         m.cover && h('img', { class: 'md-cover', src: imageUrl(m.cover), alt: '', decoding: 'async', onError: (e) => e.target.remove() }),
         h('div', { class: 'md-body stack' },
           h('div', { class: 'mc-badges' }, h('span', { class: 'badge badge-soft' }, `${catEmoji(m.category)} ${t(`meet.cat.${m.category}`)}`), statusBadges({ ...m, my_status: undefined })),
-          h('h1', null, m.title),
+          titleEl,
           profileLink(m.host, avatar(m.host, 40), h('span', { class: 'person-text' }, h('small', { class: 'muted' }, t('meet.hostedBy')), nameWithFlag(m.host))))),
       h('div', { class: 'card stack' },
         h('div', { class: 'md-facts' },
@@ -216,7 +219,7 @@ export async function meetupDetailView({ root, params }) {
           langs.length > 0 && h('div', { class: 'md-fact' }, icon('globe', 20), h('div', null, h('strong', null, langs.join(' · ')))),
           m.cost_note && h('div', { class: 'md-fact' }, icon('star', 20), h('div', null, h('strong', null, m.cost_note)))),
         mini, h('p', { class: 'hint small' }, icon('pin', 12), ' ', t('map.openInHint'))),
-      h('div', { class: 'card stack' }, h('h2', null, t('meet.about')), h('p', { class: 'md-desc' }, m.description)),
+      h('div', { class: 'card stack' }, h('h2', null, t('meet.about')), descEl, translateButton({ kind: 'meetup', id: m.id, title: titleEl, body: descEl })),
       h('div', { class: 'card stack' },
         h('h2', null, t('meet.who', { n: m.joined_count })),
         isLoggedIn()

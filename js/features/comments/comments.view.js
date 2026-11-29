@@ -8,6 +8,7 @@ import { formError, runBusy } from '../../core/form.js';
 import { navigate } from '../../core/router.js';
 import { likeButton } from '../posts/likeButton.js';
 import { openReportDialog } from '../reports/reportDialog.js';
+import { translateButton } from '../translate/translate.button.js';
 import { listComments, addComment, editComment, deleteComment, setCommentLike } from './comments.service.js';
 
 // commentSection(글 id, { onTotal: (개수) => ... })  ->  화면 조각
@@ -56,6 +57,8 @@ export function commentSection(postId, { onTotal } = {}) {
     const meta = h('span', { class: 'muted small' }, timeAgo(c.created_at), c.updated_at !== c.created_at && ` · ${t('common.edited')}`);
 
     actions.append(likeButton({ liked: c.liked, count: c.like_count, size: 16, toggle: (v) => setCommentLike(c.id, v) }));
+    const trBtn = translateButton({ kind: 'comment', id: c.id, body: bodyEl });
+    if (trBtn) actions.append(trBtn);
 
     if (!isReply) {
       actions.append(h('button', { class: 'btn btn-text btn-sm', type: 'button', onClick: () => {

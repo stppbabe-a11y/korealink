@@ -12,6 +12,7 @@ import { mountPlaceMap } from '../map/mapPicker.js';
 import { googleMapsUrl, osmUrl } from '../map/maplib.js';
 import { commentSection } from '../comments/comments.view.js';
 import { openReportDialog } from '../reports/reportDialog.js';
+import { translateButton } from '../translate/translate.button.js';
 
 export async function postDetailView({ root, params }) {
   const post = await getPost(params.id);
@@ -64,6 +65,8 @@ export async function postDetailView({ root, params }) {
     } catch (ex) { toast(friendlyError(ex), 'error'); }
   }
 
+  const titleEl = h('h1', null, post.title);
+  const bodyEl = h('p', { class: 'post-body' }, post.body);
   root.append(
     h('a', { class: 'back-link', href: '#/explore' }, icon('back', 18), t('common.back')),
     h('article', { class: 'card post-detail' },
@@ -73,14 +76,15 @@ export async function postDetailView({ root, params }) {
         post.region && h('span', { class: 'badge badge-soft' }, t(`region.${post.region}`)),
         post.area && h('span', { class: 'badge badge-soft' }, icon('pin', 12), post.area),
         post.is_hidden && h('span', { class: 'badge badge-warn' }, t('post.hidden'))),
-      h('h1', null, post.title),
+      titleEl,
       post.rating && h('div', { class: 'detail-rating' }, stars(post.rating, { size: 20 })),
       h('a', { class: 'author author-lg', href: `#/u/${encodeURIComponent(post.author?.username ?? '')}` },
         avatar(post.author, 40),
         h('span', { class: 'author-text' },
           h('strong', null, nameWithFlag(post.author)),
           h('span', { class: 'muted small' }, `${timeAgo(post.created_at)} · ${formatDate(post.created_at)}`))),
-      h('p', { class: 'post-body' }, post.body),                  // 글자로만 표시. 줄바꿈은 CSS(white-space)로 처리
+      bodyEl,                                                      // 글자로만 표시. 줄바꿈은 CSS(white-space)로 처리
+      translateButton({ kind: 'post', id: post.id, title: titleEl, body: bodyEl }),
       placeBlock,
       actions),
     commentSection(post.id, { onTotal: (n) => { commentCount.textContent = String(n); } }));
