@@ -21,11 +21,11 @@ export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_HGi5ycwyudVncOuVIKULjg_6
 
 // 선택 기능 (Supabase 대시보드에서 Google 로그인을 켠 경우에만 true — README 의 'Google 로그인 켜기' 참고)
 export const FEATURES = {
-  googleLogin: true,
-  kakaoLogin: false,   // Supabase 에서 Kakao 를 켠 뒤 true 로 바꾸세요 (README '소셜 로그인')
+  googleLogin: true,   // (참고) 로그인 화면에는 구글·카카오 버튼이 항상 보입니다. 이 값은 표시 여부와 무관합니다
+  kakaoLogin: true,    // Supabase 에서 Kakao 로그인을 켜 둔 상태
 };
 
 // 푸터(화면 맨 아래)에 보일 연락처/SNS. 비워 두면(빈 글자 '') 그 항목은 화면에 나타나지 않습니다. (가짜 링크를 만들지 않기 위해)
 //   CONTACT_EMAIL 예: 'hello@mydomain.com'      SOCIAL 예: { instagram: 'https://instagram.com/내계정' }
-export const CONTACT_EMAIL = '';
+export const CONTACT_EMAIL = 'stppbabe@gmail.com';
 export const SOCIAL = { instagram: '', youtube: '', x: '', facebook: '' };
