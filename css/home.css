@@ -110,7 +110,7 @@
 @media (min-width: 640px) {
   .mt-grid, .com-grid { grid-template-columns: repeat(2, 1fr); }
   .interest { flex: 1 1 0; min-width: 96px; }
-  .interest-row { overflow: visible; }
+  .interest-row { overflow: visible; flex-wrap: wrap; }
 }
 @media (min-width: 900px) {
   
