@@ -56,6 +56,7 @@ export async function listEvents(lang, region = 'all') {
   let used = want;
   if (!rows.length && want !== 'en') { rows = await query('en', region); used = 'en'; }
   refreshIfStale(want).catch(() => {});
+  if (want !== 'ko') refreshIfStale('ko').catch(() => {});      // 한국어 행사 데이터도 같이 준비 (영문에 홈페이지가 없으면 같은 행사의 한국어 홈페이지로 대신 연결)
   return { rows, lang: used };
 }
 
