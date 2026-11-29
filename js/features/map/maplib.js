@@ -78,6 +78,7 @@ export function mapAppLinks(lat, lng, name = '') {
     { id: 'naver', label: 'Naver Map', url: `https://map.naver.com/v5/search/${q || `${la},${ln}`}?c=${ln},${la},16,0,0,0,dh` },
     { id: 'kakao', label: 'Kakao Map', url: `https://map.kakao.com/link/map/${q || 'Place'},${la},${ln}` },
     { id: 'google', label: 'Google Maps', url: googleMapsUrl(la, ln) },
+    { id: 'osm', label: 'OpenStreetMap', url: osmUrl(la, ln) },
   ];
 }
 export const osmUrl = (lat, lng) => `https://www.openstreetmap.org/?mlat=${Number(lat)}&mlon=${Number(lng)}#map=17/${Number(lat)}/${Number(lng)}`;

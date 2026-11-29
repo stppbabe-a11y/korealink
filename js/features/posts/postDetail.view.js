@@ -9,7 +9,7 @@ import { likeButton } from './likeButton.js';
 import { getPost, likedPostIds, setPostLike, deletePost, imageUrl } from './posts.service.js';
 import { stars } from './rating.js';
 import { mountPlaceMap } from '../map/mapPicker.js';
-import { googleMapsUrl, osmUrl } from '../map/maplib.js';
+import { mapAppLinks } from '../map/maplib.js';
 import { commentSection } from '../comments/comments.view.js';
 import { openReportDialog } from '../reports/reportDialog.js';
 import { translateButton } from '../translate/translate.button.js';
@@ -43,9 +43,8 @@ export async function postDetailView({ root, params }) {
       mountPlaceMap(box, { lat: post.lat, lng: post.lng, interactive: true, zoom: 16 }).then((stop) => { stopMap = stop; });
       return box;
     })(),
-    h('div', { class: 'place-links' },
-      h('a', { class: 'btn btn-soft btn-sm', href: googleMapsUrl(post.lat, post.lng), target: '_blank', rel: 'noopener noreferrer' }, t('map.openGoogle')),
-      h('a', { class: 'btn btn-soft btn-sm', href: osmUrl(post.lat, post.lng), target: '_blank', rel: 'noopener noreferrer' }, t('map.openOsm'))));
+    h('div', { class: 'place-links' }, mapAppLinks(post.lat, post.lng, post.place_name).map((l) =>
+      h('a', { class: 'btn btn-soft btn-sm', href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.label))));
 
   const commentCount = h('span', null, String(post.comment_count));
   const actions = h('div', { class: 'post-actions' },

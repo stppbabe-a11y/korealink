@@ -3,7 +3,7 @@
 //   - 모든 링크는 새 창 + noopener noreferrer 로 열립니다.
 import { h, icon } from '../../core/dom.js';
 import { t, getLang, formatDate } from '../../core/i18n.js';
-import { googleMapsUrl } from '../map/maplib.js';
+import { openMapChooser } from '../map/mapChooser.js';
 import { VISITKOREA, HOTLINE, REGIONS } from './events.data.js';
 import { REGION_IDS } from '../../core/regions.js';
 import { extLink, lazyLink } from '../../core/extLink.js';
@@ -52,7 +52,7 @@ function eventCard(e, lang) {
     h('p', { class: 'muted small' }, icon('calendar', 14), ' ', when),
     e.addr && h('p', { class: 'muted small' }, icon('pin', 14), ' ', e.addr),
     h('div', { class: 'event-links raised' },
-      e.lat != null && e.lng != null && h('a', { class: 'btn btn-soft btn-sm', href: googleMapsUrl(e.lat, e.lng), target: '_blank', rel: 'noopener noreferrer' }, icon('map', 14), t('events.openMap')),
+      e.lat != null && e.lng != null && h('button', { class: 'btn btn-soft btn-sm', type: 'button', onClick: () => openMapChooser({ lat: e.lat, lng: e.lng, name: e.addr || '' }) }, icon('map', 14), t('events.openMap')),
       e.tel && /^[0-9+\-\s()]{5,30}$/.test(e.tel) && h('a', { class: 'btn btn-soft btn-sm', href: `tel:${e.tel.replace(/[^0-9+]/g, '')}` }, icon('phone', 14), e.tel)));
 }
 
