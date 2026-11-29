@@ -42,7 +42,7 @@ export function translateButton({ kind, id, body, title = null }) {
     if (res.status === 'same') { toast(t('translate.same')); btn.remove(); }
     else if (res.status === 'limit') toast(t('translate.limit'), 'error');
     else if (res.status === 'not_configured') toast(t('translate.notReady'), 'error');
-    else toast(t('translate.fail'), 'error');
+    else toast(t('translate.fail') + (res.message ? ` (${res.message})` : ''), 'error');
   });
   return btn;
 }
