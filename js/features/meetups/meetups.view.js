@@ -6,7 +6,7 @@ import { isLoggedIn } from '../../core/store.js';
 import { spinner, emptyState, errorBox } from '../../core/ui.js';
 import { friendlyError } from '../../core/errors.js';
 import { MEETUP_CATEGORIES } from './categories.js';
-import { listMeetups, listMyMeetups } from './meetups.service.js';
+import { listMeetups, listMyMeetups, listRecentEnded } from './meetups.service.js';
 import { meetupCard, isPast } from './meetupCard.js';
 
 const WHEN = ['any', 'today', 'week'];
@@ -28,6 +28,7 @@ export function meetupsView({ root, query }) {
   const filters = h('div', { class: 'stack-sm' }, regionBar.el, h('div', { class: 'filter-row' }, whenSel, langBtn));
   const list = h('div', { class: 'meetup-list', 'aria-live': 'polite' });
   const more = h('div', { class: 'center' });
+  const endedBox = h('section', { class: 'stack ended-box', hidden: true });     // 최근 96시간 안에 끝난 모임 (후기/사진 남기러 오는 곳)
 
   const paintTabs = () => tabs.replaceChildren(
     ...['discover', 'mine'].map((k) => h('button', {
@@ -40,14 +41,14 @@ export function meetupsView({ root, query }) {
       type: 'button', class: `chip${f.category === c.id ? ' active' : ''}`, 'aria-pressed': String(f.category === c.id),
       onClick: () => { f.category = c.id; paintChips(); load(true); },
     }, `${c.emoji} ${t(`meet.cat.${c.id}`)}`)));
-  const paintFilters = () => { chips.hidden = filters.hidden = tab !== 'discover'; };
+  const paintFilters = () => { chips.hidden = filters.hidden = tab !== 'discover'; if (tab !== 'discover') endedBox.hidden = true; };
 
   whenSel.addEventListener('change', () => { f.when = whenSel.value; load(true); });
   langBtn.addEventListener('click', () => { f.mine = !f.mine; langBtn.classList.toggle('active', f.mine); langBtn.setAttribute('aria-pressed', String(f.mine)); load(true); });
 
   async function load(reset) {
     const my = ++seq;
-    if (reset) { page = 0; list.replaceChildren(spinner()); more.replaceChildren(); }
+    if (reset) { page = 0; list.replaceChildren(spinner()); more.replaceChildren(); endedBox.hidden = true; endedBox.replaceChildren(); }
     try {
       if (tab === 'mine') {
         const items = (await listMyMeetups()).sort((a, b) => {
@@ -60,8 +61,16 @@ export function meetupsView({ root, query }) {
           : [emptyState({ iconName: 'users', title: t('meet.noMine'), text: t('meet.noMineText') })]));
         return;
       }
-      const { items, hasMore } = await listMeetups({ category: f.category, region: f.region, when: f.when, lang: f.mine ? getLang() : '', page });
+      const lang = f.mine ? getLang() : '';
+      const [{ items, hasMore }, ended] = await Promise.all([
+        listMeetups({ category: f.category, region: f.region, when: f.when, lang, page }),
+        reset && f.when === 'any' ? listRecentEnded({ category: f.category, region: f.region, lang }).catch(() => []) : Promise.resolve([]),
+      ]);
       if (my !== seq) return;
+      if (ended.length) {
+        endedBox.replaceChildren(h('h2', { class: 'section-title' }, t('meet.recentEnded')), h('p', { class: 'muted small' }, t('meet.recentEndedHint')), ...ended.map(meetupCard));
+        endedBox.hidden = false;
+      }
       if (reset) clear(list);
       if (reset && !items.length) {
         list.replaceChildren(emptyState({ iconName: 'users', title: t('meet.none'), text: t('meet.noneText'),
@@ -79,7 +88,7 @@ export function meetupsView({ root, query }) {
     h('section', { class: 'hero hero-meet' },
       h('h1', null, t('meet.title')), h('p', null, t('meet.subtitle')),
       h('a', { class: 'btn btn-sun hero-cta', href: isLoggedIn() ? '#/meetups/new' : `#/login?next=${encodeURIComponent('#/meetups/new')}` }, icon('plus', 18), t('meet.host'))),
-    tabs, chips, filters, list, more,
+    tabs, chips, filters, list, more, endedBox,
     h('a', { class: 'fab', href: isLoggedIn() ? '#/meetups/new' : `#/login?next=${encodeURIComponent('#/meetups/new')}`, 'aria-label': t('meet.host') }, icon('plus', 26)));
   paintTabs(); paintChips(); paintFilters();
   load(true);

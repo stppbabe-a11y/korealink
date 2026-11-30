@@ -106,12 +106,16 @@ export async function compressSquare(file, { side = 256, quality = 0.82, maxByte
   } finally { bitmap.close?.(); }
 }
 
-// 게시글 사진: 본 사진(긴 변 1280px, 약 600KB 이하) + 목록용 작은 사진(긴 변 480px, 약 60KB 이하)
-export async function compressPostImage(file) {
+// 사진 줄이기 규칙 (저장공간/데이터 비용 절약). 긴 변(dim)과 목표 용량(bytes)을 넘지 않게 줄입니다.
+//   글/모임 사진: 본 사진 긴 변 1080px · 약 350KB 이하 + 목록용 작은 사진 400px · 약 50KB 이하
+//   후기 사진:    본 사진 긴 변  960px · 약 150KB 이하 + 목록용 작은 사진 320px · 약 30KB 이하
+export const PHOTO_POST = { dim: 1080, bytes: 350 * 1024, thumbDim: 400, thumbBytes: 50 * 1024 };
+export const PHOTO_REVIEW = { dim: 960, bytes: 150 * 1024, thumbDim: 320, thumbBytes: 30 * 1024 };
+export async function compressPostImage(file, { dim, bytes, thumbDim, thumbBytes } = PHOTO_POST) {
   const bitmap = await decode(file);
   try {
-    const main = await shrink(bitmap, { maxDim: 1280, quality: 0.78, maxBytes: 600 * 1024 });
-    const thumb = await shrink(bitmap, { maxDim: 480, quality: 0.7, maxBytes: 60 * 1024 });
+    const main = await shrink(bitmap, { maxDim: dim, quality: 0.76, maxBytes: bytes });
+    const thumb = await shrink(bitmap, { maxDim: thumbDim, quality: 0.68, maxBytes: thumbBytes });
     return { main, thumb };
   } finally { bitmap.close?.(); }
 }

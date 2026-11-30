@@ -13,6 +13,7 @@ import { openReportDialog } from '../reports/reportDialog.js';
 import { cacheProfile, profileFor } from '../chat/chat.service.js';
 import * as svc from './meetups.service.js';
 import { catEmoji } from './categories.js';
+import { reviewsSection } from './reviews.view.js';
 import { isPast, isFull, spotsBar, statusBadges } from './meetupCard.js';
 
 const profileLink = (p, ...kids) => h('a', { class: 'person', href: `#/u/${encodeURIComponent(p.username)}` }, ...kids);
@@ -34,6 +35,7 @@ export async function meetupDetailView({ root, params }) {
   let members = [];
   let stopMap = () => {};
   let stopChat = () => {};
+  let rvInst = null;
   let alive = true;
   const page = h('div', { class: 'meetup-detail stack' });
   root.append(page);
@@ -50,6 +52,7 @@ export async function meetupDetailView({ root, params }) {
   const mine = () => members.find((x) => x.user_id === me);
   const joined = () => members.filter((x) => x.status === 'joined');
   const pending = () => members.filter((x) => x.status === 'pending');
+  const my0 = () => members.find((x) => x.user_id === me);
   const over = () => m.is_cancelled || isPast(m);
 
   // ---------------- 참여 / 나가기 ----------------
@@ -195,6 +198,12 @@ export async function meetupDetailView({ root, params }) {
 
   function paint() {
     stopMap(); stopMap = () => {};
+    let rv = null;                                    // 후기 영역은 한 번만 만들어 재사용 (다시 그릴 때마다 서버에서 새로 받지 않음)
+    if (isPast(m) && !m.is_cancelled) {
+      rvInst ??= reviewsSection({ meetup: m, isHost: isHost(), isJoined: false });
+      rvInst.update({ meetup: m, isHost: isHost(), isJoined: my0()?.status === 'joined' });
+      rv = rvInst;
+    }
     const mini = h('div', { class: 'map-mini' });
     const titleEl = h('h1', null, m.title);
     const descEl = h('p', { class: 'md-desc' }, m.description);
@@ -229,6 +238,7 @@ export async function meetupDetailView({ root, params }) {
               isHost() && x.user_id !== me && h('button', { class: 'btn btn-text btn-sm danger', type: 'button', onClick: () => kick(x.user_id) }, t('meet.remove')))))
           : h('p', { class: 'muted' }, t('meet.loginToSee'))),
       actionBar(),
+      rv?.el,
       hostPanel(),
       (my?.status === 'joined' || isHost()) ? chatSection() : (isLoggedIn() && !over() && h('p', { class: 'muted small center' }, icon('lock', 14), ' ', t('meet.chatLocked'))),
       h('section', { class: 'card safety-card stack' }, h('h2', null, icon('shield', 20), ' ', t('meet.safetyTitle')),
@@ -242,5 +252,5 @@ export async function meetupDetailView({ root, params }) {
 
   try { members = isLoggedIn() ? await svc.listMembers(m.id) : []; } catch (ex) { console.warn('[meetup] members failed', ex); }
   paint();
-  return () => { alive = false; stopMap(); stopChat(); };
+  return () => { alive = false; stopMap(); stopChat(); rvInst?.destroy(); };
 }

@@ -8,7 +8,7 @@
 //   - 사진: 새로 고른 사진만 업로드하고, 지운 사진만 저장소에서 삭제합니다.
 import { sb } from '../../core/supabase.js';
 import { userId } from '../../core/store.js';
-import { compressPostImage, extOf, randomId, escapeLike, diff, isEmpty } from '../../core/utils.js';
+import { compressPostImage, PHOTO_POST, extOf, randomId, escapeLike, diff, isEmpty } from '../../core/utils.js';
 import { publicUrl } from '../../core/supabase.js';
 
 export const PAGE_SIZE = 10;
@@ -83,13 +83,13 @@ const NEW_STYLE = /\/n[0-9a-f]{32}\.(webp|jpg)$/;
 export const thumbPath = (path) => (NEW_STYLE.test(path) ? path.replace(/\.(webp|jpg)$/, '_t.$1') : path);
 export const imageUrl = (path, { thumb = false } = {}) => publicUrl(BUCKET, thumb ? thumbPath(path) : path);
 
-async function uploadImages(files) {
+async function uploadImages(files, preset = PHOTO_POST) {
   const uid = userId();
   const uploaded = [];
   const putAll = [];
   try {
     for (const file of files) {
-      const { main, thumb } = await compressPostImage(file);
+      const { main, thumb } = await compressPostImage(file, preset);
       const ext = extOf(main);
       const base = `${uid}/n${randomId()}`;
       const path = `${base}.${ext}`;

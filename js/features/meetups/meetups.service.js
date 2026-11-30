@@ -30,6 +30,21 @@ export async function listMeetups({ category = '', region = '', when = 'any', la
   return { items: data.slice(0, PAGE), hasMore: data.length > PAGE };
 }
 
+// 최근 96시간 안에 끝난 모임 (취소된 모임 제외). "목록에서 종료 후에도 잠깐 보여 주기" 용: 후기/사진을 남기러 올 수 있게
+export const ENDED_KEEP_HOURS = 96;
+export async function listRecentEnded({ category = '', region = '', lang = '' } = {}) {
+  const now = Date.now();
+  let q = sb.from('meetups').select(LIST_COLS).eq('is_cancelled', false)
+    .lte('starts_at', new Date(now).toISOString())
+    .gte('starts_at', new Date(now - ENDED_KEEP_HOURS * 3600 * 1000).toISOString());
+  if (category) q = q.eq('category', category);
+  if (region) q = q.eq('region', region);
+  if (lang) q = q.contains('languages', [lang]);
+  const { data, error } = await q.order('starts_at', { ascending: false }).limit(PAGE);
+  if (error) throw error;
+  return data ?? [];
+}
+
 // 내가 방장이거나 참여/신청한 모임
 export async function listMyMeetups() {
   const uid = userId();
