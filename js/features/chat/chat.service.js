@@ -6,7 +6,7 @@ import { t } from '../../core/i18n.js';
 import { removeImages, uploadImages } from '../posts/posts.service.js';
 
 export const PAGE = 40;
-const AUTHOR = 'author:profiles!chat_messages_author_id_fkey(id,username,display_name,avatar_cfg,country)';
+const AUTHOR = 'author:profiles!chat_messages_author_id_fkey(id,username,display_name,avatar_path,country)';
 const COLS = `id,room_id,author_id,body,image,lat,lng,place_name,created_at,edited_at,${AUTHOR}`;
 
 export async function listRooms() {
@@ -80,7 +80,7 @@ const profileCache = new Map();
 export function cacheProfile(p) { if (p?.id) profileCache.set(p.id, p); }
 export async function profileFor(id) {
   if (profileCache.has(id)) return profileCache.get(id);
-  const { data } = await sb.from('profiles').select('id,username,display_name,avatar_cfg,country').eq('id', id).maybeSingle();
+  const { data } = await sb.from('profiles').select('id,username,display_name,avatar_path,country').eq('id', id).maybeSingle();
   if (data) profileCache.set(id, data);
   return data;
 }

@@ -7,7 +7,7 @@ import { diff, isEmpty } from '../../core/utils.js';
 import { uploadImages, removeImages } from '../posts/posts.service.js';
 
 export const PAGE = 12;
-const HOST = 'host:profiles!meetups_host_fkey(id,username,display_name,avatar_cfg,country)';
+const HOST = 'host:profiles!meetups_host_fkey(id,username,display_name,avatar_path,country)';
 const LIST_COLS = `id,host_id,title,category,region,starts_at,place_name,capacity,joined_count,approval,languages,cost_note,cover,is_cancelled,${HOST}`;
 const COLS = `${LIST_COLS},description,lat,lng,created_at,updated_at`;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -47,7 +47,7 @@ export async function getMeetup(id) {
   return data;
 }
 
-const USER = 'user:profiles!meetup_members_user_id_fkey(id,username,display_name,avatar_cfg,country)';
+const USER = 'user:profiles!meetup_members_user_id_fkey(id,username,display_name,avatar_path,country)';
 export async function listMembers(meetupId) {
   const { data, error } = await sb.from('meetup_members')
     .select(`user_id,status,note,created_at,${USER}`).eq('meetup_id', meetupId).order('created_at', { ascending: true }).limit(60);
@@ -112,7 +112,7 @@ export async function deleteMeetup(m) {
 }
 
 // ---- 단체 채팅 (참여 확정자만 읽고 쓸 수 있음: 서버 규칙) ----
-const MSG_COLS = 'id,meetup_id,author_id,body,created_at,author:profiles!meetup_messages_author_id_fkey(id,username,display_name,avatar_cfg,country)';
+const MSG_COLS = 'id,meetup_id,author_id,body,created_at,author:profiles!meetup_messages_author_id_fkey(id,username,display_name,avatar_path,country)';
 export async function listMessages(meetupId) {
   const { data, error } = await sb.from('meetup_messages').select(MSG_COLS).eq('meetup_id', meetupId).order('id', { ascending: false }).limit(60);
   if (error) throw error;

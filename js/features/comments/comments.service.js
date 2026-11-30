@@ -4,7 +4,7 @@ import { sb } from '../../core/supabase.js';
 import { userId } from '../../core/store.js';
 import { likedIds } from '../posts/posts.service.js';
 
-const AUTHOR = 'author:profiles!comments_author_id_fkey(id,username,display_name,avatar_cfg,country)';
+const AUTHOR = 'author:profiles!comments_author_id_fkey(id,username,display_name,avatar_path,country)';
 const COLS = `id,post_id,parent_id,author_id,body,like_count,is_hidden,created_at,updated_at,${AUTHOR}`;
 
 // 한 글의 댓글을 모두 불러와 "댓글 + 대댓글 묶음" 구조로 만들어 줌

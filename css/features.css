@@ -395,25 +395,7 @@
 .attach-menu[hidden] { display: none; }
 .attach-item { flex-direction: row; justify-content: flex-start; min-height: 48px; }
 
-/* ---- 아바타 꾸미기 ---- */
-.ave-layout { display: grid; gap: 1rem; grid-template-columns: 1fr; }
-.ave-side { display: grid; gap: .75rem; justify-items: center; align-content: start; }
-.ave-stage { width: min(220px, 60vw); aspect-ratio: 200 / 270; border-radius: 26px; background: linear-gradient(160deg, #f3ebff, #ffeef3); border: 1px solid var(--border); padding: .5rem; }
-.ave-stage svg { width: 100%; height: 100%; display: block; }
-.ave-rows { display: grid; gap: .9rem; }
-.ave-row-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-.ave-row-head h3 { margin: 0; font-size: 1rem; }
-.ave-opts, .ave-toggles { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .35rem; }
-.ave-opt { position: relative; width: 54px; height: 54px; padding: 3px; border-radius: 16px; border: 2px solid var(--border); background: #fff; cursor: pointer; display: grid; place-items: center; }
-.ave-opt svg { width: 100%; height: 100%; display: block; }
-.ave-opt.active { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
-.ave-opt:disabled { opacity: .55; cursor: not-allowed; }
-.ave-opt.is-color { width: 38px; height: 38px; border-radius: 50%; padding: 4px; }
-.ave-swatch { display: block; width: 100%; height: 100%; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
-.ave-lock { position: absolute; right: -4px; bottom: -4px; font-size: .8rem; }
-.ave-dice span { margin-left: .3rem; }
-.ave-actions { margin-top: 1rem; }
-@media (min-width: 700px) { .ave-layout { grid-template-columns: 240px 1fr; } .ave-side { position: sticky; top: 76px; } }
+/* ---- 칩 / 기타 ---- */
 .chip-star { border-color: #f2b300; background: #fff8e0; font-weight: 800; }
 .chip-star.active { background: #ffe9a8; border-color: #e0a100; color: var(--text); }
 .event-card.is-mine { box-shadow: 0 0 0 2px #f2b300; }
@@ -426,8 +408,7 @@
 .points-note { margin: 0 0 .5rem; font-weight: 700; color: var(--primary); }
 .points-note.bad { color: #c0392b; }
 .point-pop { text-align: center; position: relative; overflow: hidden; padding-top: 1rem; }
-.point-avatar { width: 150px; height: 150px; margin: 0 auto .5rem; border-radius: 50%; background: linear-gradient(160deg, #f3ebff, #ffeef3); border: 3px solid var(--primary); animation: pop-bounce .7s ease; overflow: hidden; }
-.point-avatar svg { width: 100%; height: 100%; display: block; }
+.point-avatar { width: 150px; height: 150px; margin: 0 auto .5rem; border-radius: 50%; background: linear-gradient(160deg, #f3ebff, #ffeef3); border: 3px solid var(--primary); animation: pop-bounce .7s ease; overflow: hidden; display: grid; place-items: center; font-size: 4.2rem; }
 .point-gain { font: 800 2.6rem var(--font-head); margin: .2rem 0; color: var(--primary); }
 .point-pop.is-big .point-gain { color: #e0475f; font-size: 3.2rem; }
 .point-pop.is-jackpot .point-avatar { border-color: #f2b300; box-shadow: 0 0 0 6px #ffe9a8; }

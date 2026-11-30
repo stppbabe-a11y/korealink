@@ -16,7 +16,6 @@ export function friendlyError(err) {
   if (/image_type/.test(msg)) return t('err.imageType');
   if (/image_decode/.test(msg)) return t('err.imageDecode');
   if (/provider is not enabled|Unsupported provider/i.test(msg)) return t('auth.googleNotReady');
-  if (/not_enough_points/.test(msg)) return t('avatar.notEnough');
   if (/guest_not_allowed/.test(msg)) return t('points.guestNo');
   if (/room_closed/.test(msg)) return t('err.roomClosed');
   if (code === '23505' || /duplicate key/i.test(msg)) return t('err.duplicate');

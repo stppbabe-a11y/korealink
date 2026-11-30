@@ -92,8 +92,15 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--s
 .empty-error { color: var(--bad); }
 
 /* ---- 아바타 / 작성자 ---- */
-.avatar { --size: 40px; position: relative; display: inline-grid; place-items: center; flex: none; width: var(--size); height: var(--size); border-radius: 50%; overflow: hidden; background: linear-gradient(160deg, #f3ebff, #ffeef3); border: 1px solid var(--border); }
-.avatar svg { width: 100%; height: 100%; display: block; }
+.avatar { --size: 40px; position: relative; display: inline-grid; place-items: center; flex: none; width: var(--size); height: var(--size); border-radius: 50%; overflow: hidden; border: 1px solid var(--border); background: var(--avatar-bg, #efe9ff); color: var(--avatar-ink, #5b3fd0); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; }   /* 눌러도 확대/미리보기 없음 */
+.avatar-initial { font-weight: 800; font-size: calc(var(--size) * .46); line-height: 1; }
+.avatar-tint-0 { --avatar-bg: #efe9ff; --avatar-ink: #5b3fd0; }
+.avatar-tint-1 { --avatar-bg: #ffe9ef; --avatar-ink: #c2335d; }
+.avatar-tint-2 { --avatar-bg: #e3f6ec; --avatar-ink: #1f7a4d; }
+.avatar-tint-3 { --avatar-bg: #e4f0ff; --avatar-ink: #1f5fb8; }
+.avatar-tint-4 { --avatar-bg: #fff1dc; --avatar-ink: #a65a00; }
+.avatar-tint-5 { --avatar-bg: #e2f6f7; --avatar-ink: #12767d; }
 .author { display: inline-flex; align-items: center; gap: .45rem; color: var(--text); font-weight: 600; font-size: .9rem; }
 .author:hover { text-decoration: none; color: var(--primary); }
 .field .label { font-weight: 700; font-size: .9rem; }

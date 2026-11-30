@@ -81,6 +81,31 @@ export async function compressImage(file, { maxDim = 256, quality = 0.8, maxByte
   try { return await shrink(bitmap, { maxDim, quality, maxBytes }); } finally { bitmap.close?.(); }
 }
 
+// 프로필 사진: 가운데를 정사각형으로 잘라 256px(최대) / 약 60KB 이하로 줄임. 촬영 위치 등 EXIF 는 다시 그리면서 사라집니다.
+export async function compressSquare(file, { side = 256, quality = 0.82, maxBytes = 60 * 1024 } = {}) {
+  const bitmap = await decode(file);
+  try {
+    const s = Math.min(bitmap.width, bitmap.height);
+    const sx = (bitmap.width - s) / 2;
+    const sy = (bitmap.height - s) / 2;
+    let dim = Math.min(side, s);
+    let q = quality;
+    let blob;
+    for (let guard = 0; guard < 8; guard += 1) {
+      const canvas = document.createElement('canvas');
+      canvas.width = dim; canvas.height = dim;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, dim, dim);
+      ctx.drawImage(bitmap, sx, sy, s, s, 0, 0, dim, dim);
+      blob = await encode(canvas, q);
+      if (blob.size <= maxBytes) break;
+      if (q > 0.5) q -= 0.1; else dim = Math.max(64, Math.round(dim * 0.8));
+    }
+    return blob;
+  } finally { bitmap.close?.(); }
+}
+
 // 게시글 사진: 본 사진(긴 변 1280px, 약 600KB 이하) + 목록용 작은 사진(긴 변 480px, 약 60KB 이하)
 export async function compressPostImage(file) {
   const bitmap = await decode(file);

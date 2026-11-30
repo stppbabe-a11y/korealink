@@ -3,7 +3,6 @@ import { h, icon } from './dom.js';
 import { t } from './i18n.js';
 import { publicUrl } from './supabase.js';
 import { countryName } from './countries.js';
-import { avatarSvg } from '../features/avatar/avatar.render.js';
 
 // ---- 잠깐 떴다 사라지는 알림 ------------------------------------------------
 export function toast(message, type = 'info') {
@@ -63,11 +62,29 @@ export function errorBox(message, onRetry) {
     onRetry && h('button', { class: 'btn btn-soft', onClick: onRetry }, t('common.retry')));
 }
 
-// ---- 아바타 (사진 대신 직접 꾸민 캐릭터. 안 꾸민 회원은 이름으로 정해지는 기본 캐릭터) ----------
+// ---- 프로필 사진 (작은 동그라미). 사진이 없으면 이름 첫 글자를 보여 줍니다 ----------------
+//   눌러도 확대되지 않습니다: 그냥 그림일 뿐 클릭 동작이 없고, 길게 눌러 미리보기/끌어서 저장도 막아 둡니다(CSS .avatar).
+const AVATAR_TINTS = 6;
+function avatarInitial(profile) {
+  const name = String(profile?.display_name || profile?.username || '?').trim();
+  return [...name][0]?.toUpperCase() ?? '?';
+}
+function avatarTint(profile) {
+  const seed = String(profile?.id || profile?.username || profile?.display_name || '?');
+  let n = 0;
+  for (let i = 0; i < seed.length; i += 1) n = (n * 31 + seed.charCodeAt(i)) >>> 0;
+  return n % AVATAR_TINTS;
+}
 export function avatar(profile, size = 40) {
-  const wrap = h('span', { class: 'avatar', 'aria-hidden': 'true' });
+  const wrap = h('span', { class: `avatar avatar-tint-${avatarTint(profile)}`, 'aria-hidden': 'true' });
   wrap.style.setProperty('--size', `${size}px`);
-  wrap.append(avatarSvg(profile?.avatar_cfg, { seed: profile?.id || profile?.username || profile?.display_name || '?' }));
+  const initial = () => wrap.replaceChildren(h('span', { class: 'avatar-initial' }, avatarInitial(profile)));
+  const src = profile?.avatar_path ? publicUrl('avatars', profile.avatar_path) : '';
+  if (!src) { initial(); return wrap; }
+  const img = h('img', { src, alt: '', width: size, height: size, loading: 'lazy', decoding: 'async' });
+  img.draggable = false;                                   // 끌어서 저장/확대 미리보기 방지
+  img.addEventListener('error', initial);
+  wrap.append(img);
   return wrap;
 }
 

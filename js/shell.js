@@ -59,7 +59,7 @@ export function mountShell(headerEl, navEl, footerEl) {
           isLoggedIn() && h('a', { class: 'header-icon header-bell', href: '#/notifications', 'aria-label': t('notif.title') }, icon('bell', 20),
             notifState.unread > 0 && h('span', { class: 'bell-badge' }, notifState.unread > 9 ? '9+' : String(notifState.unread))),
           isLoggedIn()
-            ? h('a', { class: 'header-avatar', href: '#/profile', 'aria-label': t('nav.mypage') }, avatar(state.profile, 36))
+            ? h('a', { class: 'header-avatar', href: '#/profile', 'aria-label': t('nav.mypage') }, avatar(state.profile, 30))
             : h('a', { class: 'btn btn-primary btn-sm signin-btn', href: '#/login' }, icon('user', 16), t('auth.login')))));
 
     navEl.replaceChildren(...BOTTOM.map((it) => link(it, 22, active)));

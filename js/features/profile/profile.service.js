@@ -2,10 +2,10 @@
 //   수정할 때 "바뀐 칸만" 서버로 보냅니다. (소개글만 고치면 소개글 한 칸만 저장)
 import { sb } from '../../core/supabase.js';
 import { state, userId } from '../../core/store.js';
-import { diff, isEmpty, escapeLike } from '../../core/utils.js';
+import { diff, isEmpty, escapeLike, compressSquare, extOf, randomId } from '../../core/utils.js';
 
 // 다른 사람에게 보이는 프로필 칸. 값은 서버가 "공개로 정한 것만" 채워 두므로 비공개 칸은 비어 있습니다.
-const PUBLIC_COLS = 'id,username,display_name,avatar_cfg,bio,country,residence_region,gender,birth_year,interests,created_at';
+const PUBLIC_COLS = 'id,username,display_name,avatar_path,bio,country,residence_region,gender,birth_year,interests,created_at';
 
 // 내 프로필 수정은 두 곳으로 나뉩니다 (바뀐 칸만 보냅니다)
 //   profiles        : 닉네임, 언어 (항상 공개/내 설정)
@@ -65,20 +65,41 @@ export async function deleteMyAccount() {
   await sb.auth.signOut({ scope: 'local' });
 }
 
-// ---- 포인트 / 출석체크 / 아바타 저장 (모두 서버 함수가 처리: 추첨과 차감은 앱에서 조작할 수 없습니다) ----
+// ---- 포인트 / 출석체크 (서버 함수가 처리: 추첨은 앱에서 조작할 수 없습니다) ----
 export async function getPoints() {
   const { data, error } = await sb.rpc('my_points');
   if (error) throw error;
-  return data ?? { points: 0, checked_in_today: false, avatar_cost: 10 };
+  return data ?? { points: 0, checked_in_today: false };
 }
 export async function checkIn() {
   const { data, error } = await sb.rpc('daily_checkin');
   if (error) throw error;
   return data;
 }
-export async function saveAvatar(cfg) {
-  const { data, error } = await sb.rpc('save_avatar', { p_cfg: cfg });
+
+// ---- 프로필 사진 (avatars 저장소의 내 폴더. 서버 규칙: 내 폴더에만 올릴 수 있고, DB 에는 경로만 저장) ----
+const PHOTO_BUCKET = 'avatars';
+async function dropPhotoFile(path) {
+  if (!path) return;
+  try { await sb.storage.from(PHOTO_BUCKET).remove([path]); } catch (e) { console.warn('[profile] old photo cleanup failed', e); }
+}
+export async function setMyPhoto(file) {
+  const uid = userId();
+  const blob = await compressSquare(file);                  // 가운데 정사각형 + 작게 + 위치정보 제거
+  const path = `${uid}/p${randomId()}.${extOf(blob)}`;
+  const up = await sb.storage.from(PHOTO_BUCKET).upload(path, blob, { contentType: blob.type, upsert: false, cacheControl: '31536000' });
+  if (up.error) throw up.error;
+  const old = state.profile?.avatar_path;
+  const { error } = await sb.from('profiles').update({ avatar_path: path }).eq('id', uid);   // 바뀐 칸(사진 경로) 하나만 저장
+  if (error) { await dropPhotoFile(path); throw error; }
+  state.profile = { ...state.profile, avatar_path: path };
+  await dropPhotoFile(old);
+}
+export async function removeMyPhoto() {
+  const old = state.profile?.avatar_path;
+  if (!old) return;
+  const { error } = await sb.from('profiles').update({ avatar_path: null }).eq('id', userId());
   if (error) throw error;
-  state.profile = { ...state.profile, avatar_cfg: cfg };
-  return data;
+  state.profile = { ...state.profile, avatar_path: null };
+  await dropPhotoFile(old);
 }

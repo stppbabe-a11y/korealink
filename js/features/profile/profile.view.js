@@ -2,7 +2,7 @@
 import { legalLinks } from '../legal/legalLinks.js';
 import { h, icon } from '../../core/dom.js';
 import { t, formatDate, LANGS, getLang, setLang } from '../../core/i18n.js';
-import { state, isAdmin, userId } from '../../core/store.js';
+import { state, isAdmin, userId, emit } from '../../core/store.js';
 import { field, formError, runBusy } from '../../core/form.js';
 import { avatar, displayName, flagBadge, flagImg, toast, confirmDialog, errorBox } from '../../core/ui.js';
 import { friendlyError } from '../../core/errors.js';
@@ -12,7 +12,6 @@ import { signOut, USERNAME_RE } from '../auth/auth.service.js';
 import { postFeed } from '../posts/postFeed.js';
 import * as svc from './profile.service.js';
 import { interestChips, interestPicker } from './interests.js';
-import { avatarEditor } from '../avatar/avatar.editor.js';
 import { pointsPanel } from '../points/points.js';
 import { REGION_IDS } from '../../core/regions.js';
 
@@ -64,30 +63,31 @@ export function myProfileView({ root }) {
 
   const header = h('div', { class: 'card profile-head' });
   const avatarSlot = h('div', { class: 'avatar-slot' });
-  const editorSlot = h('div', { class: 'ave-slot' });
-
-  function closeEditor() { editorSlot.replaceChildren(); }
   const pts = pointsPanel();
-  async function openEditor() {
-    const info = await pts.refresh();
-    const ed = avatarEditor({
-      current: state.profile.avatar_cfg, seed: state.profile.id, points: info.points, cost: info.avatar_cost,
-      onCancel: closeEditor,
-      onSave: async (cfgStr) => {
-        try {
-          await svc.saveAvatar(cfgStr);
-          paintHeader(); closeEditor(); pts.refresh();
-          toast(t('common.saved'), 'success');
-        } catch (ex) { toast(friendlyError(ex), 'error'); }
-      },
-    });
-    editorSlot.replaceChildren(ed.root);
-    ed.root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  // ---- 프로필 사진: 고르면 바로 작게 줄여서 올립니다 (눌러도 확대되지 않는 작은 사진) ----
+  const picker = h('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp,image/heic,image/heif', hidden: true, 'aria-hidden': 'true', tabindex: -1 });
+  const photoBtn = h('button', { class: 'btn btn-soft btn-sm', type: 'button', onClick: () => picker.click() }, icon('user', 16), t('profile.photo.change'));
+  async function changePhoto(file) {
+    photoBtn.disabled = true;
+    try {
+      await svc.setMyPhoto(file);
+      emit('auth');                                    // 맨 위 메뉴의 내 사진도 바로 바뀜
+      paintHeader();
+      toast(t('common.saved'), 'success');
+    } catch (ex) { toast(friendlyError(ex), 'error'); }
+    photoBtn.disabled = false;
+  }
+  picker.addEventListener('change', () => { const f = picker.files?.[0]; picker.value = ''; if (f) changePhoto(f); });
+  async function removePhoto() {
+    if (!(await confirmDialog(t('profile.photo.removeConfirm'), { title: t('profile.photo.remove'), danger: true }))) return;
+    try { await svc.removeMyPhoto(); emit('auth'); paintHeader(); toast(t('common.saved'), 'success'); }
+    catch (ex) { toast(friendlyError(ex), 'error'); }
   }
 
   function paintHeader() {
     const p = state.profile;
-    avatarSlot.replaceChildren(avatar(p, 88));
+    avatarSlot.replaceChildren(avatar(p, 64));
     header.replaceChildren(
       avatarSlot,
       h('div', { class: 'profile-info' },
@@ -98,7 +98,9 @@ export function myProfileView({ root }) {
         detailList(p, { mine: true }),
         h('p', { class: 'muted small' }, t('profile.joined', { date: formatDate(p.created_at) })),
         h('div', { class: 'actions wrap' },
-          h('button', { class: 'btn btn-soft btn-sm', type: 'button', onClick: openEditor }, icon('user', 16), t('avatar.edit')),
+          photoBtn,
+          p.avatar_path && h('button', { class: 'btn btn-text btn-sm', type: 'button', onClick: removePhoto }, t('profile.photo.remove')),
+          picker,
           h('a', { class: 'btn btn-text btn-sm', href: `#/u/${encodeURIComponent(p.username)}` }, icon('user', 16), t('profile.viewPublic')))));
   }
 
@@ -168,7 +170,7 @@ export function myProfileView({ root }) {
 
   const feed = postFeed({ authorId: me.id, emptyText: t('profile.noPostsMine') });
   paintHeader();
-  root.append(header, pts.el, editorSlot, form, h('h2', { class: 'section-title' }, t('profile.myPosts')), feed.el, account);
+  root.append(header, pts.el, form, h('h2', { class: 'section-title' }, t('profile.myPosts')), feed.el, account);
   return () => feed.destroy();
 }
 
@@ -183,7 +185,7 @@ export async function userProfileView({ root, params }) {
   root.append(
     h('button', { class: 'back-link btn btn-text', type: 'button', onClick: () => history.back() }, icon('back', 18), t('common.back')),
     h('div', { class: 'card profile-head' },
-      avatar(p, 88),
+      avatar(p, 64),
       h('div', { class: 'profile-info' },
         h('h1', null, displayName(full), flagBadge(full.country)),
         h('p', { class: 'muted' }, `@${p.username}`),

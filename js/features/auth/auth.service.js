@@ -45,7 +45,7 @@ export async function loadMyProfile() {
   // 안전장치: my_profile 을 못 쓰는 경우(006 미적용 등)에도 로그인/채팅이 막히지 않도록 공개 프로필만이라도 불러옴
   console.warn('[auth] my_profile failed, falling back', error);
   const uid = state.session?.user?.id;
-  const { data: pub, error: e2 } = await sb.from('profiles').select('id,username,display_name,avatar_cfg,bio,country,language,role,is_banned,created_at').eq('id', uid).maybeSingle();
+  const { data: pub, error: e2 } = await sb.from('profiles').select('id,username,display_name,avatar_path,bio,country,language,role,is_banned,created_at').eq('id', uid).maybeSingle();
   if (e2) throw e2;
   state.profile = pub ?? null;
   return state.profile;

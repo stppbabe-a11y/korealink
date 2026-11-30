@@ -15,7 +15,7 @@ export const PAGE_SIZE = 10;
 export const MAX_IMAGES = 6;
 export const BUCKET = 'post-images';
 
-const AUTHOR = 'author:profiles!posts_author_id_fkey(id,username,display_name,avatar_cfg,country)';
+const AUTHOR = 'author:profiles!posts_author_id_fkey(id,username,display_name,avatar_path,country)';
 // 데이터 절약: 목록에는 글 전체(body, 최대 5000자) 대신 서버가 만든 앞 140자(summary)만 받습니다.
 const PLACE = 'place_name,lat,lng,rating';
 const LIST_COLS = `id,author_id,title,summary,category,area,region,images,like_count,comment_count,is_hidden,created_at,${PLACE},${AUTHOR}`;
