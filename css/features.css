@@ -452,3 +452,7 @@ a.is-loading { opacity: .55; cursor: progress; }
 .rv-photo { padding: 0; border: 0; background: var(--surface-2); border-radius: var(--radius-sm); overflow: hidden; aspect-ratio: 1; cursor: zoom-in; }
 .rv-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rv-form textarea { width: 100%; }
+
+/* 모임 장소: 누르면 지도 앱 선택창 */
+.place-link { display: inline-flex; align-items: center; gap: .35rem; padding: 0; border: 0; background: none; color: var(--primary); font: inherit; font-weight: 800; text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.place-link:hover { color: var(--primary-dark, var(--primary)); }

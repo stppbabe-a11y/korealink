@@ -1,5 +1,5 @@
 // meetupForm.view.js | 모임 만들기 / 고치기
-import { regionOptions, guessRegion } from '../../core/regions.js';
+import { regionOptions, guessRegionFromText } from '../../core/regions.js';
 import { h, icon, clear } from '../../core/dom.js';
 import { t, LANGS } from '../../core/i18n.js';
 import { field, formError, runBusy } from '../../core/form.js';
@@ -8,7 +8,6 @@ import { friendlyError } from '../../core/errors.js';
 import { navigate } from '../../core/router.js';
 import { userId } from '../../core/store.js';
 import { imageUrl, validateImageFiles } from '../posts/posts.service.js';
-import { openMapPicker, mountPlaceMap } from '../map/mapPicker.js';
 import { MEETUP_CATEGORIES, MAX_LANGS } from './categories.js';
 import { getMeetup, createMeetup, updateMeetup } from './meetups.service.js';
 
@@ -76,28 +75,18 @@ function renderForm({ root }, meetup) {
   const approvalRow = h('label', { class: 'switch-row' }, approvalCb,
     h('span', null, h('strong', null, t('meet.f.approval')), h('small', { class: 'muted' }, t('meet.f.approvalHint'))));
 
-  // 장소
-  let stopMap = () => {};
-  const placeBox = h('div', { class: 'place-card' });
-  async function paintPlace() {
-    stopMap(); stopMap = () => {}; clear(placeBox);
-    if (!state.place) {
-      placeBox.append(h('button', { class: 'btn btn-soft place-pick', type: 'button', onClick: pick }, icon('pin', 18), t('meet.f.pickPlace')));
-      return;
-    }
-    const mini = h('div', { class: 'map-mini' });
-    placeBox.append(
-      h('div', { class: 'place-head' }, icon('pin', 18), h('strong', null, state.place.place_name || t('map.unnamed')), h('span', { class: 'spacer' }),
-        h('button', { class: 'btn btn-text btn-sm', type: 'button', onClick: pick }, t('map.change'))), mini);
-    stopMap = await mountPlaceMap(mini, { lat: state.place.lat, lng: state.place.lng });
-  }
-  async function pick() {
-    const c = await openMapPicker(state.place);
-    if (!c) return;
-    state.place = c; paintPlace();
-    const g = guessRegion(c.lat, c.lng);
-    if (g && !state.regionTouched) { state.region = g; regionSel.value = g; }   // 지도에서 고른 장소로 지역 추천
-  }
+  // 장소: 이름이나 주소를 글자로 적기만 합니다. (모임 화면에서 누르면 네이버/카카오/구글 지도로 검색해 열림 = 무료)
+  const place = field({ label: '', name: 'place', required: true, minlength: 1, maxlength: 150, value: state.place?.place_name ?? '', placeholder: t('meet.f.placePlaceholder') });
+  place.input.addEventListener('input', () => {
+    const g = guessRegionFromText(place.input.value);
+    if (g && !state.regionTouched) { state.region = g; regionSel.value = g; }    // 주소에 시·도 이름이 있으면 지역 추천
+  });
+  // 글자를 바꾸지 않았다면 기존 좌표는 유지, 바꿨다면 좌표는 비움(글자 검색으로 열림)
+  const readPlace = () => {
+    const name = place.input.value.trim();
+    const same = state.place && state.place.place_name === name;
+    return { place_name: name, lat: same ? (state.place.lat ?? null) : null, lng: same ? (state.place.lng ?? null) : null };
+  };
 
   // 대표 사진 (한 장)
   const picker = h('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp,image/heic,image/heif', hidden: true });
@@ -128,7 +117,7 @@ function renderForm({ root }, meetup) {
     h('h1', null, editing ? t('meet.editTitle') : t('meet.newTitle')),
     block(t('meet.category'), false, catBox),
     title.root, when.root,
-    block(t('meet.f.place'), false, placeBox, h('p', { class: 'hint' }, t('meet.f.placeHint'))),
+    block(t('meet.f.place'), false, place.root, h('p', { class: 'hint' }, t('meet.f.placeHint'))),
     block(t('region.label'), true, regionSel, h('p', { class: 'hint' }, t('region.hint'))),
     capacity.root, approvalRow,
     block(t('meet.f.languages'), true, langBox, h('p', { class: 'hint' }, t('meet.f.languagesHint', { n: MAX_LANGS }))),
@@ -146,13 +135,14 @@ function renderForm({ root }, meetup) {
     const startsAt = new Date(when.input.value);
     if (Number.isNaN(startsAt.getTime()) || startsAt.getTime() <= Date.now()) return err.set(t('meet.err.past'));
     if (startsAt.getTime() > Date.now() + 180 * 86400000) return err.set(t('meet.err.tooFar'));
-    if (!state.place) return err.set(t('meet.err.place'));
+    const placeVal = readPlace();
+    if (!placeVal.place_name) return err.set(t('meet.err.place'));
     const cap = Number(capacity.input.value);
     if (!Number.isInteger(cap) || cap < 2 || cap > 20) return err.set(t('meet.err.capacity'));
     if (editing && cap < meetup.joined_count) return err.set(t('meet.err.capacityBelow', { n: meetup.joined_count }));
     const values = {
       title: title.input.value.trim(), description: desc.input.value.trim(), category: state.category,
-      region: state.region, startsAt: startsAt.toISOString(), place: state.place, capacity: cap, approval: state.approval,
+      region: state.region, startsAt: startsAt.toISOString(), place: placeVal, capacity: cap, approval: state.approval,
       languages: state.languages, costNote: cost.input.value.trim(),
     };
     if (values.title.length < 1 || values.description.length < 1) return err.set(t('meet.err.short'));
@@ -173,13 +163,13 @@ function renderForm({ root }, meetup) {
 
   if (!editing) {
     const snap = () => saveDraft({ category: state.category, languages: state.languages, approval: state.approval, region: state.region,
-      regionTouched: state.regionTouched, place: state.place, title: title.input.value, when: when.input.value, capacity: capacity.input.value,
+      regionTouched: state.regionTouched, place: { place_name: place.input.value, lat: null, lng: null }, title: title.input.value, when: when.input.value, capacity: capacity.input.value,
       cost: cost.input.value, desc: desc.input.value });
     form.addEventListener('input', snap); form.addEventListener('change', snap); form.addEventListener('click', () => setTimeout(snap, 0));
     window.addEventListener('pagehide', snap);
     var stopDraft = () => window.removeEventListener('pagehide', snap);
   }
   root.append(form);
-  paintCats(); paintLangs(); paintPlace(); paintCover();
-  return () => { stopMap(); stopDraft?.(); if (coverUrl) URL.revokeObjectURL(coverUrl); };
+  paintCats(); paintLangs(); paintCover();
+  return () => { stopDraft?.(); if (coverUrl) URL.revokeObjectURL(coverUrl); };
 }

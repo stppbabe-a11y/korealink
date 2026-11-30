@@ -90,7 +90,7 @@ export async function decideMember(id, uid, accept) {
 
 const FIELDS = ({ title, description, category, region, startsAt, place, capacity, approval, languages, costNote }) => ({
   title, description, category, region: region || null, starts_at: startsAt, place_name: place.place_name || 'Meeting point',
-  lat: place.lat, lng: place.lng, capacity, approval, languages, cost_note: costNote || null,
+  lat: place.lat ?? null, lng: place.lng ?? null, capacity, approval, languages, cost_note: costNote || null,
 });
 
 export async function createMeetup(values, coverFile) {

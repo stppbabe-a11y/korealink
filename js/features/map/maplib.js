@@ -73,7 +73,18 @@ export function addPin(ml, map, { lat, lng }, { draggable = false, popup = null 
 export const googleMapsUrl = (lat, lng) => `https://www.google.com/maps/search/?api=1&query=${Number(lat)},${Number(lng)}`;
 // 한국에서 많이 쓰는 지도 앱 링크 (모두 무료 웹 지도, 로그인 불필요). 이름 검색 + 좌표로 열립니다.
 export function mapAppLinks(lat, lng, name = '') {
-  const la = Number(lat), ln = Number(lng), q = encodeURIComponent(String(name || '').slice(0, 80));
+  const text = String(name || '').trim().slice(0, 150);
+  const q = encodeURIComponent(text);
+  const hasGeo = lat !== null && lat !== undefined && lng !== null && lng !== undefined && Number.isFinite(Number(lat)) && Number.isFinite(Number(lng));
+  if (!hasGeo) {          // 좌표 없이 이름/주소 글자만 있는 장소: 각 지도 앱의 "검색" 주소로 엽니다 (지도 서버 비용 0)
+    return [
+      { id: 'naver', label: 'Naver Map', url: `https://map.naver.com/p/search/${q}` },
+      { id: 'kakao', label: 'Kakao Map', url: `https://map.kakao.com/link/search/${q}` },
+      { id: 'google', label: 'Google Maps', url: `https://www.google.com/maps/search/?api=1&query=${q}` },
+      { id: 'osm', label: 'OpenStreetMap', url: `https://www.openstreetmap.org/search?query=${q}` },
+    ];
+  }
+  const la = Number(lat), ln = Number(lng);
   return [
     { id: 'naver', label: 'Naver Map', url: `https://map.naver.com/v5/search/${q || `${la},${ln}`}?c=${ln},${la},16,0,0,0,dh` },
     { id: 'kakao', label: 'Kakao Map', url: `https://map.kakao.com/link/map/${q || 'Place'},${la},${ln}` },

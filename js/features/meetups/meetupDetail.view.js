@@ -8,7 +8,6 @@ import { friendlyError } from '../../core/errors.js';
 import { navigate } from '../../core/router.js';
 import { imageUrl } from '../posts/posts.service.js';
 import { openMapChooser } from '../map/mapChooser.js';
-import { mountPlaceMap } from '../map/mapPicker.js';
 import { openReportDialog } from '../reports/reportDialog.js';
 import { cacheProfile, profileFor } from '../chat/chat.service.js';
 import * as svc from './meetups.service.js';
@@ -33,7 +32,6 @@ export async function meetupDetailView({ root, params }) {
   const me = userId();
   let m = first;
   let members = [];
-  let stopMap = () => {};
   let stopChat = () => {};
   let rvInst = null;
   let alive = true;
@@ -197,14 +195,12 @@ export async function meetupDetailView({ root, params }) {
   }
 
   function paint() {
-    stopMap(); stopMap = () => {};
     let rv = null;                                    // 후기 영역은 한 번만 만들어 재사용 (다시 그릴 때마다 서버에서 새로 받지 않음)
     if (isPast(m) && !m.is_cancelled) {
       rvInst ??= reviewsSection({ meetup: m, isHost: isHost(), isJoined: false });
       rvInst.update({ meetup: m, isHost: isHost(), isJoined: my0()?.status === 'joined' });
       rv = rvInst;
     }
-    const mini = h('div', { class: 'map-mini' });
     const titleEl = h('h1', null, m.title);
     const descEl = h('p', { class: 'md-desc' }, m.description);
     const langs = (m.languages ?? []).map((c) => LANGS.find((l) => l.code === c)?.label ?? c);
@@ -222,12 +218,13 @@ export async function meetupDetailView({ root, params }) {
       h('div', { class: 'card stack' },
         h('div', { class: 'md-facts' },
           h('div', { class: 'md-fact' }, icon('calendar', 20), h('div', null, h('strong', null, formatDateTime(m.starts_at)))),
-          h('div', { class: 'md-fact' }, icon('pin', 20), h('div', null, h('strong', null, m.place_name),
-            h('button', { class: 'btn btn-text btn-sm map-open', type: 'button', onClick: () => openMapChooser({ lat: m.lat, lng: m.lng, name: m.place_name }) }, t('map.openIn'), ' ', icon('external', 12)))),
+          h('div', { class: 'md-fact' }, icon('pin', 20), h('div', null,
+            h('button', { class: 'place-link', type: 'button', onClick: () => openMapChooser({ lat: m.lat, lng: m.lng, name: m.place_name }) }, m.place_name, ' ', icon('external', 14)),
+            h('small', { class: 'muted' }, t('meet.placeTap')))),
           h('div', { class: 'md-fact' }, icon('users', 20), h('div', null, spotsBar(m), m.approval && h('small', { class: 'muted' }, t('meet.approvalNote')))),
           langs.length > 0 && h('div', { class: 'md-fact' }, icon('globe', 20), h('div', null, h('strong', null, langs.join(' · ')))),
           m.cost_note && h('div', { class: 'md-fact' }, icon('star', 20), h('div', null, h('strong', null, m.cost_note)))),
-        mini, h('p', { class: 'hint small' }, icon('pin', 12), ' ', t('map.openInHint'))),
+        ),
       h('div', { class: 'card stack' }, h('h2', null, t('meet.about')), descEl, translateButton({ kind: 'meetup', id: m.id, title: titleEl, body: descEl })),
       h('div', { class: 'card stack' },
         h('h2', null, t('meet.who', { n: m.joined_count })),
@@ -247,10 +244,9 @@ export async function meetupDetailView({ root, params }) {
         h('button', { class: 'btn btn-soft btn-sm', type: 'button', onClick: share }, icon('share', 14), t('meet.share')),
         !isHost() && isLoggedIn() && h('button', { class: 'btn btn-text btn-sm', type: 'button', onClick: () => openReportDialog('meetup', m.id) }, icon('flag', 14), t('report.title')),
         isAdmin() && !isHost() && h('button', { class: 'btn btn-text btn-sm danger', type: 'button', onClick: remove }, icon('trash', 14), t('common.delete'))));
-    mountPlaceMap(mini, { lat: m.lat, lng: m.lng, interactive: true, wheel: 'smart', onClick: () => openMapChooser({ lat: m.lat, lng: m.lng, name: m.place_name }) }).then((stop) => { if (alive) stopMap = stop; else stop(); }).catch(() => {});
   }
 
   try { members = isLoggedIn() ? await svc.listMembers(m.id) : []; } catch (ex) { console.warn('[meetup] members failed', ex); }
   paint();
-  return () => { alive = false; stopMap(); stopChat(); rvInst?.destroy(); };
+  return () => { alive = false; stopChat(); rvInst?.destroy(); };
 }

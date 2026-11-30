@@ -27,6 +27,21 @@ export function guessRegion(lat, lng) {
   return bestD < 1.2 * 1.2 ? best : '';    // 약 130km 안에 아무 지역 중심도 없으면 추천하지 않음
 }
 
+// 장소 글자(주소/이름)에서 지역 추천: 한글/영문 시·도 이름이 들어 있으면 추천 (없으면 '')
+const REGION_WORDS = {
+  seoul: ['서울', 'seoul'], busan: ['부산', 'busan', 'pusan'], incheon: ['인천', 'incheon'], daegu: ['대구', 'daegu'], daejeon: ['대전', 'daejeon'],
+  gwangju: ['광주', 'gwangju'], ulsan: ['울산', 'ulsan'], sejong: ['세종', 'sejong'], gyeonggi: ['경기', 'gyeonggi', '수원', 'suwon', '성남', '용인', '고양', '부천', '안양'],
+  gangwon: ['강원', 'gangwon', '춘천', '강릉', 'gangneung', '속초', 'sokcho'], chungbuk: ['충북', '충청북도', '청주', 'cheongju'], chungnam: ['충남', '충청남도', '천안', 'cheonan'],
+  jeonbuk: ['전북', '전라북도', '전주', 'jeonju'], jeonnam: ['전남', '전라남도', '여수', 'yeosu', '목포', 'mokpo'], gyeongbuk: ['경북', '경상북도', '경주', 'gyeongju', '포항', 'pohang'],
+  gyeongnam: ['경남', '경상남도', '창원', 'changwon', '통영', '진주'], jeju: ['제주', 'jeju'],
+};
+export function guessRegionFromText(text) {
+  const s = String(text ?? '').toLowerCase();
+  if (!s) return '';
+  for (const [id, words] of Object.entries(REGION_WORDS)) if (words.some((w) => s.includes(w))) return id;
+  return '';
+}
+
 // <option> 목록: includeAll=true 면 맨 앞에 "전국"
 export function regionOptions({ includeAll = false, includeEmpty = false } = {}) {
   const opts = [];
