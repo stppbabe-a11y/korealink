@@ -136,6 +136,8 @@ export default {
   // 이벤트 메뉴 / 지도 라벨
   'nav.events': '이벤트',
   'post.attachMap': '지도',
+  'post.place': "장소", 'post.placePlaceholder': "예: 부산 해운대 해수욕장",
+  'post.placeHint': "네이버·카카오·구글 지도에서 검색되는 장소 이름이나 주소를 적어 주세요. 글을 보는 사람이 누르면 지도 앱으로 열려요.",
   'events.title': '이벤트 · 축제',
   'events.subtitle': '지금 한국에서 열리는 행사를 공식 사이트에서 확인하세요.',
   'events.kto.title': '한국관광공사',

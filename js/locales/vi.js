@@ -136,6 +136,8 @@ export default {
   // 이벤트 메뉴 / 지도 라벨
   'nav.events': 'Sự kiện',
   'post.attachMap': 'Bản đồ',
+  'post.place': "Địa điểm", 'post.placePlaceholder': "VD: Bãi biển Haeundae, Busan",
+  'post.placeHint': "Hãy nhập tên hoặc địa chỉ dễ tìm trên Naver, Kakao hoặc Google Maps. Người đọc có thể chạm vào để mở trong các ứng dụng bản đồ đó.",
   'events.title': 'Sự kiện & lễ hội',
   'events.subtitle': 'Nguồn chính thức về những gì đang diễn ra ở Hàn Quốc.',
   'events.kto.title': 'Tổng cục Du lịch Hàn Quốc',

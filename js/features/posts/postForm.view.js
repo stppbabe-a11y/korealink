@@ -1,5 +1,5 @@
 // postForm.view.js | 글 쓰기 / 글 고치기 화면 (사진 최대 6장)
-import { REGION_IDS, guessRegion } from '../../core/regions.js';
+import { REGION_IDS, guessRegionFromText } from '../../core/regions.js';
 import { h, icon, clear } from '../../core/dom.js';
 import { t } from '../../core/i18n.js';
 import { field, formError, runBusy } from '../../core/form.js';
@@ -10,7 +10,6 @@ import { userId } from '../../core/store.js';
 import { CATEGORIES } from './categories.js';
 import { MAX_IMAGES, createPost, updatePost, getPost, validateImageFiles, imageUrl } from './posts.service.js';
 import { ratingInput } from './rating.js';
-import { openMapPicker, mountPlaceMap } from '../map/mapPicker.js';
 
 export function newPostView(ctx) { return renderForm(ctx, null); }
 
@@ -78,49 +77,19 @@ function renderForm({ root }, post) {
     }
   });
 
-  // ---- 위치 (카카오톡처럼 + 버튼 -> 위치) ----------------------------------------
-  let place = post?.lat != null ? { place_name: post.place_name ?? '', lat: post.lat, lng: post.lng } : null;
-  let stopPlaceMap = () => {};
-  const placeBox = h('div', { class: 'place-card', hidden: true });
-  async function renderPlace() {
-    stopPlaceMap();
-    stopPlaceMap = () => {};
-    clear(placeBox);
-    placeBox.hidden = !place;
-    if (!place) return;
-    const preview = h('div', { class: 'map-mini' });
-    placeBox.append(
-      h('div', { class: 'place-head' }, icon('pin', 18), h('strong', null, place.place_name || t('map.unnamed')),
-        h('span', { class: 'spacer' }),
-        h('button', { class: 'btn btn-text btn-sm', type: 'button', onClick: pickPlace }, t('map.change')),
-        h('button', { class: 'btn btn-text btn-sm danger', type: 'button', onClick: () => { place = null; renderPlace(); } }, t('map.removePlace'))),
-      preview);
-    stopPlaceMap = await mountPlaceMap(preview, { lat: place.lat, lng: place.lng });
-  }
-  async function pickPlace() {
-    closeMenu();
-    const chosen = await openMapPicker(place);
-    if (chosen) {
-      place = chosen; renderPlace();
-      const g = guessRegion(chosen.lat, chosen.lng);
-      if (g && !regionTouched) region.input.value = g;       // 지도에서 고른 장소로 지역을 추천 (직접 고른 적이 없을 때만)
-    }
-  }
-
-  // + 버튼 메뉴: 사진 / 위치
-  const menu = h('div', { class: 'attach-menu', hidden: true, role: 'menu' },
-    h('button', { class: 'attach-item', type: 'button', role: 'menuitem', onClick: () => { closeMenu(); picker.click(); } },
-      icon('image', 22), h('span', null, t('post.attachPhotos'))),
-    h('button', { class: 'attach-item', type: 'button', role: 'menuitem', onClick: pickPlace },
-      icon('pin', 22), h('span', null, t('post.attachLocation'))));
-  const plus = h('button', { class: 'plus-btn', type: 'button', 'aria-haspopup': 'menu', 'aria-expanded': 'false', 'aria-label': t('post.attach') }, icon('plus', 22));
-  function closeMenu() { menu.hidden = true; plus.setAttribute('aria-expanded', 'false'); }
-  plus.addEventListener('click', () => {
-    menu.hidden = !menu.hidden;
-    plus.setAttribute('aria-expanded', String(!menu.hidden));
+  // ---- 장소: 이름이나 주소를 글자로 적기만 합니다 (모임과 동일). 글 화면에서 누르면 네이버/카카오/구글/OSM 으로 검색해 열림 ----
+  const place = field({ label: '', name: 'place', maxlength: 150, value: post?.place_name ?? '', placeholder: t('post.placePlaceholder') });
+  place.input.addEventListener('input', () => {
+    const g = guessRegionFromText(place.input.value);
+    if (g && !regionTouched) region.input.value = g;            // 주소에 시·도 이름이 있으면 지역 추천 (직접 고른 적이 없을 때만)
   });
-  const mapQuick = h('button', { class: 'map-quick', type: 'button', onClick: pickPlace }, icon('pin', 16), t('post.attachMap'));   // + 옆 "지도" 바로가기
-  const attachRow = h('div', { class: 'attach-row' }, plus, menu, mapQuick);
+  // 글자를 바꾸지 않았다면 기존 좌표는 유지, 바꿨다면 좌표는 비움 / 비워 두면 장소 없음
+  const readPlace = () => {
+    const name = place.input.value.trim();
+    if (!name) return null;
+    const same = post?.place_name === name;
+    return { place_name: name, lat: same ? (post.lat ?? null) : null, lng: same ? (post.lng ?? null) : null };
+  };
 
   // ---- 별점 (글쓴이가 직접 줌, 선택) ----
   const rating = ratingInput(post?.rating ?? null);
@@ -130,7 +99,9 @@ function renderForm({ root }, post) {
   const form = h('form', { class: 'stack card form-card' },
     h('h1', null, editing ? t('post.editTitle') : t('post.newTitle')),
     title.root, category.root, region.root, area.root, body.root,
-    attachRow, placeBox, ratingField,
+    h('div', { class: 'field' }, h('label', null, t('post.place'), h('span', { class: 'optional' }, ` (${t('common.optional')})`)),
+      place.root, h('p', { class: 'hint' }, t('post.placeHint'))),
+    ratingField,
     h('div', { class: 'field' }, h('label', null, t('post.photos'), h('span', { class: 'optional' }, ` (${t('common.optional')})`)),
       previews, picker, h('p', { class: 'hint' }, t('post.photoHint', { n: MAX_IMAGES }))),
     err.el,
@@ -144,7 +115,7 @@ function renderForm({ root }, post) {
     const values = {
       title: title.input.value.trim(), body: body.input.value.trim(),
       category: category.input.value, region: region.input.value, area: area.input.value.trim(),
-      place, rating: rating.get(),
+      place: readPlace(), rating: rating.get(),
     };
     if (values.title.length < 1 || values.body.length < 1) return err.set(t('post.tooShort'));
     try {
@@ -162,6 +133,5 @@ function renderForm({ root }, post) {
 
   root.append(form);
   renderThumbs();
-  renderPlace();
-  return () => { stopPlaceMap(); for (const u of urls.values()) URL.revokeObjectURL(u); urls.clear(); };
+  return () => { for (const u of urls.values()) URL.revokeObjectURL(u); urls.clear(); };
 }

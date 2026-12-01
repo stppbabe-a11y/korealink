@@ -136,6 +136,8 @@ export default {
   // 이벤트 메뉴 / 지도 라벨
   'nav.events': 'อีเวนต์',
   'post.attachMap': 'แผนที่',
+  'post.place': "สถานที่", 'post.placePlaceholder': "เช่น หาดแฮอุนแด ปูซาน",
+  'post.placeHint': "ใส่ชื่อหรือที่อยู่ของสถานที่ที่ค้นหาได้ง่ายใน Naver, Kakao หรือ Google Maps ผู้อ่านแตะเพื่อเปิดในแอปแผนที่เหล่านั้นได้",
   'events.title': 'อีเวนต์และเทศกาล',
   'events.subtitle': 'แหล่งข้อมูลทางการว่ามีอะไรเกิดขึ้นในเกาหลีตอนนี้',
   'events.kto.title': 'องค์การการท่องเที่ยวเกาหลี',

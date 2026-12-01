@@ -55,13 +55,10 @@
 .post-detail .chips-row { margin-top: 1rem; }
 .post-body { white-space: pre-wrap; font-size: 1.02rem; line-height: 1.7; margin-top: 1rem; }
 .author-lg .author-text { display: flex; flex-direction: column; line-height: 1.3; }
-.gallery { display: grid; gap: 3px; background: var(--surface-2); }
-.gallery.g1 { grid-template-columns: 1fr; }
-.gallery.g2 { grid-template-columns: 1fr 1fr; }
-.gallery.g3 { grid-template-columns: 2fr 1fr 1fr; }
-.gallery-item { border: 0; padding: 0; background: none; aspect-ratio: 4 / 3; overflow: hidden; }
-.gallery.g1 .gallery-item { aspect-ratio: 16 / 9; }
-.gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+.gallery { display: flex; flex-direction: column; gap: 6px; margin-top: 1rem; background: var(--surface-2); }
+.gallery-item { display: block; width: 100%; border: 0; padding: 0; background: none; cursor: zoom-in; }
+.gallery-item img { display: block; width: 100%; height: auto; max-height: 90vh; object-fit: contain; background: var(--surface-2); }
+.post-place { margin-top: 1rem; display: flex; gap: .6rem; align-items: flex-start; }
 .post-actions { display: flex; align-items: center; gap: .6rem; margin-top: 1rem; padding-top: .8rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
 
 /* ---- 댓글 ---- */

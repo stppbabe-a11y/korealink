@@ -136,6 +136,8 @@ export default {
   // 이벤트 메뉴 / 지도 라벨
   'nav.events': '活動',
   'post.attachMap': '地圖',
+  'post.place': "地點", 'post.placePlaceholder': "例如：釜山海雲台海灘",
+  'post.placeHint': "請填寫能在 Naver、Kakao 或 Google 地圖上搜尋到的地點名稱或地址。讀者點擊後會在地圖應用程式中開啟。",
   'events.title': '活動與慶典',
   'events.subtitle': '透過官方網站了解韓國目前舉辦的活動。',
   'events.kto.title': '韓國觀光公社',

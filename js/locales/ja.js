@@ -136,6 +136,8 @@ export default {
   // 이벤트 메뉴 / 지도 라벨
   'nav.events': 'イベント',
   'post.attachMap': '地図',
+  'post.place': "場所", 'post.placePlaceholder': "例: 釜山 海雲台ビーチ",
+  'post.placeHint': "Naver・Kakao・Googleマップで見つかる場所名か住所を入力してください。読む人がタップすると地図アプリで開きます。",
   'events.title': 'イベント・祭り',
   'events.subtitle': '今、韓国で開催中の催しを公式サイトで確認しましょう。',
   'events.kto.title': '韓国観光公社',

@@ -136,6 +136,8 @@ export default {
   // 이벤트 메뉴 / 지도 라벨
   'nav.events': 'Acara',
   'post.attachMap': 'Peta',
+  'post.place': "Tempat", 'post.placePlaceholder': "mis. Pantai Haeundae, Busan",
+  'post.placeHint': "Tulis nama atau alamat tempat yang mudah ditemukan di Naver, Kakao, atau Google Maps. Pembaca bisa mengetuknya untuk membuka di aplikasi peta tersebut.",
   'events.title': 'Acara & festival',
   'events.subtitle': 'Sumber resmi untuk acara yang sedang berlangsung di Korea.',
   'events.kto.title': 'Organisasi Pariwisata Korea',

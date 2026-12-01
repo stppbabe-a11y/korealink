@@ -8,8 +8,7 @@ import { navigate } from '../../core/router.js';
 import { likeButton } from './likeButton.js';
 import { getPost, likedPostIds, setPostLike, deletePost, imageUrl } from './posts.service.js';
 import { stars } from './rating.js';
-import { mountPlaceMap } from '../map/mapPicker.js';
-import { mapAppLinks } from '../map/maplib.js';
+import { openMapChooser } from '../map/mapChooser.js';
 import { commentSection } from '../comments/comments.view.js';
 import { openReportDialog } from '../reports/reportDialog.js';
 import { translateButton } from '../translate/translate.button.js';
@@ -23,28 +22,21 @@ export async function postDetailView({ root, params }) {
   const liked = isLoggedIn() ? (await likedPostIds([post.id])).has(post.id) : false;
   const mine = post.author_id === userId();
 
-  const gallery = post.images.length > 0 && h('div', { class: `gallery g${Math.min(post.images.length, 3)}` },
+  // 사진: 크게, 위에서 아래로 한 장씩 (제일 밑에 설명). 눌러서 더 크게 볼 수도 있음
+  const gallery = post.images.length > 0 && h('div', { class: 'gallery' },
     post.images.map((path, i) => {
       const src = imageUrl(path);
-      const shown = i === 0 ? src : imageUrl(path, { thumb: true });   // 첫 사진만 크게, 나머지는 작은 사진(데이터 절약)
       return h('button', { class: 'gallery-item', type: 'button', 'aria-label': `${t('post.photos')} ${i + 1}`,
         onClick: () => openDialog(h('div', { class: 'lightbox' },
           h('img', { src, alt: post.title }),
           h('button', { class: 'btn btn-soft', onClick: (e) => e.target.closest('dialog').close('cancel') }, t('common.close')))) },
-        h('img', { src: shown, alt: '', loading: i === 0 ? 'eager' : 'lazy', decoding: 'async' }));
+        h('img', { src, alt: '', loading: i === 0 ? 'eager' : 'lazy', decoding: 'async' }));
     }));
 
-  // 위치 (있을 때만): 지도 + 바깥 지도 앱으로 열기
-  let stopMap = () => {};
-  const placeBlock = post.lat != null && h('section', { class: 'place-card place-detail' },
-    h('div', { class: 'place-head' }, icon('pin', 18), h('strong', null, post.place_name || t('map.unnamed'))),
-    (() => {
-      const box = h('div', { class: 'map-mini map-mini-lg' });
-      mountPlaceMap(box, { lat: post.lat, lng: post.lng, interactive: true, zoom: 16 }).then((stop) => { stopMap = stop; });
-      return box;
-    })(),
-    h('div', { class: 'place-links' }, mapAppLinks(post.lat, post.lng, post.place_name).map((l) =>
-      h('a', { class: 'btn btn-soft btn-sm', href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.label))));
+  // 장소 (있을 때만): 글자로 표시, 누르면 네이버/카카오/구글/OSM 선택창 (모임과 동일)
+  const placeBlock = post.place_name && h('div', { class: 'md-fact post-place' }, icon('pin', 20), h('div', null,
+    h('button', { class: 'place-link', type: 'button', onClick: () => openMapChooser({ lat: post.lat, lng: post.lng, name: post.place_name }) }, post.place_name, ' ', icon('external', 14)),
+    h('small', { class: 'muted' }, t('meet.placeTap'))));
 
   const commentCount = h('span', null, String(post.comment_count));
   const actions = h('div', { class: 'post-actions' },
@@ -69,7 +61,6 @@ export async function postDetailView({ root, params }) {
   root.append(
     h('a', { class: 'back-link', href: '#/explore' }, icon('back', 18), t('common.back')),
     h('article', { class: 'card post-detail' },
-      gallery,
       h('div', { class: 'chips-row' },
         h('span', { class: 'badge' }, t(`cat.${post.category}`)),
         post.region && h('span', { class: 'badge badge-soft' }, t(`region.${post.region}`)),
@@ -82,10 +73,10 @@ export async function postDetailView({ root, params }) {
         h('span', { class: 'author-text' },
           h('strong', null, nameWithFlag(post.author)),
           h('span', { class: 'muted small' }, `${timeAgo(post.created_at)} · ${formatDate(post.created_at)}`))),
-      bodyEl,                                                      // 글자로만 표시. 줄바꿈은 CSS(white-space)로 처리
+      gallery,                                                     // 사진 (크게, 세로로 스크롤)
+      bodyEl,                                                      // 설명은 사진 맨 밑. 글자로만 표시, 줄바꿈은 CSS(white-space)로 처리
       translateButton({ kind: 'post', id: post.id, title: titleEl, body: bodyEl }),
       placeBlock,
       actions),
     commentSection(post.id, { onTotal: (n) => { commentCount.textContent = String(n); } }));
-  return () => stopMap();
 }

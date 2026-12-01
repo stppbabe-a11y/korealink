@@ -136,6 +136,8 @@ export default {
   // 이벤트 메뉴 / 지도 라벨
   'nav.events': 'Events',
   'post.attachMap': 'Map',
+  'post.place': "Place", 'post.placePlaceholder': "e.g. Haeundae Beach, Busan",
+  'post.placeHint': "Write a place name or address that is easy to find on Naver, Kakao or Google Maps. Readers can tap it to open it in those map apps.",
   'events.title': 'Events & festivals',
   'events.subtitle': 'Official sources for what is happening in Korea right now.',
   'events.kto.title': 'Korea Tourism Organization',
