@@ -60,6 +60,13 @@ select * from (
   select 21, '022 글 장소 글자 150자 + 좌표 없이 가능 규칙',
          case when exists (select 1 from pg_constraint where conname='posts_place_len' and pg_get_constraintdef(oid) like '%150%' and pg_get_constraintdef(oid) not like '%lat IS NOT NULL%') then 'OK' else 'MISSING → 022 실행' end
   union all
+  -- ===== 023 : 사용자 차단 =====
+  select 22, '023 차단 표 + 차단 함수',
+         case when to_regclass('public.user_blocks') is not null and exists (select 1 from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname='block_user') then 'OK' else 'MISSING → 023 실행' end
+  union all
+  select 23, '023 차단한 회원 콘텐츠 숨김 규칙 6개 (글/댓글/채팅/모임채팅/모임/후기)',
+         case when (select count(*) from pg_policies where schemaname='public' and policyname in ('posts_not_blocked','comments_not_blocked','chat_messages_not_blocked','mmsg_not_blocked','meetups_not_blocked','mr_not_blocked')) = 6 then 'OK' else 'MISSING → 023 실행' end
+  union all
   -- ===== 공통 : 사진 저장소 / 보안 =====
   select 18, '사진 저장소 2개 (post-images, avatars)',
          case when (select count(*) from storage.buckets where id in ('post-images','avatars')) = 2 then 'OK' else 'MISSING → 003 실행' end

@@ -2,7 +2,7 @@
 import { legalLinks } from '../legal/legalLinks.js';
 import { h, icon } from '../../core/dom.js';
 import { t, formatDate, LANGS, getLang, setLang } from '../../core/i18n.js';
-import { state, isAdmin, userId, emit } from '../../core/store.js';
+import { state, isAdmin, isLoggedIn, userId, emit } from '../../core/store.js';
 import { field, formError, runBusy } from '../../core/form.js';
 import { avatar, displayName, flagBadge, flagImg, toast, confirmDialog, errorBox } from '../../core/ui.js';
 import { friendlyError } from '../../core/errors.js';
@@ -14,6 +14,8 @@ import * as svc from './profile.service.js';
 import { interestChips, interestPicker } from './interests.js';
 import { pointsPanel } from '../points/points.js';
 import { REGION_IDS } from '../../core/regions.js';
+import { blockButton, unblockButton, blockedListCard } from '../blocks/blocks.ui.js';
+import { isBlockedByMe } from '../blocks/blocks.service.js';
 
 // ------------------------------------------------------------------ 공통 조각
 const GENDERS = ['female', 'male', 'nonbinary', 'other'];
@@ -170,7 +172,7 @@ export function myProfileView({ root }) {
 
   const feed = postFeed({ authorId: me.id, emptyText: t('profile.noPostsMine') });
   paintHeader();
-  root.append(header, pts.el, form, h('h2', { class: 'section-title' }, t('profile.myPosts')), feed.el, account);
+  root.append(header, pts.el, form, blockedListCard(), h('h2', { class: 'section-title' }, t('profile.myPosts')), feed.el, account);
   return () => feed.destroy();
 }
 
@@ -182,6 +184,8 @@ export async function userProfileView({ root, params }) {
   const mine = p.id === userId();
   const full = mine && state.profile ? { ...p, ...state.profile } : p;     // 내 공개 화면에서는 비공개 칸도 "나만 보임"으로 함께 표시
   const details = detailList(full, { mine });
+  const blocked = !mine && isLoggedIn() ? await isBlockedByMe(p.id).catch(() => false) : false;
+  const blockBox = !mine && isLoggedIn() && (blocked ? unblockButton(p) : blockButton(p, { cls: 'btn btn-outline btn-sm' }));
   root.append(
     h('button', { class: 'back-link btn btn-text', type: 'button', onClick: () => history.back() }, icon('back', 18), t('common.back')),
     h('div', { class: 'card profile-head' },
@@ -192,7 +196,8 @@ export async function userProfileView({ root, params }) {
         full.bio && h('p', { class: 'bio' }, full.bio),
         interestChips(full.interests),
         details,
-        h('p', { class: 'muted small' }, t('profile.joined', { date: formatDate(p.created_at) })))),
+        h('p', { class: 'muted small' }, t('profile.joined', { date: formatDate(p.created_at) })),
+        blockBox)),
     h('h2', { class: 'section-title' }, t('profile.posts')),
     feed.el);
   return () => feed.destroy();

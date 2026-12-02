@@ -8,6 +8,7 @@ import { formError, runBusy } from '../../core/form.js';
 import { navigate } from '../../core/router.js';
 import { likeButton } from '../posts/likeButton.js';
 import { openReportDialog } from '../reports/reportDialog.js';
+import { blockButton } from '../blocks/blocks.ui.js';
 import { translateButton } from '../translate/translate.button.js';
 import { listComments, addComment, editComment, deleteComment, setCommentLike } from './comments.service.js';
 
@@ -80,6 +81,7 @@ export function commentSection(postId, { onTotal } = {}) {
       actions.append(h('button', { class: 'btn btn-text btn-sm', type: 'button', onClick: () => startEdit() }, icon('edit', 16), t('common.edit')));
     } else if (isLoggedIn()) {
       actions.append(h('button', { class: 'btn btn-text btn-sm', type: 'button', onClick: () => openReportDialog('comment', c.id) }, icon('flag', 16), t('report.title')));
+      if (c.author) actions.append(blockButton(c.author, { onDone: () => location.reload() }));
     }
     if (mine || isAdmin()) {
       actions.append(h('button', { class: 'btn btn-text btn-sm danger', type: 'button', onClick: remove }, icon('trash', 16), t('common.delete')));

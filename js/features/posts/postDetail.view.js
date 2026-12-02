@@ -11,6 +11,7 @@ import { stars } from './rating.js';
 import { openMapChooser } from '../map/mapChooser.js';
 import { commentSection } from '../comments/comments.view.js';
 import { openReportDialog } from '../reports/reportDialog.js';
+import { blockButton } from '../blocks/blocks.ui.js';
 import { translateButton } from '../translate/translate.button.js';
 
 export async function postDetailView({ root, params }) {
@@ -45,7 +46,8 @@ export async function postDetailView({ root, params }) {
     h('span', { class: 'spacer' }),
     mine && h('a', { class: 'btn btn-soft btn-sm', href: `#/posts/${post.id}/edit` }, icon('edit', 16), t('common.edit')),
     (mine || isAdmin()) && h('button', { class: 'btn btn-soft btn-sm danger', type: 'button', onClick: remove }, icon('trash', 16), t('common.delete')),
-    !mine && isLoggedIn() && h('button', { class: 'btn btn-text btn-sm', type: 'button', onClick: () => openReportDialog('post', post.id) }, icon('flag', 16), t('report.title')));
+    !mine && isLoggedIn() && h('button', { class: 'btn btn-text btn-sm', type: 'button', onClick: () => openReportDialog('post', post.id) }, icon('flag', 16), t('report.title')),
+    !mine && isLoggedIn() && post.author && blockButton(post.author));
 
   async function remove() {
     if (!(await confirmDialog(t('post.deleteConfirm'), { danger: true, confirmText: t('common.delete') }))) return;
