@@ -30,3 +30,4 @@
 - **v035** (2026-12-02) 빌드 실패 대비: well-known 보이는 폴더로 이동
 - **v036** (2026-12-02) 사용자 차단 기능 (023)
 - **v037** (2026-12-02) 매니페스트 보강 (id, categories, shortcuts 등)
+- **v038** (2026-12-02) 매니페스트 display_override: standalone 우선 + window-controls-overlay
