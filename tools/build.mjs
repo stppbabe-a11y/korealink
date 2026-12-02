@@ -14,7 +14,7 @@ if (check.status !== 0) { console.error('\n점검에 실패해서 배포 폴더�
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
-for (const item of ['index.html', 'privacy.html', 'delete-account.html', 'manifest.webmanifest', 'sw.js', '_headers', 'vercel.json', 'css', 'js', 'icons']) {
+for (const item of ['index.html', 'privacy.html', 'delete-account.html', 'manifest.webmanifest', 'sw.js', '_headers', 'vercel.json', 'css', 'js', 'icons', '.well-known']) {
   cpSync(join(ROOT, item), join(OUT, item), { recursive: true });
 }
 // Cloudflare Pages(GitHub 연결)가 빌드할 때는 "커밋 번호"를 서비스워커 버전으로 자동 사용합니다.
