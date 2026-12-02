@@ -33,3 +33,4 @@
 - **v038** (2026-12-02) 매니페스트 display_override: standalone 우선 + window-controls-overlay
 - **v039** (2026-12-02) 글쓰기: 중복 '지역'(동네) 입력칸 제거
 - **v040** (2026-12-02) Play 앱 인증 파일(assetlinks.json) 지문 등록
+- **v041** (2026-12-02) Play 인증 파일을 Worker 코드로 직접 응답 (wrangler.jsonc, worker/index.js)

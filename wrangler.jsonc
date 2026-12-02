@@ -1,0 +1,12 @@
+{
+  // Cloudflare Workers 배포 설정 (npx wrangler deploy 가 읽습니다)
+  "name": "korealink",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./deploy",
+    "binding": "ASSETS",
+    // 이 주소만 먼저 코드(worker/index.js)가 응답하고, 나머지는 deploy 폴더의 파일이 그대로 응답합니다
+    "run_worker_first": ["/.well-known/*"]
+  }
+}
