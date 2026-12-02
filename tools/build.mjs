@@ -14,9 +14,11 @@ if (check.status !== 0) { console.error('\n점검에 실패해서 배포 폴더�
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
-for (const item of ['index.html', 'privacy.html', 'delete-account.html', 'manifest.webmanifest', 'sw.js', '_headers', 'vercel.json', 'css', 'js', 'icons', '.well-known']) {
+for (const item of ['index.html', 'privacy.html', 'delete-account.html', 'manifest.webmanifest', 'sw.js', '_headers', 'vercel.json', 'css', 'js', 'icons']) {
   cpSync(join(ROOT, item), join(OUT, item), { recursive: true });
 }
+// Play 스토어(TWA) 인증 파일: 숨김 폴더(.well-known)는 GitHub 웹 업로드에서 빠지기 쉬워서, 보이는 폴더 well-known/ 에 두고 빌드 때 .well-known/ 으로 복사합니다.
+if (existsSync(join(ROOT, 'well-known'))) cpSync(join(ROOT, 'well-known'), join(OUT, '.well-known'), { recursive: true });
 // Cloudflare Pages(GitHub 연결)가 빌드할 때는 "커밋 번호"를 서비스워커 버전으로 자동 사용합니다.
 // → 배포할 때마다 폰에 남은 옛 파일이 자동으로 새 파일로 교체됩니다. (직접 숫자를 올릴 필요 없음)
 if (process.env.CF_PAGES_COMMIT_SHA) {
