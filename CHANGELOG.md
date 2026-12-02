@@ -31,3 +31,4 @@
 - **v036** (2026-12-02) 사용자 차단 기능 (023)
 - **v037** (2026-12-02) 매니페스트 보강 (id, categories, shortcuts 등)
 - **v038** (2026-12-02) 매니페스트 display_override: standalone 우선 + window-controls-overlay
+- **v039** (2026-12-02) 글쓰기: 중복 '지역'(동네) 입력칸 제거

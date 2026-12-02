@@ -31,7 +31,6 @@ function renderForm({ root }, post) {
   const region = field({ label: t('region.label'), name: 'region', type: 'select', value: post?.region ?? '', options: [{ value: '', label: t('region.select') }, ...REGION_IDS.map((r) => ({ value: r, label: t(`region.${r}`) }))] });
   let regionTouched = !!post?.region;
   region.input.addEventListener('change', () => { regionTouched = true; });
-  const area = field({ label: t('post.area'), name: 'area', maxlength: 60, value: post?.area ?? '', placeholder: t('post.areaPlaceholder') });
   const body = field({ label: t('post.body'), name: 'body', type: 'textarea', required: true, minlength: 1, maxlength: 5000, rows: 8,
     value: post?.body ?? '', placeholder: t('post.bodyPlaceholder') });
   const err = formError();
@@ -98,7 +97,7 @@ function renderForm({ root }, post) {
 
   const form = h('form', { class: 'stack card form-card' },
     h('h1', null, editing ? t('post.editTitle') : t('post.newTitle')),
-    title.root, category.root, region.root, area.root, body.root,
+    title.root, category.root, region.root, body.root,
     h('div', { class: 'field' }, h('label', null, t('post.place'), h('span', { class: 'optional' }, ` (${t('common.optional')})`)),
       place.root, h('p', { class: 'hint' }, t('post.placeHint'))),
     ratingField,
@@ -114,7 +113,7 @@ function renderForm({ root }, post) {
     err.set('');
     const values = {
       title: title.input.value.trim(), body: body.input.value.trim(),
-      category: category.input.value, region: region.input.value, area: area.input.value.trim(),
+      category: category.input.value, region: region.input.value, area: post?.area ?? '',
       place: readPlace(), rating: rating.get(),
     };
     if (values.title.length < 1 || values.body.length < 1) return err.set(t('post.tooShort'));
