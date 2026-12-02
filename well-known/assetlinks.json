@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.korealinkapp.app",
+      "sha256_cert_fingerprints": [
+        "5D:33:A2:6C:49:A8:ED:29:E9:86:20:81:2B:D6:81:14:82:4F:94:CE:FB:49:DF:49:17:D6:78:B8:6B:17:0D:C3",
+        "DC:7A:97:B9:5F:57:5E:AD:3E:A6:35:93:5F:20:7E:A0:ED:71:67:3D:52:FE:37:E0:B6:F3:B3:CF:72:47:5D:F1"
+      ]
+    }
+  }
+]
