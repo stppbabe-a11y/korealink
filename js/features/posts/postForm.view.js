@@ -26,9 +26,9 @@ export async function editPostView(ctx) {
 function renderForm({ root }, post) {
   const editing = !!post;
   const title = field({ label: t('post.title'), name: 'title', required: true, minlength: 1, maxlength: 120, value: post?.title ?? '' });
-  const category = field({ label: t('post.category'), name: 'category', type: 'select', value: post?.category ?? 'sightseeing',
+  const category = field({ label: t('post.category'), name: 'category', optionalMark: false, type: 'select', value: post?.category ?? 'sightseeing',
     options: CATEGORIES.map((c) => ({ value: c, label: t(`cat.${c}`) })) });
-  const region = field({ label: t('region.label'), name: 'region', type: 'select', value: post?.region ?? '', options: [{ value: '', label: t('region.select') }, ...REGION_IDS.map((r) => ({ value: r, label: t(`region.${r}`) }))] });
+  const region = field({ label: t('region.label'), name: 'region', optionalMark: false, type: 'select', value: post?.region ?? '', options: [{ value: '', label: t('region.select') }, ...REGION_IDS.map((r) => ({ value: r, label: t(`region.${r}`) }))] });
   let regionTouched = !!post?.region;
   region.input.addEventListener('change', () => { regionTouched = true; });
   const body = field({ label: t('post.body'), name: 'body', type: 'textarea', required: true, minlength: 1, maxlength: 5000, rows: 8,
@@ -92,14 +92,14 @@ function renderForm({ root }, post) {
 
   // ---- 별점 (글쓴이가 직접 줌, 선택) ----
   const rating = ratingInput(post?.rating ?? null);
-  const ratingField = h('div', { class: 'field' }, h('label', null, t('post.rating'), h('span', { class: 'optional' }, ` (${t('common.optional')})`)),
+  const ratingField = h('div', { class: 'field' }, h('label', null, t('post.rating')),
     rating.el, h('p', { class: 'hint' }, t('post.ratingHint')));
 
   const form = h('form', { class: 'stack card form-card' },
     h('h1', null, editing ? t('post.editTitle') : t('post.newTitle')),
     title.root, category.root, region.root, body.root,
-    h('div', { class: 'field' }, h('label', null, t('post.place'), h('span', { class: 'optional' }, ` (${t('common.optional')})`)),
-      place.root, h('p', { class: 'hint' }, t('post.placeHint'))),
+    h('div', { class: 'field' }, h('label', { for: place.input.id }, t('post.place')),
+      place.input, h('p', { class: 'hint' }, t('post.placeHint'))),
     ratingField,
     h('div', { class: 'field' }, h('label', null, t('post.photos'), h('span', { class: 'optional' }, ` (${t('common.optional')})`)),
       previews, picker, h('p', { class: 'hint' }, t('post.photoHint', { n: MAX_IMAGES }))),

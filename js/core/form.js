@@ -3,7 +3,7 @@ import { h } from './dom.js';
 import { t } from './i18n.js';
 
 // field({ label, name, type, value, hint, options, ...속성 })  ->  { root, input }
-export function field({ label, name, type = 'text', value = '', hint, options, ...attrs }) {
+export function field({ label, name, type = 'text', value = '', hint, options, optionalMark = true, ...attrs }) {
   const id = `f-${name}-${Math.random().toString(36).slice(2, 7)}`;
   let input;
   if (type === 'textarea') {
@@ -27,7 +27,7 @@ export function field({ label, name, type = 'text', value = '', hint, options, .
   }
 
   const root = h('div', { class: 'field' },
-    h('label', { for: id }, label, attrs.required ? '' : h('span', { class: 'optional' }, ` (${t('common.optional')})`)),
+    h('label', { for: id }, label, (attrs.required || !optionalMark) ? '' : h('span', { class: 'optional' }, ` (${t('common.optional')})`)),
     control,
     hint && h('p', { class: 'hint' }, hint));
   return { root, input };
