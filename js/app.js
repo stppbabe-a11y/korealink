@@ -55,7 +55,8 @@ function hideSplash() {
   setTimeout(() => { el.classList.add('hide'); setTimeout(() => el.remove(), 400); }, Math.max(0, 600 - (Date.now() - splashStart)));
 }
 let started = false;
-main().finally(() => { started = true; try { sessionStorage.removeItem('kl-watchdog'); } catch (e) { /* 저장소 사용 불가 */ } hideSplash(); });
+main().finally(() => { started = true; window.__klDone = true;   // boot-guard.js 에게 "시작 끝"을 알림
+  try { sessionStorage.removeItem('kl-watchdog'); } catch (e) { /* 저장소 사용 불가 */ } hideSplash(); });
 // 안전장치: 8초가 지나도 시작이 안 끝나면 (손으로 새로고침하는 것과 똑같이) 한 번만 자동 새로고침, 그래도 안 되면 시작 화면만 치움
 setTimeout(() => {
   if (!started) {
