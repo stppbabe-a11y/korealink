@@ -136,3 +136,25 @@
   .ft-side { grid-column: auto; padding: 0; }
   .featured .btn-coral { margin-left: 0; }
 }
+
+/* ---- 둘러보기: 실시간 TOP5 / 내 주변 / 인기 여행지 카드 ---- */
+.dc-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+.dc-card { padding: 1.1rem 1.1rem 1rem; }
+.dc-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-bottom: .8rem; }
+.dc-head h2 { margin: 0; font-size: 1.1rem; display: flex; align-items: center; gap: .45rem; letter-spacing: -.02em; }
+.dc-range { font-size: .78rem; color: var(--muted); white-space: nowrap; }
+.dc-text { margin: 0 0 .7rem; font-size: .92rem; }
+.dc-list { display: flex; flex-direction: column; gap: .15rem; }
+.dc-row { display: flex; align-items: center; gap: .65rem; padding: .45rem .2rem; border-radius: 10px; text-decoration: none; color: inherit; }
+.dc-row:hover { background: rgba(116, 89, 217, .07); }
+.dc-rank { width: 1.1rem; text-align: center; font-weight: 800; }
+.dc-thumb { width: 38px; height: 38px; border-radius: 9px; overflow: hidden; flex: none; display: grid; place-items: center; background: rgba(116, 89, 217, .1); color: var(--muted); }
+.dc-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dc-name { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dc-count { font-size: .8rem; color: var(--muted); white-space: nowrap; }
+.dc-empty { margin: .4rem 0 0; font-size: .9rem; }
+.dc-controls { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin-bottom: .4rem; }
+.dc-select { flex: 1; min-width: 8rem; min-height: 36px; }
+.dc-msg { margin: .2rem 0 .4rem; }
+.dc-sub { margin: .8rem 0 .3rem; font-size: .85rem; color: var(--muted); font-weight: 700; }
+@media (min-width: 900px) { .dc-grid { grid-template-columns: repeat(3, 1fr); } }

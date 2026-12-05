@@ -33,7 +33,7 @@ export async function listPosts({ category = '', region = '', q = '', sort = 'la
   if (region) query = query.eq('region', region);
   if (authorId) query = query.eq('author_id', authorId);
   const term = cleanSearch(q);
-  if (term) query = query.or(`title.ilike.%${term}%,body.ilike.%${term}%`);
+  if (term) query = query.or(`title.ilike.%${term}%,body.ilike.%${term}%,place_name.ilike.%${term}%`);
   query = sort === 'popular'
     ? query.order('like_count', { ascending: false }).order('created_at', { ascending: false })
     : query.order('created_at', { ascending: false });

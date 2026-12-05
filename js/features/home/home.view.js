@@ -1,4 +1,4 @@
-// home.view.js | 첫 화면(Discover): 히어로+검색 / 관심사 / 다가오는 모임 / 커뮤니티 / 한국 지도
+// home.view.js | 첫 화면(Discover): 히어로+검색 / 관심사 / 다가오는 모임 / 실시간·내 주변·인기 여행지 / 커뮤니티 / 한국 지도
 //   숫자와 모임은 전부 실제 DB 에서 가져옵니다. 데이터가 없으면 "없음" 안내를 보여 줍니다. (가짜 가입자/모임 표시 없음)
 import { h, icon } from '../../core/dom.js';
 import { t, formatDateTime } from '../../core/i18n.js';
@@ -9,6 +9,7 @@ import { imageUrl } from '../posts/posts.service.js';
 import { meetupTile } from '../meetups/meetupCard.js';
 import { homeData } from './home.service.js';
 import { koreaMap } from './koreaMap.js';
+import { discoverBoards } from './discover.view.js';
 
 // 관심사 카드 8개: 모임 종류(id) / 아이콘 / 색 / (있으면) 시안에서 가져온 그림
 const INTERESTS = [
@@ -136,9 +137,9 @@ export function homeView({ root }) {
   let alive = true;
   homeData().then((data) => {
     if (!alive) return;
-    lower.replaceChildren(...[featured(data), upcoming(data), interests(data), community(data), mapSection(data)].filter(Boolean));
+    lower.replaceChildren(...[featured(data), upcoming(data), discoverBoards(), interests(data), community(data), mapSection(data)].filter(Boolean));
   }).catch(() => {
-    if (alive) lower.replaceChildren(interests(null), mapSection({ byRegion: {} }));
+    if (alive) lower.replaceChildren(discoverBoards(), interests(null), mapSection({ byRegion: {} }));
   });
   return () => { alive = false; };
 }
