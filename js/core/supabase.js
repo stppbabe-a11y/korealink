@@ -16,6 +16,7 @@ export const sb = isConfigured
         persistSession: true,
         autoRefreshToken: true,
         detectSessionInUrl: true,
+        lockAcquireTimeout: 1500,  // 다른 창/앱이 로그인 잠금을 쥐고 있어도 1.5초 뒤에는 포기하고 계속 진행 (시작 화면 멈춤 방지)
       },
       realtime: { params: { eventsPerSecond: 10 } },
     })

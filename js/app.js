@@ -54,8 +54,15 @@ function hideSplash() {
   if (!el) return;
   setTimeout(() => { el.classList.add('hide'); setTimeout(() => el.remove(), 400); }, Math.max(0, 600 - (Date.now() - splashStart)));
 }
-main().finally(hideSplash);
-setTimeout(hideSplash, 8000);   // 안전장치: 무슨 일이 있어도 8초 뒤에는 시작 화면을 치움
+let started = false;
+main().finally(() => { started = true; try { sessionStorage.removeItem('kl-watchdog'); } catch (e) { /* 저장소 사용 불가 */ } hideSplash(); });
+// 안전장치: 8초가 지나도 시작이 안 끝나면 (손으로 새로고침하는 것과 똑같이) 한 번만 자동 새로고침, 그래도 안 되면 시작 화면만 치움
+setTimeout(() => {
+  if (!started) {
+    try { if (!sessionStorage.getItem('kl-watchdog')) { sessionStorage.setItem('kl-watchdog', '1'); location.reload(); return; } } catch (e) { /* 저장소 사용 불가 */ }
+  }
+  hideSplash();
+}, 8000);
 
 // 설치형 앱(PWA)용 서비스 워커: 앱 파일을 폰에 저장해 두어 빨리 열림 (데이터 요청은 저장하지 않음)
 if ('serviceWorker' in navigator) {

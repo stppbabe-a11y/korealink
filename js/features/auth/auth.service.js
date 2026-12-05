@@ -57,10 +57,10 @@ const withTimeout = (promise, ms) => Promise.race([promise, new Promise((_, reje
 
 export async function initAuth() {
   let session = null;
-  try { session = (await withTimeout(sb.auth.getSession(), 6000)).data.session; } catch (e) { console.error('[auth] getSession failed', e); }
+  try { session = (await withTimeout(sb.auth.getSession(), 4000)).data.session; } catch (e) { console.error('[auth] getSession failed', e); }
   state.session = session;
   if (state.session) {
-    try { await withTimeout(loadMyProfile(), 6000); } catch (e) { console.error('[auth] profile load failed', e); }
+    try { await withTimeout(loadMyProfile(), 4000); } catch (e) { console.error('[auth] profile load failed', e); }
     if (!state.profile) {
       // 삭제된 계정 등으로 프로필이 없으면 폰에 남은 옛 로그인 기록을 지워 깨끗하게 시작
       state.session = null;
