@@ -55,6 +55,7 @@ function hideSplash() {
   setTimeout(() => { el.classList.add('hide'); setTimeout(() => el.remove(), 400); }, Math.max(0, 600 - (Date.now() - splashStart)));
 }
 main().finally(hideSplash);
+setTimeout(hideSplash, 8000);   // 안전장치: 무슨 일이 있어도 8초 뒤에는 시작 화면을 치움
 
 // 설치형 앱(PWA)용 서비스 워커: 앱 파일을 폰에 저장해 두어 빨리 열림 (데이터 요청은 저장하지 않음)
 if ('serviceWorker' in navigator) {

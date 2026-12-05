@@ -52,11 +52,20 @@ export async function loadMyProfile() {
 }
 
 // ---- 앱 시작 시 한 번 호출: 로그인 상태를 계속 지켜봄 ---------------------------
+// 서버 응답이 늦거나 멈춰도 앱이 시작 화면에서 멈추지 않도록 시간 제한을 둡니다 (제한 시간이 지나면 로그아웃 상태로 먼저 열림)
+const withTimeout = (promise, ms) => Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))]);
+
 export async function initAuth() {
-  const { data } = await sb.auth.getSession();
-  state.session = data.session;
+  let session = null;
+  try { session = (await withTimeout(sb.auth.getSession(), 6000)).data.session; } catch (e) { console.error('[auth] getSession failed', e); }
+  state.session = session;
   if (state.session) {
-    try { await loadMyProfile(); } catch (e) { console.error('[auth] profile load failed', e); }
+    try { await withTimeout(loadMyProfile(), 6000); } catch (e) { console.error('[auth] profile load failed', e); }
+    if (!state.profile) {
+      // 삭제된 계정 등으로 프로필이 없으면 폰에 남은 옛 로그인 기록을 지워 깨끗하게 시작
+      state.session = null;
+      sb.auth.signOut({ scope: 'local' }).catch(() => {});
+    }
     if (state.profile?.language && isLoggedIn()) setLang(state.profile.language, { persist: true });
   }
   state.ready = true;
