@@ -351,7 +351,7 @@ export default {
   // ---- 디자인 리뉴얼(홈/푸터/소개) ----
   "nav.home": "Start",
   "nav.discover": "Entdecken",
-  "nav.community": "Community",
+  "nav.community": "Empfohlene Reiseziele",
   "nav.tips": "Live-Events",
   "nav.map": "Karte",
   "nav.mypage": "Mein Profil",
@@ -379,6 +379,8 @@ export default {
   "home.rtEmpty": "Reiseziele erscheinen hier, sobald Reisende einen Ort in ihre Beiträge eintragen.",
   "home.popTitle": "Beliebte Reiseziele",
   "home.popEmpty": "Noch keine beliebten Reiseziele.",
+  "home.searchTitle": "Beliebte Suchbegriffe",
+  "home.searchEmpty": "Beliebte Suchbegriffe erscheinen hier, sobald genug gesucht wurde.",
   "home.nearTitle": "Orte & Treffen in meiner Nähe",
   "home.nearText": "Entdecke beliebte Orte und kommende Treffen in deiner Nähe.",
   "home.nearBtn": "Meine Umgebung anzeigen",

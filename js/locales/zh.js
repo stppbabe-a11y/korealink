@@ -351,7 +351,7 @@ export default {
   // ---- 디자인 리뉴얼(홈/푸터/소개) ----
   "nav.home": "首页",
   "nav.discover": "发现",
-  "nav.community": "社区",
+  "nav.community": "推荐旅行地",
   "nav.tips": "实时活动",
   "nav.map": "地图",
   "nav.mypage": "我的",
@@ -379,6 +379,8 @@ export default {
   "home.rtEmpty": "旅行者在帖子中添加地点后，会显示在这里。",
   "home.popTitle": "热门目的地",
   "home.popEmpty": "暂无热门目的地。",
+  "home.searchTitle": "热门搜索",
+  "home.searchEmpty": "有足够多的搜索后，热门搜索会显示在这里。",
   "home.nearTitle": "我附近的景点和聚会",
   "home.nearText": "查看附近的热门地点和即将举行的聚会。",
   "home.nearBtn": "查看我的位置",

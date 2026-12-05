@@ -351,7 +351,7 @@ export default {
   // ---- 디자인 리뉴얼(홈/푸터/소개) ----
   "nav.home": "ホーム",
   "nav.discover": "発見",
-  "nav.community": "コミュニティ",
+  "nav.community": "おすすめスポット",
   "nav.tips": "ライブイベント",
   "nav.map": "マップ",
   "nav.mypage": "マイページ",
@@ -379,6 +379,8 @@ export default {
   "home.rtEmpty": "旅行者が投稿に場所を入れると、ここに表示されます。",
   "home.popTitle": "人気スポット",
   "home.popEmpty": "まだ人気スポットはありません。",
+  "home.searchTitle": "人気の検索ワード",
+  "home.searchEmpty": "検索が集まると、人気の検索ワードがここに表示されます。",
   "home.nearTitle": "近くのスポット＆ミートアップ",
   "home.nearText": "近くの人気スポットと開催予定のミートアップを見てみましょう。",
   "home.nearBtn": "現在地を見る",

@@ -158,3 +158,4 @@
 .dc-msg { margin: .2rem 0 .4rem; }
 .dc-sub { margin: .8rem 0 .3rem; font-size: .85rem; color: var(--muted); font-weight: 700; }
 @media (min-width: 900px) { .dc-grid { grid-template-columns: repeat(3, 1fr); } }
+.dc-people { display: inline-flex; align-items: center; gap: .25rem; }

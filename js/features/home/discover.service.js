@@ -36,10 +36,18 @@ export function rankPlaces(posts, { sinceMs = 0, limit = 5 } = {}) {
   return [...map.values()].sort((a, b) => b.score - a.score || b.posts - a.posts).slice(0, limit);
 }
 
+// 인기 검색어: 서로 다른 회원 2명 이상이 검색한 단어만 서버(popular_searches)가 알려 줍니다. (SQL 024 를 아직 안 돌렸으면 빈 목록)
+async function popularSearches() {
+  try {
+    const { data, error } = await sb.rpc('popular_searches', { p_days: 7, p_limit: 10 });
+    return error ? [] : (data ?? []);
+  } catch { return []; }
+}
+
 export async function boardData() {
-  const posts = await fetchPosts();
+  const [posts, searches] = await Promise.all([fetchPosts(), popularSearches()]);
   const since = Date.now() - RECENT_DAYS * 86400000;
-  return { live: rankPlaces(posts, { sinceMs: since, limit: 5 }), popular: rankPlaces(posts, { limit: 6 }) };
+  return { live: rankPlaces(posts, { sinceMs: since, limit: 5 }), searches };
 }
 
 // 선택한 지역의 인기 장소 + 다가오는 모임

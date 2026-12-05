@@ -351,7 +351,7 @@ export default {
   // ---- 디자인 리뉴얼(홈/푸터/소개) ----
   "nav.home": "Beranda",
   "nav.discover": "Jelajahi",
-  "nav.community": "Komunitas",
+  "nav.community": "Tempat Rekomendasi",
   "nav.tips": "Acara Langsung",
   "nav.map": "Peta",
   "nav.mypage": "Profil",
@@ -379,6 +379,8 @@ export default {
   "home.rtEmpty": "Destinasi akan muncul di sini setelah wisatawan menambahkan tempat di postingan mereka.",
   "home.popTitle": "Destinasi Populer",
   "home.popEmpty": "Belum ada destinasi populer.",
+  "home.searchTitle": "Pencarian Populer",
+  "home.searchEmpty": "Pencarian populer akan muncul di sini setelah cukup banyak yang mencari.",
   "home.nearTitle": "Tempat & Meetup Dekat Saya",
   "home.nearText": "Lihat tempat populer dan meetup mendatang di sekitarmu.",
   "home.nearBtn": "Lihat area saya",

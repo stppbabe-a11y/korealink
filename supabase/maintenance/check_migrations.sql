@@ -67,6 +67,12 @@ select * from (
   select 23, '023 차단한 회원 콘텐츠 숨김 규칙 6개 (글/댓글/채팅/모임채팅/모임/후기)',
          case when (select count(*) from pg_policies where schemaname='public' and policyname in ('posts_not_blocked','comments_not_blocked','chat_messages_not_blocked','mmsg_not_blocked','meetups_not_blocked','mr_not_blocked')) = 6 then 'OK' else 'MISSING → 023 실행' end
   union all
+  select 24, '024 인기 검색어 표 + 함수 (search_log, log_search, popular_searches)',
+         case when to_regclass('public.search_log') is not null
+               and exists (select 1 from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname='log_search')
+               and exists (select 1 from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname='popular_searches')
+              then 'OK' else 'MISSING → 024 실행' end
+  union all
   -- ===== 공통 : 사진 저장소 / 보안 =====
   select 18, '사진 저장소 2개 (post-images, avatars)',
          case when (select count(*) from storage.buckets where id in ('post-images','avatars')) = 2 then 'OK' else 'MISSING → 003 실행' end

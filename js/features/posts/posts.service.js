@@ -7,7 +7,7 @@
 //     숫자(like_count)는 서버 트리거가 +1/-1 로만 바꿉니다. (동시에 눌러도 숫자가 틀어지지 않음)
 //   - 사진: 새로 고른 사진만 업로드하고, 지운 사진만 저장소에서 삭제합니다.
 import { sb } from '../../core/supabase.js';
-import { userId } from '../../core/store.js';
+import { userId, isLoggedIn } from '../../core/store.js';
 import { compressPostImage, PHOTO_POST, extOf, randomId, escapeLike, diff, isEmpty } from '../../core/utils.js';
 import { publicUrl } from '../../core/supabase.js';
 
@@ -41,6 +41,13 @@ export async function listPosts({ category = '', region = '', q = '', sort = 'la
   const { data, error } = await query.range(from, from + PAGE_SIZE);   // 한 개 더 받아서 "다음 페이지 있음" 판단
   if (error) throw error;
   return { posts: data.slice(0, PAGE_SIZE), hasMore: data.length > PAGE_SIZE };
+}
+
+// 검색어 기록(인기 검색어용): 로그인 회원만, 실패해도 조용히 무시. 서버가 정리/중복 제거/한도를 처리합니다.
+export function logSearch(term) {
+  const q = String(term ?? '').trim();
+  if (q.length < 2 || !isLoggedIn()) return;
+  sb.rpc('log_search', { p_term: q.slice(0, 30) }).then(() => {}, () => {});
 }
 
 export async function getPost(id) {

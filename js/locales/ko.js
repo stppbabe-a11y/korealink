@@ -351,7 +351,7 @@ export default {
   // ---- 디자인 리뉴얼(홈/푸터/소개) ----
   "nav.home": "홈",
   "nav.discover": "둘러보기",
-  "nav.community": "커뮤니티",
+  "nav.community": "추천 여행지",
   "nav.tips": "실시간 이벤트",
   "nav.map": "지도",
   "nav.mypage": "내 정보",
@@ -379,6 +379,8 @@ export default {
   "home.rtEmpty": "여행자들이 글에 장소를 적으면 여기에 나타나요.",
   "home.popTitle": "인기 여행지",
   "home.popEmpty": "아직 인기 여행지가 없어요.",
+  "home.searchTitle": "인기 검색어",
+  "home.searchEmpty": "검색이 쌓이면 인기 검색어가 여기에 나와요.",
   "home.nearTitle": "내 주변 여행지 & 모임",
   "home.nearText": "내 주변의 인기 여행지와 다가오는 모임을 만나보세요!",
   "home.nearBtn": "위치 보기",

@@ -351,7 +351,7 @@ export default {
   // ---- 디자인 리뉴얼(홈/푸터/소개) ----
   "nav.home": "Trang chủ",
   "nav.discover": "Khám phá",
-  "nav.community": "Cộng đồng",
+  "nav.community": "Địa điểm đề xuất",
   "nav.tips": "Sự kiện trực tiếp",
   "nav.map": "Bản đồ",
   "nav.mypage": "Cá nhân",
@@ -379,6 +379,8 @@ export default {
   "home.rtEmpty": "Điểm đến sẽ hiện ở đây khi du khách thêm địa điểm vào bài viết.",
   "home.popTitle": "Điểm đến phổ biến",
   "home.popEmpty": "Chưa có điểm đến phổ biến.",
+  "home.searchTitle": "Tìm kiếm phổ biến",
+  "home.searchEmpty": "Tìm kiếm phổ biến sẽ hiện ở đây khi có đủ lượt tìm.",
   "home.nearTitle": "Địa điểm & buổi gặp gần tôi",
   "home.nearText": "Xem các địa điểm phổ biến và buổi gặp sắp tới quanh bạn.",
   "home.nearBtn": "Xem khu vực của tôi",

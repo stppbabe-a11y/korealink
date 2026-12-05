@@ -73,15 +73,23 @@ function nearCard() {
     h('div', { class: 'dc-controls' }, select, btn), msg, result);
 }
 
+function searchRow(x, i) {
+  return h('a', { class: 'dc-row', href: searchHref(x.term) },
+    h('span', { class: 'dc-rank' }, String(i + 1)),
+    h('span', { class: 'dc-name' }, x.term),
+    h('span', { class: 'dc-count dc-people' }, icon('users', 14), String(x.searchers)));
+}
+
 export function discoverBoards() {
   const wrap = h('section', { class: 'home-sec dc-grid' });
   const live = h('div', { class: 'card dc-card' }, cardHead('activity', t('home.rtTitle')), spinner());
-  const pop = h('div', { class: 'card dc-card' }, cardHead('pin', t('home.popTitle')), spinner());
+  const pop = h('div', { class: 'card dc-card' }, cardHead('search', t('home.searchTitle')), spinner());
   wrap.append(live, nearCard(), pop);
   boardData().then((d) => {
     live.replaceWith(boardCard({ iconName: 'activity', title: t('home.rtTitle'), list: d.live, emptyKey: 'home.rtEmpty',
       extra: h('span', { class: 'dc-range' }, t('home.rtRange')) }));
-    pop.replaceWith(boardCard({ iconName: 'pin', title: t('home.popTitle'), list: d.popular, emptyKey: 'home.popEmpty' }));
+    pop.replaceWith(h('div', { class: 'card dc-card' }, cardHead('search', t('home.searchTitle')),
+      d.searches.length ? h('div', { class: 'dc-list' }, d.searches.map(searchRow)) : h('p', { class: 'muted dc-empty' }, t('home.searchEmpty'))));
   }).catch(() => { live.remove(); pop.remove(); });
   return wrap;
 }

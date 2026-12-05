@@ -351,7 +351,7 @@ export default {
   // ---- 디자인 리뉴얼(홈/푸터/소개) ----
   "nav.home": "首頁",
   "nav.discover": "探索",
-  "nav.community": "社群",
+  "nav.community": "推薦旅遊景點",
   "nav.tips": "即時活動",
   "nav.map": "地圖",
   "nav.mypage": "我的",
@@ -379,6 +379,8 @@ export default {
   "home.rtEmpty": "旅客在貼文中加入地點後，會顯示在這裡。",
   "home.popTitle": "熱門目的地",
   "home.popEmpty": "目前還沒有熱門目的地。",
+  "home.searchTitle": "熱門搜尋",
+  "home.searchEmpty": "累積足夠搜尋後，熱門搜尋會顯示在這裡。",
   "home.nearTitle": "我附近的景點與聚會",
   "home.nearText": "看看附近的熱門地點與即將舉行的聚會。",
   "home.nearBtn": "查看我的位置",

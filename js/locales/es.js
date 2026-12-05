@@ -351,7 +351,7 @@ export default {
   // ---- 디자인 리뉴얼(홈/푸터/소개) ----
   "nav.home": "Inicio",
   "nav.discover": "Descubrir",
-  "nav.community": "Comunidad",
+  "nav.community": "Lugares recomendados",
   "nav.tips": "Eventos en vivo",
   "nav.map": "Mapa",
   "nav.mypage": "Mi perfil",
@@ -379,6 +379,8 @@ export default {
   "home.rtEmpty": "Los destinos aparecerán aquí cuando los viajeros añadan un lugar a sus publicaciones.",
   "home.popTitle": "Destinos populares",
   "home.popEmpty": "Aún no hay destinos populares.",
+  "home.searchTitle": "Búsquedas populares",
+  "home.searchEmpty": "Las búsquedas populares aparecerán aquí cuando haya suficientes búsquedas.",
   "home.nearTitle": "Lugares y quedadas cerca de mí",
   "home.nearText": "Descubre lugares populares y próximas quedadas cerca de ti.",
   "home.nearBtn": "Ver mi zona",

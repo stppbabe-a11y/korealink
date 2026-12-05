@@ -7,7 +7,7 @@ import { spinner, emptyState, errorBox } from '../../core/ui.js';
 import { friendlyError } from '../../core/errors.js';
 import { CATEGORIES, isCategory } from './categories.js';
 import { regionChips, initialRegion } from '../../core/regionChips.js';
-import { listPosts, likedPostIds } from './posts.service.js';
+import { listPosts, likedPostIds, logSearch } from './posts.service.js';
 import { postCard } from './postCard.js';
 
 export function postListView({ root, query }) {
@@ -90,6 +90,7 @@ export function postListView({ root, query }) {
 
   function reload() { page = 0; fetchPage(true); }
 
+  search.addEventListener('change', () => logSearch(search.value));   // 엔터/입력 완료 때 한 번만 기록 (인기 검색어)
   search.addEventListener('input', debounce(() => { filters.q = search.value.trim(); sync(); reload(); }, 400));
   sortSel.addEventListener('change', () => { filters.sort = sortSel.value; sync(); reload(); });
 
