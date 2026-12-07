@@ -7,7 +7,7 @@
 //     숫자(like_count)는 서버 트리거가 +1/-1 로만 바꿉니다. (동시에 눌러도 숫자가 틀어지지 않음)
 //   - 사진: 새로 고른 사진만 업로드하고, 지운 사진만 저장소에서 삭제합니다.
 import { sb } from '../../core/supabase.js';
-import { userId } from '../../core/store.js';
+import { userId, isLoggedIn } from '../../core/store.js';
 import { compressPostImage, PHOTO_POST, extOf, randomId, escapeLike, diff, isEmpty } from '../../core/utils.js';
 import { publicUrl } from '../../core/supabase.js';
 
@@ -33,7 +33,7 @@ export async function listPosts({ category = '', region = '', q = '', sort = 'la
   if (region) query = query.eq('region', region);
   if (authorId) query = query.eq('author_id', authorId);
   const term = cleanSearch(q);
-  if (term) query = query.or(`title.ilike.%${term}%,body.ilike.%${term}%`);
+  if (term) query = query.or(`title.ilike.%${term}%,body.ilike.%${term}%,place_name.ilike.%${term}%`);
   query = sort === 'popular'
     ? query.order('like_count', { ascending: false }).order('created_at', { ascending: false })
     : query.order('created_at', { ascending: false });
@@ -41,6 +41,13 @@ export async function listPosts({ category = '', region = '', q = '', sort = 'la
   const { data, error } = await query.range(from, from + PAGE_SIZE);   // 한 개 더 받아서 "다음 페이지 있음" 판단
   if (error) throw error;
   return { posts: data.slice(0, PAGE_SIZE), hasMore: data.length > PAGE_SIZE };
+}
+
+// 검색어 기록(인기 검색어용): 로그인 회원만, 실패해도 조용히 무시. 서버가 정리/중복 제거/한도를 처리합니다.
+export function logSearch(term) {
+  const q = String(term ?? '').trim();
+  if (q.length < 2 || !isLoggedIn()) return;
+  sb.rpc('log_search', { p_term: q.slice(0, 30) }).then(() => {}, () => {});
 }
 
 export async function getPost(id) {
@@ -123,7 +130,7 @@ const placeFields = (place, rating) => ({
 });
 
 export async function createPost({ title, body, category, area, region, files, place, rating }) {
-  const images = await uploadImages(files);
+  const images = await uploadImages(files);   // files = 고른 순서 그대로
   const { data, error } = await sb.from('posts')
     .insert({ title, body, category, area: area || null, region: region || null, images, ...placeFields(place, rating) })
     .select('id').single();
@@ -131,11 +138,11 @@ export async function createPost({ title, body, category, area, region, files, p
   return data.id;
 }
 
-// order: 화면에 보이는 사진 순서 그대로의 목록. 문자열 = 기존 사진 경로, File = 새 사진 (순서를 바꿔도 그대로 저장)
-export async function updatePost(original, { title, body, category, area, region, order, place, rating }) {
-  const newPaths = await uploadImages(order.filter((x) => typeof x !== 'string'));
+export async function updatePost(original, { title, body, category, area, region, items, place, rating }) {
+  // items = 화면에 보이는 순서 그대로의 사진 목록 (기존 경로 글자 또는 새 파일). 새 파일만 올리고 자리에 끼워 넣음
+  const newPaths = await uploadImages(items.filter((x) => typeof x !== 'string'));
   let n = 0;
-  const images = order.map((x) => (typeof x === 'string' ? x : newPaths[n++]));
+  const images = items.map((x) => (typeof x === 'string' ? x : newPaths[n++]));
   const next = { title, body, category, area: area || null, region: region || null, images, ...placeFields(place, rating) };
   const changes = diff(original, next);                        // ★ 바뀐 칸만
   if (isEmpty(changes)) return false;                          // 바뀐 게 없으면 서버 요청 없음

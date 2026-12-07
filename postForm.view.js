@@ -1,5 +1,5 @@
 // postForm.view.js | 글 쓰기 / 글 고치기 화면 (사진 최대 6장)
-import { REGION_IDS, guessRegion } from '../../core/regions.js';
+import { REGION_IDS, guessRegionFromText } from '../../core/regions.js';
 import { h, icon, clear } from '../../core/dom.js';
 import { t } from '../../core/i18n.js';
 import { field, formError, runBusy } from '../../core/form.js';
@@ -10,7 +10,6 @@ import { userId } from '../../core/store.js';
 import { CATEGORIES } from './categories.js';
 import { MAX_IMAGES, createPost, updatePost, getPost, validateImageFiles, imageUrl } from './posts.service.js';
 import { ratingInput } from './rating.js';
-import { openMapPicker, mountPlaceMap } from '../map/mapPicker.js';
 
 export function newPostView(ctx) { return renderForm(ctx, null); }
 
@@ -27,48 +26,49 @@ export async function editPostView(ctx) {
 function renderForm({ root }, post) {
   const editing = !!post;
   const title = field({ label: t('post.title'), name: 'title', required: true, minlength: 1, maxlength: 120, value: post?.title ?? '' });
-  const category = field({ label: t('post.category'), name: 'category', type: 'select', value: post?.category ?? 'sightseeing',
+  const category = field({ label: t('post.category'), name: 'category', optionalMark: false, type: 'select', value: post?.category ?? 'sightseeing',
     options: CATEGORIES.map((c) => ({ value: c, label: t(`cat.${c}`) })) });
-  const region = field({ label: t('region.label'), name: 'region', type: 'select', value: post?.region ?? '', options: [{ value: '', label: t('region.select') }, ...REGION_IDS.map((r) => ({ value: r, label: t(`region.${r}`) }))] });
+  const region = field({ label: t('region.label'), name: 'region', optionalMark: false, type: 'select', value: post?.region ?? '', options: [{ value: '', label: t('region.select') }, ...REGION_IDS.map((r) => ({ value: r, label: t(`region.${r}`) }))] });
   let regionTouched = !!post?.region;
   region.input.addEventListener('change', () => { regionTouched = true; });
-  const area = field({ label: t('post.area'), name: 'area', maxlength: 60, value: post?.area ?? '', placeholder: t('post.areaPlaceholder') });
   const body = field({ label: t('post.body'), name: 'body', type: 'textarea', required: true, minlength: 1, maxlength: 5000, rows: 8,
     value: post?.body ?? '', placeholder: t('post.bodyPlaceholder') });
   const err = formError();
 
-  // 사진 상태: 한 줄 목록(items) = 기존 사진({ path }) + 새로 고른 파일({ file }). 화살표로 순서를 바꿀 수 있고, 맨 앞 사진이 대표 사진입니다.
-  let items = (post?.images ?? []).map((path) => ({ path }));
+  // 사진 상태: 기존 사진(유지할 것) + 새로 고른 파일
+  let items = [...(post?.images ?? [])];     // 순서 그대로: 기존 사진(경로 글자) 또는 새 파일(File)
   const urls = new Map();                 // File -> 미리보기 주소 (나중에 반드시 해제)
   const previews = h('div', { class: 'thumbs' });
   const picker = h('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp,image/heic,image/heif', multiple: true, hidden: true });
   const addBtn = h('button', { class: 'thumb thumb-add', type: 'button', 'aria-label': t('post.addPhotos'), onClick: () => picker.click() },
     icon('image', 24), h('span', null, t('post.addPhotos')));
 
-  function move(i, dir) {
-    const j = i + dir;
+  function move(i, d) {
+    const j = i + d;
     if (j < 0 || j >= items.length) return;
     [items[i], items[j]] = [items[j], items[i]];
     renderThumbs();
   }
-  function removeItem(it) {
-    if (it.file) { URL.revokeObjectURL(urls.get(it.file)); urls.delete(it.file); }
-    items = items.filter((x) => x !== it); renderThumbs();
-  }
   function renderThumbs() {
     clear(previews);
     items.forEach((it, i) => {
-      if (it.file && !urls.has(it.file)) urls.set(it.file, URL.createObjectURL(it.file));
-      const src = it.file ? urls.get(it.file) : imageUrl(it.path, { thumb: true });
-      previews.append(h('div', { class: 'thumb' },
-        h('img', { src, alt: '' }),
-        h('span', { class: 'thumb-no' }, String(i + 1)),
-        h('button', { class: 'thumb-x', type: 'button', 'aria-label': t('common.remove'), onClick: () => removeItem(it) }, icon('x', 14)),
-        items.length > 1 && h('div', { class: 'thumb-move' },
-          h('button', { type: 'button', 'aria-label': t('post.photoEarlier'), disabled: i === 0, onClick: () => move(i, -1) }, icon('back', 14)),
-          h('button', { type: 'button', 'aria-label': t('post.photoLater'), disabled: i === items.length - 1, onClick: () => move(i, 1) }, icon('arrow', 14)))));
+      const isFile = typeof it !== 'string';
+      if (isFile && !urls.has(it)) urls.set(it, URL.createObjectURL(it));
+      previews.append(thumb(isFile ? urls.get(it) : imageUrl(it, { thumb: true }), i, () => {
+        if (isFile) { URL.revokeObjectURL(urls.get(it)); urls.delete(it); }
+        items = items.filter((x) => x !== it); renderThumbs();
+      }));
     });
     if (items.length < MAX_IMAGES) previews.append(addBtn);
+  }
+  function thumb(src, i, onRemove) {
+    return h('div', { class: 'thumb' },
+      h('img', { src, alt: '', draggable: false }),
+      h('span', { class: 'thumb-no' }, String(i + 1)),
+      h('button', { class: 'thumb-x', type: 'button', 'aria-label': t('common.remove'), onClick: onRemove }, icon('x', 14)),
+      items.length > 1 && h('div', { class: 'thumb-move' },
+        h('button', { type: 'button', 'aria-label': t('post.moveLeft'), disabled: i === 0, onClick: () => move(i, -1) }, '◀'),
+        h('button', { type: 'button', 'aria-label': t('post.moveRight'), disabled: i === items.length - 1, onClick: () => move(i, 1) }, '▶')));
   }
   picker.addEventListener('change', () => {
     err.set('');
@@ -76,66 +76,38 @@ function renderForm({ root }, post) {
     picker.value = '';
     try {
       validateImageFiles(picked, items.length);
-      items = [...items, ...picked.map((file) => ({ file }))];
+      items = [...items, ...picked];
       renderThumbs();
     } catch (ex) {
       err.set(ex.message === 'image_count' ? t('post.maxPhotos', { n: MAX_IMAGES }) : friendlyError(ex));
     }
   });
 
-  // ---- 위치 (카카오톡처럼 + 버튼 -> 위치) ----------------------------------------
-  let place = post?.lat != null ? { place_name: post.place_name ?? '', lat: post.lat, lng: post.lng } : null;
-  let stopPlaceMap = () => {};
-  const placeBox = h('div', { class: 'place-card', hidden: true });
-  async function renderPlace() {
-    stopPlaceMap();
-    stopPlaceMap = () => {};
-    clear(placeBox);
-    placeBox.hidden = !place;
-    if (!place) return;
-    const preview = h('div', { class: 'map-mini' });
-    placeBox.append(
-      h('div', { class: 'place-head' }, icon('pin', 18), h('strong', null, place.place_name || t('map.unnamed')),
-        h('span', { class: 'spacer' }),
-        h('button', { class: 'btn btn-text btn-sm', type: 'button', onClick: pickPlace }, t('map.change')),
-        h('button', { class: 'btn btn-text btn-sm danger', type: 'button', onClick: () => { place = null; renderPlace(); } }, t('map.removePlace'))),
-      preview);
-    stopPlaceMap = await mountPlaceMap(preview, { lat: place.lat, lng: place.lng });
-  }
-  async function pickPlace() {
-    closeMenu();
-    const chosen = await openMapPicker(place);
-    if (chosen) {
-      place = chosen; renderPlace();
-      const g = guessRegion(chosen.lat, chosen.lng);
-      if (g && !regionTouched) region.input.value = g;       // 지도에서 고른 장소로 지역을 추천 (직접 고른 적이 없을 때만)
-    }
-  }
-
-  // + 버튼 메뉴: 사진 / 위치
-  const menu = h('div', { class: 'attach-menu', hidden: true, role: 'menu' },
-    h('button', { class: 'attach-item', type: 'button', role: 'menuitem', onClick: () => { closeMenu(); picker.click(); } },
-      icon('image', 22), h('span', null, t('post.attachPhotos'))),
-    h('button', { class: 'attach-item', type: 'button', role: 'menuitem', onClick: pickPlace },
-      icon('pin', 22), h('span', null, t('post.attachLocation'))));
-  const plus = h('button', { class: 'plus-btn', type: 'button', 'aria-haspopup': 'menu', 'aria-expanded': 'false', 'aria-label': t('post.attach') }, icon('plus', 22));
-  function closeMenu() { menu.hidden = true; plus.setAttribute('aria-expanded', 'false'); }
-  plus.addEventListener('click', () => {
-    menu.hidden = !menu.hidden;
-    plus.setAttribute('aria-expanded', String(!menu.hidden));
+  // ---- 장소: 이름이나 주소를 글자로 적기만 합니다 (모임과 동일). 글 화면에서 누르면 네이버/카카오/구글/OSM 으로 검색해 열림 ----
+  const place = field({ label: '', name: 'place', maxlength: 150, value: post?.place_name ?? '', placeholder: t('post.placePlaceholder') });
+  place.input.addEventListener('input', () => {
+    const g = guessRegionFromText(place.input.value);
+    if (g && !regionTouched) region.input.value = g;            // 주소에 시·도 이름이 있으면 지역 추천 (직접 고른 적이 없을 때만)
   });
-  const mapQuick = h('button', { class: 'map-quick', type: 'button', onClick: pickPlace }, icon('pin', 16), t('post.attachMap'));   // + 옆 "지도" 바로가기
-  const attachRow = h('div', { class: 'attach-row' }, plus, menu, mapQuick);
+  // 글자를 바꾸지 않았다면 기존 좌표는 유지, 바꿨다면 좌표는 비움 / 비워 두면 장소 없음
+  const readPlace = () => {
+    const name = place.input.value.trim();
+    if (!name) return null;
+    const same = post?.place_name === name;
+    return { place_name: name, lat: same ? (post.lat ?? null) : null, lng: same ? (post.lng ?? null) : null };
+  };
 
   // ---- 별점 (글쓴이가 직접 줌, 선택) ----
   const rating = ratingInput(post?.rating ?? null);
-  const ratingField = h('div', { class: 'field' }, h('label', null, t('post.rating'), h('span', { class: 'optional' }, ` (${t('common.optional')})`)),
+  const ratingField = h('div', { class: 'field' }, h('label', null, t('post.rating')),
     rating.el, h('p', { class: 'hint' }, t('post.ratingHint')));
 
   const form = h('form', { class: 'stack card form-card' },
     h('h1', null, editing ? t('post.editTitle') : t('post.newTitle')),
-    title.root, category.root, region.root, area.root, body.root,
-    attachRow, placeBox, ratingField,
+    title.root, category.root, region.root, body.root,
+    h('div', { class: 'field' }, h('label', { for: place.input.id }, t('post.place')),
+      place.input, h('p', { class: 'hint' }, t('post.placeHint'))),
+    ratingField,
     h('div', { class: 'field' }, h('label', null, t('post.photos'), h('span', { class: 'optional' }, ` (${t('common.optional')})`)),
       previews, picker, h('p', { class: 'hint' }, t('post.photoHint', { n: MAX_IMAGES }))),
     err.el,
@@ -148,14 +120,14 @@ function renderForm({ root }, post) {
     err.set('');
     const values = {
       title: title.input.value.trim(), body: body.input.value.trim(),
-      category: category.input.value, region: region.input.value, area: area.input.value.trim(),
-      place, rating: rating.get(),
+      category: category.input.value, region: region.input.value, area: post?.area ?? '',
+      place: readPlace(), rating: rating.get(),
     };
     if (values.title.length < 1 || values.body.length < 1) return err.set(t('post.tooShort'));
     try {
       const result = await runBusy(form, async () => {
-        if (!editing) return { id: await createPost({ ...values, files: items.map((it) => it.file).filter(Boolean) }), changed: true };
-        return { id: post.id, changed: await updatePost(post, { ...values, order: items.map((it) => it.file ?? it.path) }) };
+        if (!editing) return { id: await createPost({ ...values, files: items }), changed: true };
+        return { id: post.id, changed: await updatePost(post, { ...values, items }) };
       });
       if (!result.changed) toast(t('common.nothingChanged'));
       else toast(editing ? t('common.saved') : t('post.published'), 'success');
@@ -167,6 +139,5 @@ function renderForm({ root }, post) {
 
   root.append(form);
   renderThumbs();
-  renderPlace();
-  return () => { stopPlaceMap(); for (const u of urls.values()) URL.revokeObjectURL(u); urls.clear(); };
+  return () => { for (const u of urls.values()) URL.revokeObjectURL(u); urls.clear(); };
 }
