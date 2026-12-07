@@ -8,13 +8,12 @@ import { VISITKOREA, HOTLINE, REGIONS } from './events.data.js';
 import { REGION_IDS } from '../../core/regions.js';
 import { extLink, lazyLink } from '../../core/extLink.js';
 import { state } from '../../core/store.js';
+import { myRegion } from '../../core/regionChips.js';   // 설정에서 켠 경우에만 내 거주 지역이 ★로 맨 앞에 나옴 (기본은 전국)
 import { resolveHomepage, listEvents, refreshNow, isOngoing, ktoStatus } from './events.service.js';
 
 const regionOf = (id) => (id === 'gyeongju' ? 'gyeongbuk' : id);      // 경주는 경북 소속
 const ext = (href, ...kids) => extLink({ class: 'btn btn-soft btn-sm', href }, ...kids, icon('external', 14));
 
-// 내가 "거주 지역"으로 정한 지역 (한국 밖이면 없음). 이 지역은 목록 맨 앞에 ★로 보여 줍니다.
-const myRegion = () => { const r = state.profile?.residence_region; return REGION_IDS.includes(r) ? r : ''; };
 
 // 행사 카드를 누르면 그 행사의 공식 홈페이지로 바로 이동. 한국관광공사에 홈페이지가 없는 행사만 "구글 검색"으로 대체합니다
 const searchUrl = (title, lang) => `https://www.google.com/search?q=${encodeURIComponent(lang === 'ko' ? title : `${title} Korea`)}`;

@@ -4,9 +4,23 @@ import { t } from './i18n.js';
 import { state } from './store.js';
 import { REGION_IDS } from './regions.js';
 
-export const myRegion = () => { const r = state.profile?.residence_region; return REGION_IDS.includes(r) ? r : ''; };
+// "내 거주 지역을 맨 앞(★)에 두고 처음부터 그 지역만 보기" 설정. 기본은 꺼짐(= 처음에는 전국). 프로필 수정 화면에서 켤 수 있고, 이 기기에만 저장됩니다.
+const FIRST_KEY = 'kl_region_first';
+export function regionFirst() {
+  try { return localStorage.getItem(FIRST_KEY) === '1'; } catch { return false; }
+}
+export function setRegionFirst(on) {
+  try { if (on) localStorage.setItem(FIRST_KEY, '1'); else localStorage.removeItem(FIRST_KEY); } catch { /* 저장 불가 환경이면 무시 */ }
+}
 
-// 처음 열 때 선택할 지역: 주소에 지역이 있으면 그 지역, 'all' 이면 전국, 아무것도 없으면 "내가 프로필에 설정한 거주 지역"
+// 설정이 켜져 있을 때만 내 거주 지역을 돌려줍니다 (꺼져 있으면 '' = 전국, ★ 도 없음)
+export const myRegion = () => {
+  if (!regionFirst()) return '';
+  const r = state.profile?.residence_region;
+  return REGION_IDS.includes(r) ? r : '';
+};
+
+// 처음 열 때 선택할 지역: 주소에 지역이 있으면 그 지역, 'all' 이면 전국, 아무것도 없으면 (설정이 켜져 있을 때만) 내 거주 지역, 아니면 전국
 export function initialRegion(raw) {
   if (raw === 'all') return '';
   if (REGION_IDS.includes(raw)) return raw;

@@ -2,7 +2,7 @@
 import { legalLinks } from '../legal/legalLinks.js';
 import { h, icon } from '../../core/dom.js';
 import { t, formatDate, LANGS, getLang, setLang } from '../../core/i18n.js';
-import { state, isAdmin, isLoggedIn, userId, emit } from '../../core/store.js';
+import { state, isAdmin, userId, emit } from '../../core/store.js';
 import { field, formError, runBusy } from '../../core/form.js';
 import { avatar, displayName, flagBadge, flagImg, toast, confirmDialog, errorBox } from '../../core/ui.js';
 import { friendlyError } from '../../core/errors.js';
@@ -14,8 +14,7 @@ import * as svc from './profile.service.js';
 import { interestChips, interestPicker } from './interests.js';
 import { pointsPanel } from '../points/points.js';
 import { REGION_IDS } from '../../core/regions.js';
-import { blockButton, unblockButton, blockedListCard } from '../blocks/blocks.ui.js';
-import { isBlockedByMe } from '../blocks/blocks.service.js';
+import { regionFirst, setRegionFirst } from '../../core/regionChips.js';
 
 // ------------------------------------------------------------------ 공통 조각
 const GENDERS = ['female', 'male', 'nonbinary', 'other'];
@@ -111,6 +110,10 @@ export function myProfileView({ root }) {
   const display = field({ label: t('auth.displayName'), name: 'display', required: true, maxlength: 40, value: me.display_name ?? '' });
   const country = field({ label: t('profile.nationality'), name: 'country', required: true, type: 'select', value: me.country ?? '', options: [{ value: '', label: '—' }, ...countryOptions()] });
   const residence = field({ label: t('profile.residence'), name: 'residence', required: true, type: 'select', value: me.residence_region ?? '', options: [{ value: '', label: '—' }, ...REGION_IDS.map((id) => ({ value: id, label: t(`region.${id}`) })), { value: 'abroad', label: t('profile.residence.abroad') }], hint: t('profile.residence.hint') });
+  // 지역 목록에서 내 거주 지역을 맨 앞(★)에 두고 처음부터 그 지역만 보기 (기본: 꺼짐 = 전국). 이 기기에만 저장되며 바로 적용됩니다.
+  const firstCb = h('input', { type: 'checkbox', checked: regionFirst() });
+  firstCb.addEventListener('change', () => { setRegionFirst(firstCb.checked); toast(t('common.saved'), 'success'); });
+  const firstRow = h('label', { class: 'switch-row' }, firstCb, h('span', null, h('strong', null, t('profile.regionFirst')), h('small', { class: 'muted' }, t('profile.regionFirstHint'))));
   const gender = field({ label: t('profile.gender'), name: 'gender', required: true, type: 'select', value: me.gender ?? '', options: [{ value: '', label: '—' }, ...GENDERS.map((g) => ({ value: g, label: t(`gender.${g}`) }))] });
   const birth = withVisibility(field({ label: t('profile.birthYear'), name: 'birth', type: 'number', min: 1900, max: thisYear(), step: 1, inputmode: 'numeric', value: me.birth_year ?? '', placeholder: '1995', hint: t('profile.birthYearHint') }), me.show_age);
   const bio = field({ label: t('profile.bio'), name: 'bio', type: 'textarea', rows: 3, maxlength: 300, value: me.bio ?? '', placeholder: t('profile.bioPlaceholder') });
@@ -120,7 +123,7 @@ export function myProfileView({ root }) {
   const form = h('form', { class: 'card stack' },
     h('h2', null, t('profile.edit')),
     h('p', { class: 'hint' }, t('profile.privacyIntro')),
-    username.root, display.root, country.root, residence.root, gender.root, bio.root, interests.root, birth.root, lang.root, err.el,
+    username.root, display.root, country.root, residence.root, firstRow, gender.root, bio.root, interests.root, birth.root, lang.root, err.el,
     h('button', { class: 'btn btn-primary', type: 'submit' }, t('common.save')));
 
   form.addEventListener('submit', async (e) => {
@@ -172,7 +175,7 @@ export function myProfileView({ root }) {
 
   const feed = postFeed({ authorId: me.id, emptyText: t('profile.noPostsMine') });
   paintHeader();
-  root.append(header, pts.el, form, blockedListCard(), h('h2', { class: 'section-title' }, t('profile.myPosts')), feed.el, account);
+  root.append(header, pts.el, form, h('h2', { class: 'section-title' }, t('profile.myPosts')), feed.el, account);
   return () => feed.destroy();
 }
 
@@ -184,8 +187,6 @@ export async function userProfileView({ root, params }) {
   const mine = p.id === userId();
   const full = mine && state.profile ? { ...p, ...state.profile } : p;     // 내 공개 화면에서는 비공개 칸도 "나만 보임"으로 함께 표시
   const details = detailList(full, { mine });
-  const blocked = !mine && isLoggedIn() ? await isBlockedByMe(p.id).catch(() => false) : false;
-  const blockBox = !mine && isLoggedIn() && (blocked ? unblockButton(p) : blockButton(p, { cls: 'btn btn-outline btn-sm' }));
   root.append(
     h('button', { class: 'back-link btn btn-text', type: 'button', onClick: () => history.back() }, icon('back', 18), t('common.back')),
     h('div', { class: 'card profile-head' },
@@ -196,8 +197,7 @@ export async function userProfileView({ root, params }) {
         full.bio && h('p', { class: 'bio' }, full.bio),
         interestChips(full.interests),
         details,
-        h('p', { class: 'muted small' }, t('profile.joined', { date: formatDate(p.created_at) })),
-        blockBox)),
+        h('p', { class: 'muted small' }, t('profile.joined', { date: formatDate(p.created_at) })))),
     h('h2', { class: 'section-title' }, t('profile.posts')),
     feed.el);
   return () => feed.destroy();
