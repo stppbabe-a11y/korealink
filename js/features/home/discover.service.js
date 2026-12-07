@@ -44,10 +44,17 @@ async function popularSearches() {
   } catch { return []; }
 }
 
+// 실시간 조회수 TOP5: 최근 7일 동안 그 장소가 적힌 글들의 조회 수 합계 (서버 함수 top_places_by_views, SQL 026). 아직 적용 전이면 빈 목록.
+async function topByViews() {
+  try {
+    const { data, error } = await sb.rpc('top_places_by_views', { p_days: RECENT_DAYS, p_limit: 5 });
+    return error ? [] : (data ?? []);
+  } catch { return []; }
+}
+
 export async function boardData() {
-  const [posts, searches] = await Promise.all([fetchPosts(), popularSearches()]);
-  const since = Date.now() - RECENT_DAYS * 86400000;
-  return { live: rankPlaces(posts, { sinceMs: since, limit: 5 }), searches };
+  const [live, searches] = await Promise.all([topByViews(), popularSearches()]);
+  return { live, searches };
 }
 
 // 선택한 지역의 인기 장소 + 다가오는 모임

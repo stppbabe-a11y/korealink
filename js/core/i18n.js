@@ -83,6 +83,11 @@ export function formatDate(dateLike, opts = { year: 'numeric', month: 'short', d
   return new Intl.DateTimeFormat(current, opts).format(new Date(dateLike));
 }
 
+// "2026. 12. 8. 06:23" 처럼 날짜+시간 (글·댓글 작성 시각 표시용)
+export function formatStamp(dateLike) {
+  return new Intl.DateTimeFormat(current, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(dateLike));
+}
+
 export function formatTime(dateLike) {
   return new Intl.DateTimeFormat(current, { hour: '2-digit', minute: '2-digit' }).format(new Date(dateLike));
 }

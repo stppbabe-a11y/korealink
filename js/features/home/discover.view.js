@@ -16,7 +16,7 @@ function placeRow(p, i) {
       ? h('img', { src: imageUrl(p.cover, { thumb: true }), alt: '', loading: 'lazy', decoding: 'async', onError: (e) => e.target.remove() })
       : icon('pin', 18)),
     h('span', { class: 'dc-name' }, p.name),
-    h('span', { class: 'dc-count' }, t('home.postsN', { n: p.posts })));
+    h('span', { class: 'dc-count' }, p.views != null ? t('home.viewsN', { n: p.views }) : t('home.postsN', { n: p.posts })));
 }
 
 const cardHead = (iconName, title, extra) => h('div', { class: 'dc-head' },

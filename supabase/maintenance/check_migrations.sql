@@ -86,3 +86,6 @@ select * from (
 
 -- 025 (내 글 알림): 아래가 true 면 적용됨
 select '025 내 글 알림' as item, exists (select 1 from pg_trigger where tgname = 'notify_like_trg') as applied;
+
+-- 026 (조회수): 아래가 true 면 적용됨
+select '026 조회수' as item, exists (select 1 from pg_proc where proname = 'record_post_view') as applied;

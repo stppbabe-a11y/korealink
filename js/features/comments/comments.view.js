@@ -1,6 +1,6 @@
 // comments.view.js | 댓글 영역 (댓글 쓰기 / 대댓글 / 수정 / 삭제 / 좋아요 / 신고)
 import { h, icon, clear } from '../../core/dom.js';
-import { t, timeAgo } from '../../core/i18n.js';
+import { t, timeAgo, formatStamp } from '../../core/i18n.js';
 import { isLoggedIn, userId, isAdmin } from '../../core/store.js';
 import { avatar, displayName, nameWithFlag, confirmDialog, toast, spinner, errorBox } from '../../core/ui.js';
 import { friendlyError } from '../../core/errors.js';
@@ -55,7 +55,7 @@ export function commentSection(postId, { onTotal } = {}) {
     const actions = h('div', { class: 'comment-actions' });
     const replyBox = h('div', { class: 'reply-box' });
     const repliesEl = h('div', { class: 'replies' }, c.replies.map((r) => node(r, true)));
-    const meta = h('span', { class: 'muted small' }, timeAgo(c.created_at), c.updated_at !== c.created_at && ` · ${t('common.edited')}`);
+    const meta = h('span', { class: 'muted small' }, `${timeAgo(c.created_at)} · ${formatStamp(c.created_at)}`, c.updated_at !== c.created_at && ` · ${t('common.edited')}`);
 
     actions.append(likeButton({ liked: c.liked, count: c.like_count, size: 16, toggle: (v) => setCommentLike(c.id, v) }));
     const trBtn = translateButton({ kind: 'comment', id: c.id, body: bodyEl });
@@ -107,7 +107,7 @@ export function commentSection(postId, { onTotal } = {}) {
             toast(t('common.saved'), 'success');
           }
           bodyEl.textContent = c.body;
-          meta.textContent = `${timeAgo(c.created_at)}${c.updated_at !== c.created_at ? ` · ${t('common.edited')}` : ''}`;
+          meta.textContent = `${timeAgo(c.created_at)} · ${formatStamp(c.created_at)}${c.updated_at !== c.created_at ? ` · ${t('common.edited')}` : ''}`;
           bodyEl.hidden = false;
           form.remove();
         },

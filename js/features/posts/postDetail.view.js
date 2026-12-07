@@ -1,12 +1,12 @@
 // postDetail.view.js | 글 상세 (사진 갤러리 / 좋아요 / 수정·삭제 / 신고 / 댓글)
 import { h, icon } from '../../core/dom.js';
-import { t, timeAgo, formatDate } from '../../core/i18n.js';
+import { t, timeAgo, formatStamp } from '../../core/i18n.js';
 import { userId, isAdmin, isLoggedIn } from '../../core/store.js';
 import { avatar, nameWithFlag, confirmDialog, openDialog, toast, errorBox } from '../../core/ui.js';
 import { friendlyError } from '../../core/errors.js';
 import { navigate } from '../../core/router.js';
 import { likeButton } from './likeButton.js';
-import { getPost, likedPostIds, setPostLike, deletePost, imageUrl } from './posts.service.js';
+import { getPost, likedPostIds, setPostLike, deletePost, imageUrl, recordView } from './posts.service.js';
 import { stars } from './rating.js';
 import { openMapChooser } from '../map/mapChooser.js';
 import { commentSection } from '../comments/comments.view.js';
@@ -16,6 +16,7 @@ import { translateButton } from '../translate/translate.button.js';
 
 export async function postDetailView({ root, params }) {
   const post = await getPost(params.id);
+  recordView(post.id);                    // 조회수 +1 (하루 한 번, 실패해도 무시)
   if (!post) {
     root.append(errorBox(t('post.notFound')));
     return;
@@ -41,8 +42,9 @@ export async function postDetailView({ root, params }) {
 
   const commentCount = h('span', null, String(post.comment_count));
   const actions = h('div', { class: 'post-actions' },
+    h('span', { class: 'stat', title: t('post.views') }, icon('eye', 18), String(post.view_count ?? 0)),
     likeButton({ liked, count: post.like_count, size: 20, toggle: (v) => setPostLike(post.id, v) }),
-    h('span', { class: 'stat' }, icon('chat', 18), commentCount),
+    h('span', { class: 'stat', title: t('post.comments') }, icon('chat', 18), commentCount),
     h('span', { class: 'spacer' }),
     mine && h('a', { class: 'btn btn-soft btn-sm', href: `#/posts/${post.id}/edit` }, icon('edit', 16), t('common.edit')),
     (mine || isAdmin()) && h('button', { class: 'btn btn-soft btn-sm danger', type: 'button', onClick: remove }, icon('trash', 16), t('common.delete')),
@@ -74,7 +76,7 @@ export async function postDetailView({ root, params }) {
         avatar(post.author, 40),
         h('span', { class: 'author-text' },
           h('strong', null, nameWithFlag(post.author)),
-          h('span', { class: 'muted small' }, `${timeAgo(post.created_at)} · ${formatDate(post.created_at)}`))),
+          h('span', { class: 'muted small' }, `${timeAgo(post.created_at)} · ${formatStamp(post.created_at)}`))),
       gallery,                                                     // 사진 (크게, 세로로 스크롤)
       bodyEl,                                                      // 설명은 사진 맨 밑. 글자로만 표시, 줄바꿈은 CSS(white-space)로 처리
       translateButton({ kind: 'post', id: post.id, title: titleEl, body: bodyEl }),
