@@ -10,6 +10,7 @@ import { meetupTile } from '../meetups/meetupCard.js';
 import { homeData } from './home.service.js';
 import { koreaMap } from './koreaMap.js';
 import { discoverBoards } from './discover.view.js';
+import { FEATURES } from '../../config.js';
 
 // 관심사 카드 8개: 모임 종류(id) / 아이콘 / 색 / (있으면) 시안에서 가져온 그림
 const INTERESTS = [
@@ -36,16 +37,17 @@ function hero() {
 
 // 바로가기: 태블릿/PC = 일러스트 카드 4장, 폰 = 2x2 아이콘 타일
 function shortcuts() {
+  const spotsHref = FEATURES.mapTab ? '#/map' : '#/explore';      // 지도 탭을 숨긴 동안은 "장소" 바로가기가 커뮤니티 글로 연결됨
   const cards = [
     { img: 'card-meetups', label: 'home.cardMeetups', href: '#/meetups', w: 253, hgt: 92 },
-    { img: 'card-spots', label: 'home.cardSpots', href: '#/map', w: 246, hgt: 92 },
+    { img: 'card-spots', label: 'home.cardSpots', href: spotsHref, w: 246, hgt: 92 },
     { img: 'card-buddy', label: 'home.cardBuddy', href: '#/meetups?cat=sightseeing', w: 243, hgt: 92 },
     { img: 'card-stories', label: 'home.cardStories', href: '#/explore', w: 225, hgt: 92 },
   ];
   const tiles = [
     { icon: 'calendar', label: t('nav.meetups'), href: '#/meetups', cls: '' },
     { icon: 'users', label: t('home.buddies'), href: '#/meetups?cat=sightseeing', cls: '' },
-    { icon: 'pin', label: t('home.placesTile'), href: '#/map', cls: 'warm' },
+    { icon: 'pin', label: t('home.placesTile'), href: spotsHref, cls: 'warm' },
     { icon: 'chat', label: t('nav.community'), href: '#/explore', cls: '' },
   ];
   return [
@@ -137,9 +139,9 @@ export function homeView({ root }) {
   let alive = true;
   homeData().then((data) => {
     if (!alive) return;
-    lower.replaceChildren(...[featured(data), upcoming(data), discoverBoards(), interests(data), community(data), mapSection(data)].filter(Boolean));
+    lower.replaceChildren(...[featured(data), upcoming(data), discoverBoards(), interests(data), community(data), FEATURES.mapTab && mapSection(data)].filter(Boolean));
   }).catch(() => {
-    if (alive) lower.replaceChildren(discoverBoards(), interests(null), mapSection({ byRegion: {} }));
+    if (alive) lower.replaceChildren(...[discoverBoards(), interests(null), FEATURES.mapTab && mapSection({ byRegion: {} })].filter(Boolean));
   });
   return () => { alive = false; };
 }

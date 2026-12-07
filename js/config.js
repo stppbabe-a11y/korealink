@@ -23,6 +23,8 @@ export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_HGi5ycwyudVncOuVIKULjg_6
 export const FEATURES = {
   googleLogin: true,   // (참고) 로그인 화면에는 구글·카카오 버튼이 항상 보입니다. 이 값은 표시 여부와 무관합니다
   kakaoLogin: true,    // Supabase 에서 Kakao 로그인을 켜 둔 상태
+  mapTab: false,       // 지도 탭(메뉴·홈 지도 카드·지도 버튼) 표시. 지도를 다시 쓰려면 true 로 바꾸세요 (서버 비용 절약용으로 숨김)
+  geocode: false,      // 글의 장소 글자를 지도 좌표로 자동 변환(서버 함수 호출). 지도 탭을 켤 때 같이 true 로 바꾸세요
 };
 
 // 푸터(화면 맨 아래)에 보일 연락처/SNS. 비워 두면(빈 글자 '') 그 항목은 화면에 나타나지 않습니다. (가짜 링크를 만들지 않기 위해)

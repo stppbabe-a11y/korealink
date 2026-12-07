@@ -1,4 +1,5 @@
 // posts.view.js | "여행하기 좋은 장소" 게시판 목록 화면 (카테고리/검색/정렬/더 보기)
+import { FEATURES } from '../../config.js';
 import { h, icon, clear } from '../../core/dom.js';
 import { t } from '../../core/i18n.js';
 import { isLoggedIn } from '../../core/store.js';
@@ -101,7 +102,7 @@ export function postListView({ root, query }) {
     h('div', { class: 'toolbar' },
       h('div', { class: 'search-wrap' }, icon('search', 18), search),
       sortSel,
-      h('a', { class: 'btn btn-soft btn-sm', href: '#/map' }, icon('map', 16), t('map.explore'))),
+      FEATURES.mapTab && h('a', { class: 'btn btn-soft btn-sm', href: '#/map' }, icon('map', 16), t('map.explore'))),
     regionBar.el, chips, status, list, more,
     isLoggedIn() && h('a', { class: 'fab', href: '#/posts/new', 'aria-label': t('post.write') }, icon('plus', 26)));
 

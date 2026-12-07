@@ -8,6 +8,8 @@ import { updateMyProfile } from './features/profile/profile.service.js';
 import { siteFooter } from './features/home/footer.js';
 
 // 컴퓨터 화면 위쪽 메뉴
+import { FEATURES } from './config.js';
+
 const TOP = [
   { key: 'home', href: '#/home', icon: 'compass', label: 'nav.discover' },
   { key: 'explore', href: '#/explore', icon: 'users', label: 'nav.community' },
@@ -44,7 +46,7 @@ export function mountShell(headerEl, navEl, footerEl) {
 
   function paint() {
     const active = state.nav;
-    const top = TOP.map((it) => link(it, 20, active));
+    const top = TOP.filter((it) => it.key !== 'map' || FEATURES.mapTab).map((it) => link(it, 20, active));
     if (isAdmin()) top.push(link({ key: 'admin', href: '#/admin', icon: 'shield', label: 'nav.admin' }, 20, active));
 
     headerEl.replaceChildren(

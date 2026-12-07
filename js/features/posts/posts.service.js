@@ -6,6 +6,7 @@
 //   - 좋아요: 글 전체를 저장하지 않고 "좋아요 기록 1줄"만 추가/삭제합니다.
 //     숫자(like_count)는 서버 트리거가 +1/-1 로만 바꿉니다. (동시에 눌러도 숫자가 틀어지지 않음)
 //   - 사진: 새로 고른 사진만 업로드하고, 지운 사진만 저장소에서 삭제합니다.
+import { FEATURES } from '../../config.js';
 import { sb } from '../../core/supabase.js';
 import { userId, isLoggedIn } from '../../core/store.js';
 import { compressPostImage, PHOTO_POST, extOf, randomId, escapeLike, diff, isEmpty } from '../../core/utils.js';
@@ -131,6 +132,7 @@ const placeFields = (place, rating) => ({
 
 // 장소 글자를 지도 좌표로 바꿔 저장 요청 (서버 함수 hyper-service, 무료 OpenStreetMap 검색). 실패해도 글 저장에는 영향 없음.
 function geocodeLater(postId) {
+  if (!FEATURES.geocode) return;                // 지도 탭을 숨긴 동안은 서버 함수를 부르지 않음 (config.js)
   Promise.resolve(sb.functions.invoke('hyper-service', { body: { post_id: postId } })).catch(() => {});
 }
 
