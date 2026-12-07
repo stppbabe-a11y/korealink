@@ -129,12 +129,18 @@ const placeFields = (place, rating) => ({
   place_name: place?.place_name ?? null, lat: place?.lat ?? null, lng: place?.lng ?? null, rating: rating || null,
 });
 
+// 장소 글자를 지도 좌표로 바꿔 저장 요청 (서버 함수 hyper-service, 무료 OpenStreetMap 검색). 실패해도 글 저장에는 영향 없음.
+function geocodeLater(postId) {
+  Promise.resolve(sb.functions.invoke('hyper-service', { body: { post_id: postId } })).catch(() => {});
+}
+
 export async function createPost({ title, body, category, area, region, files, place, rating }) {
   const images = await uploadImages(files);   // files = 고른 순서 그대로
   const { data, error } = await sb.from('posts')
     .insert({ title, body, category, area: area || null, region: region || null, images, ...placeFields(place, rating) })
     .select('id').single();
   if (error) { await removeImages(images); throw error; }
+  if (place) geocodeLater(data.id);
   return data.id;
 }
 
@@ -148,6 +154,7 @@ export async function updatePost(original, { title, body, category, area, region
   if (isEmpty(changes)) return false;                          // 바뀐 게 없으면 서버 요청 없음
   const { error } = await sb.from('posts').update(changes).eq('id', original.id);
   if (error) { await removeImages(newPaths); throw error; }
+  if ('place_name' in changes && next.place_name) geocodeLater(original.id);
   const removed = original.images.filter((p) => !next.images.includes(p));
   await removeImages(removed.filter((p) => p.startsWith(`${userId()}/`)));
   return true;

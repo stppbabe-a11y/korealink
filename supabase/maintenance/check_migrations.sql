@@ -95,3 +95,6 @@ select '027 글 제목 TOP5' as item, exists (select 1 from pg_proc where pronam
 
 -- 028 (조회수 매번 올리기): 아래가 true 면 적용됨
 select '028 조회수 매번' as item, exists (select 1 from information_schema.columns where table_name = 'post_views' and column_name = 'id') as applied;
+
+-- 029 (장소 좌표 변환): 아래가 true 면 적용됨
+select '029 지도 좌표 변환' as item, exists (select 1 from pg_proc where proname = 'geocode_use') as applied;
