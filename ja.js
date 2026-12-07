@@ -97,6 +97,8 @@ export default {
   "meet.rv.onlyMembers": "レビューを書けるのは主催者と参加した人だけです。",
   "meet.rv.closed": "この集まりのレビュー受付は終了しました。",
   "meet.rv.already": "この集まりのレビューは投稿済みです。",
+  'profile.regionFirst': "居住地域を先に表示",
+  'profile.regionFirstHint': "地域リストで居住地域(★)を先頭にして、最初からその地域を表示します。オフの場合は全国から始まります。この端末にのみ保存されます。",
   'profile.photo.change': '写真を変更', 'profile.photo.remove': '写真を削除', 'profile.photo.removeConfirm': 'プロフィール写真を削除しますか?',
   'profile.edit': 'プロフィールを編集', 'profile.country': '国', 'profile.bio': '自己紹介',
   'profile.bioPlaceholder': 'どこから来ましたか?韓国の好きなところは?', 'profile.language': '言語',

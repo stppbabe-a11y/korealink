@@ -97,6 +97,8 @@ export default {
   "meet.rv.onlyMembers": "Solo el anfitrión y quienes se unieron pueden publicar una reseña.",
   "meet.rv.closed": "Las reseñas de este encuentro están cerradas.",
   "meet.rv.already": "Ya publicaste una reseña de este encuentro.",
+  'profile.regionFirst': "Mostrar primero mi región",
+  'profile.regionFirstHint': "Pone tu región de residencia (★) al principio de las listas y abre por defecto en ella. Desactivado = empieza en todo el país. Se guarda solo en este dispositivo.",
   'profile.photo.change': 'Cambiar foto', 'profile.photo.remove': 'Quitar foto', 'profile.photo.removeConfirm': '¿Quitar tu foto de perfil?',
   'profile.edit': 'Editar perfil', 'profile.country': 'País', 'profile.bio': 'Sobre mí',
   'profile.bioPlaceholder': '¿De dónde eres? ¿Qué es lo que más te gusta de Corea?', 'profile.language': 'Idioma',

@@ -97,6 +97,8 @@ export default {
   "meet.rv.onlyMembers": "Only the host and people who joined can post a review.",
   "meet.rv.closed": "Reviews are closed for this meetup.",
   "meet.rv.already": "You already posted a review for this meetup.",
+  'profile.regionFirst': "Show my region first",
+  'profile.regionFirstHint': "Put my home region (★) first in region lists and open them on my region by default. Off = start with All Korea. Saved on this device only.",
   'profile.photo.change': 'Change photo', 'profile.photo.remove': 'Remove photo', 'profile.photo.removeConfirm': 'Remove your profile photo?',
   'profile.edit': 'Edit profile', 'profile.country': 'Country', 'profile.bio': 'About me',
   'profile.bioPlaceholder': 'Where are you from? What do you love about Korea?', 'profile.language': 'Language',

@@ -97,6 +97,8 @@ export default {
   "meet.rv.onlyMembers": "Nur Gastgeber und Teilnehmende können eine Bewertung schreiben.",
   "meet.rv.closed": "Für dieses Treffen sind keine Bewertungen mehr möglich.",
   "meet.rv.already": "Du hast für dieses Treffen schon eine Bewertung geschrieben.",
+  'profile.regionFirst': "Meine Region zuerst zeigen",
+  'profile.regionFirstHint': "Setzt deine Wohnregion (★) in Regionslisten an den Anfang und öffnet sie standardmäßig. Aus = Start mit ganz Korea. Wird nur auf diesem Gerät gespeichert.",
   'profile.photo.change': 'Foto ändern', 'profile.photo.remove': 'Foto entfernen', 'profile.photo.removeConfirm': 'Profilfoto entfernen?',
   'profile.edit': 'Profil bearbeiten', 'profile.country': 'Land', 'profile.bio': 'Über mich',
   'profile.bioPlaceholder': 'Woher kommst du? Was liebst du an Korea?', 'profile.language': 'Sprache',

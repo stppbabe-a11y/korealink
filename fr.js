@@ -97,6 +97,8 @@ export default {
   "meet.rv.onlyMembers": "Seuls l'organisateur et les participants peuvent publier un avis.",
   "meet.rv.closed": "Les avis sont fermés pour cette rencontre.",
   "meet.rv.already": "Vous avez déjà publié un avis pour cette rencontre.",
+  'profile.regionFirst': "Afficher ma région en premier",
+  'profile.regionFirstHint': "Place votre région de résidence (★) en tête des listes et l'ouvre par défaut. Désactivé = commence par toute la Corée. Enregistré uniquement sur cet appareil.",
   'profile.photo.change': 'Changer la photo', 'profile.photo.remove': 'Supprimer la photo', 'profile.photo.removeConfirm': 'Supprimer votre photo de profil ?',
   'profile.edit': 'Modifier le profil', 'profile.country': 'Pays', 'profile.bio': 'À propos de moi',
   'profile.bioPlaceholder': 'D\'où venez-vous ? Qu\'aimez-vous en Corée ?', 'profile.language': 'Langue',

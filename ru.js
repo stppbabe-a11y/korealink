@@ -97,6 +97,8 @@ export default {
   "meet.rv.onlyMembers": "Отзыв могут оставить только организатор и участники.",
   "meet.rv.closed": "Приём отзывов по этой встрече закрыт.",
   "meet.rv.already": "Вы уже оставили отзыв об этой встрече.",
+  'profile.regionFirst': "Сначала показывать мой регион",
+  'profile.regionFirstHint': "Ставит ваш регион проживания (★) первым в списках регионов и открывает его по умолчанию. Выключено = начинать со всей Кореи. Сохраняется только на этом устройстве.",
   'profile.photo.change': 'Сменить фото', 'profile.photo.remove': 'Удалить фото', 'profile.photo.removeConfirm': 'Удалить фото профиля?',
   'profile.edit': 'Изменить профиль', 'profile.country': 'Страна', 'profile.bio': 'О себе',
   'profile.bioPlaceholder': 'Откуда вы? Что вам нравится в Корее?', 'profile.language': 'Язык',

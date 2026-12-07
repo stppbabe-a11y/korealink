@@ -97,6 +97,8 @@ export default {
   "meet.rv.onlyMembers": "방장과 참여한 사람만 후기를 쓸 수 있어요.",
   "meet.rv.closed": "이 모임은 후기 작성 기간이 끝났어요.",
   "meet.rv.already": "이미 이 모임의 후기를 올렸어요.",
+  'profile.regionFirst': "내 거주 지역 먼저 보기",
+  'profile.regionFirstHint': "지역 목록에서 내 거주 지역(★)을 맨 앞에 두고 처음부터 그 지역만 보여 줘요. 꺼 두면 처음에는 전국이 보여요. 이 기기에만 저장돼요.",
   'profile.photo.change': '사진 바꾸기', 'profile.photo.remove': '사진 삭제', 'profile.photo.removeConfirm': '프로필 사진을 삭제할까요?',
   'profile.edit': '프로필 수정', 'profile.country': '국가', 'profile.bio': '자기소개',
   'profile.bioPlaceholder': '어디서 오셨나요? 한국의 어떤 점이 좋으세요?', 'profile.language': '언어',

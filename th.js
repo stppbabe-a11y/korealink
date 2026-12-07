@@ -97,6 +97,8 @@ export default {
   "meet.rv.onlyMembers": "เฉพาะเจ้าของงานและผู้ที่เข้าร่วมเท่านั้นที่โพสต์รีวิวได้",
   "meet.rv.closed": "การนัดพบนี้ปิดรับรีวิวแล้ว",
   "meet.rv.already": "คุณโพสต์รีวิวของการนัดพบนี้แล้ว",
+  'profile.regionFirst': "แสดงภูมิภาคของฉันก่อน",
+  'profile.regionFirstHint': "วางภูมิภาคที่อยู่ของคุณ (★) ไว้บนสุดของรายการและเปิดภูมิภาคนั้นเป็นค่าเริ่มต้น ปิด = เริ่มที่ทั่วประเทศ บันทึกเฉพาะบนอุปกรณ์นี้",
   'profile.photo.change': 'เปลี่ยนรูป', 'profile.photo.remove': 'ลบรูป', 'profile.photo.removeConfirm': 'ลบรูปโปรไฟล์หรือไม่?',
   'profile.edit': 'แก้ไขโปรไฟล์', 'profile.country': 'ประเทศ', 'profile.bio': 'เกี่ยวกับฉัน',
   'profile.bioPlaceholder': 'คุณมาจากที่ไหน? คุณชอบอะไรในเกาหลี?', 'profile.language': 'ภาษา',

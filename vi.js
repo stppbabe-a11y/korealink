@@ -97,6 +97,8 @@ export default {
   "meet.rv.onlyMembers": "Chỉ chủ nhóm và người đã tham gia mới đăng được đánh giá.",
   "meet.rv.closed": "Đã đóng đánh giá cho buổi gặp này.",
   "meet.rv.already": "Bạn đã đăng đánh giá cho buổi gặp này rồi.",
+  'profile.regionFirst': "Hiện vùng của tôi trước",
+  'profile.regionFirstHint': "Đặt vùng sinh sống của bạn (★) lên đầu danh sách vùng và mở sẵn vùng đó. Tắt = bắt đầu với toàn quốc. Chỉ lưu trên thiết bị này.",
   'profile.photo.change': 'Đổi ảnh', 'profile.photo.remove': 'Xóa ảnh', 'profile.photo.removeConfirm': 'Xóa ảnh đại diện?',
   'profile.edit': 'Sửa hồ sơ', 'profile.country': 'Quốc gia', 'profile.bio': 'Giới thiệu',
   'profile.bioPlaceholder': 'Bạn đến từ đâu? Bạn yêu thích điều gì ở Hàn Quốc?', 'profile.language': 'Ngôn ngữ',

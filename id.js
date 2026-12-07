@@ -97,6 +97,8 @@ export default {
   "meet.rv.onlyMembers": "Hanya tuan rumah dan peserta yang bisa menulis ulasan.",
   "meet.rv.closed": "Ulasan untuk pertemuan ini sudah ditutup.",
   "meet.rv.already": "Kamu sudah menulis ulasan untuk pertemuan ini.",
+  'profile.regionFirst': "Tampilkan wilayahku lebih dulu",
+  'profile.regionFirstHint': "Menaruh wilayah tempat tinggalmu (★) di urutan pertama dan membukanya secara default. Mati = mulai dari seluruh Korea. Hanya disimpan di perangkat ini.",
   'profile.photo.change': 'Ganti foto', 'profile.photo.remove': 'Hapus foto', 'profile.photo.removeConfirm': 'Hapus foto profil?',
   'profile.edit': 'Ubah profil', 'profile.country': 'Negara', 'profile.bio': 'Tentang saya',
   'profile.bioPlaceholder': 'Kamu berasal dari mana? Apa yang kamu sukai dari Korea?', 'profile.language': 'Bahasa',

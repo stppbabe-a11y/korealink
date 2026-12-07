@@ -97,6 +97,8 @@ export default {
   "meet.rv.onlyMembers": "只有主办人和已参加的人可以发表评价。",
   "meet.rv.closed": "此聚会的评价已关闭。",
   "meet.rv.already": "你已经为这个聚会发表过评价。",
+  'profile.regionFirst': "优先显示我的居住地区",
+  'profile.regionFirstHint': "在地区列表中将我的居住地区（★）放在最前面，并默认只显示该地区。关闭时默认显示全国。仅保存在此设备上。",
   'profile.photo.change': '更换照片', 'profile.photo.remove': '删除照片', 'profile.photo.removeConfirm': '要删除头像照片吗?',
   'profile.edit': '编辑资料', 'profile.country': '国家/地区', 'profile.bio': '个人简介',
   'profile.bioPlaceholder': '你来自哪里?你喜欢韩国的什么?', 'profile.language': '语言',
