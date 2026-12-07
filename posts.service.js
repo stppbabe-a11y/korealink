@@ -18,7 +18,7 @@ export const BUCKET = 'post-images';
 const AUTHOR = 'author:profiles!posts_author_id_fkey(id,username,display_name,avatar_path,country)';
 // 데이터 절약: 목록에는 글 전체(body, 최대 5000자) 대신 서버가 만든 앞 140자(summary)만 받습니다.
 const PLACE = 'place_name,lat,lng,rating';
-const LIST_COLS = `id,author_id,title,summary,category,area,region,images,like_count,comment_count,is_hidden,created_at,${PLACE},${AUTHOR}`;
+const LIST_COLS = `id,author_id,title,summary,category,area,region,images,like_count,comment_count,view_count,is_hidden,created_at,${PLACE},${AUTHOR}`;
 const COLS = `id,author_id,title,body,category,area,region,images,like_count,comment_count,is_hidden,created_at,updated_at,${PLACE},${AUTHOR}`;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -166,4 +166,20 @@ export async function listMapPosts() {
     .not('lat', 'is', null).order('created_at', { ascending: false }).limit(200);
   if (error) throw error;
   return data;
+}
+
+// 조회 1건 알리기: 글을 열 때 한 번. 서버가 "같은 사람·같은 글·같은 날 1번"만 세므로, 앱도 하루 한 번만 보냅니다(요청 절약).
+export async function recordView(postId) {
+  try {
+    const day = new Date().toISOString().slice(0, 10);
+    const key = `kl_v_${postId}`;
+    if (localStorage.getItem(key) === day) return;
+    let anon = localStorage.getItem('kl_anon_id');
+    if (!anon || !/^[0-9a-f]{32}$/.test(anon)) {
+      anon = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
+      localStorage.setItem('kl_anon_id', anon);
+    }
+    const { error } = await sb.rpc('record_post_view', { p_post: postId, p_anon: anon });
+    if (!error) localStorage.setItem(key, day);
+  } catch { /* 조회수 기록 실패는 화면에 영향 없음 */ }
 }

@@ -1,0 +1,86 @@
+// postDetail.view.js | 글 상세 (사진 갤러리 / 좋아요 / 수정·삭제 / 신고 / 댓글)
+import { h, icon } from '../../core/dom.js';
+import { t, timeAgo, formatDate } from '../../core/i18n.js';
+import { userId, isAdmin, isLoggedIn } from '../../core/store.js';
+import { avatar, nameWithFlag, confirmDialog, openDialog, toast, errorBox } from '../../core/ui.js';
+import { friendlyError } from '../../core/errors.js';
+import { navigate } from '../../core/router.js';
+import { likeButton } from './likeButton.js';
+import { getPost, likedPostIds, setPostLike, deletePost, imageUrl, recordView } from './posts.service.js';
+import { stars } from './rating.js';
+import { openMapChooser } from '../map/mapChooser.js';
+import { commentSection } from '../comments/comments.view.js';
+import { openReportDialog } from '../reports/reportDialog.js';
+import { blockButton } from '../blocks/blocks.ui.js';
+import { translateButton } from '../translate/translate.button.js';
+
+export async function postDetailView({ root, params }) {
+  const post = await getPost(params.id);
+  recordView(post.id);                    // 조회수 +1 (하루 한 번, 실패해도 무시)
+  if (!post) {
+    root.append(errorBox(t('post.notFound')));
+    return;
+  }
+  const liked = isLoggedIn() ? (await likedPostIds([post.id])).has(post.id) : false;
+  const mine = post.author_id === userId();
+
+  // 사진: 크게, 위에서 아래로 한 장씩 (제일 밑에 설명). 눌러서 더 크게 볼 수도 있음
+  const gallery = post.images.length > 0 && h('div', { class: 'gallery' },
+    post.images.map((path, i) => {
+      const src = imageUrl(path);
+      return h('button', { class: 'gallery-item', type: 'button', 'aria-label': `${t('post.photos')} ${i + 1}`,
+        onClick: () => openDialog(h('div', { class: 'lightbox' },
+          h('img', { src, alt: post.title }),
+          h('button', { class: 'btn btn-soft', onClick: (e) => e.target.closest('dialog').close('cancel') }, t('common.close')))) },
+        h('img', { src, alt: '', loading: i === 0 ? 'eager' : 'lazy', decoding: 'async' }));
+    }));
+
+  // 장소 (있을 때만): 글자로 표시, 누르면 네이버/카카오/구글/OSM 선택창 (모임과 동일)
+  const placeBlock = post.place_name && h('div', { class: 'md-fact post-place' }, icon('pin', 20), h('div', null,
+    h('button', { class: 'place-link', type: 'button', onClick: () => openMapChooser({ lat: post.lat, lng: post.lng, name: post.place_name }) }, post.place_name, ' ', icon('external', 14)),
+    h('small', { class: 'muted' }, t('meet.placeTap'))));
+
+  const commentCount = h('span', null, String(post.comment_count));
+  const actions = h('div', { class: 'post-actions' },
+    likeButton({ liked, count: post.like_count, size: 20, toggle: (v) => setPostLike(post.id, v) }),
+    h('span', { class: 'stat' }, icon('chat', 18), commentCount),
+    h('span', { class: 'stat', title: t('post.views') }, icon('eye', 18), String(post.view_count ?? 0)),
+    h('span', { class: 'spacer' }),
+    mine && h('a', { class: 'btn btn-soft btn-sm', href: `#/posts/${post.id}/edit` }, icon('edit', 16), t('common.edit')),
+    (mine || isAdmin()) && h('button', { class: 'btn btn-soft btn-sm danger', type: 'button', onClick: remove }, icon('trash', 16), t('common.delete')),
+    !mine && isLoggedIn() && h('button', { class: 'btn btn-text btn-sm', type: 'button', onClick: () => openReportDialog('post', post.id) }, icon('flag', 16), t('report.title')),
+    !mine && isLoggedIn() && post.author && blockButton(post.author));
+
+  async function remove() {
+    if (!(await confirmDialog(t('post.deleteConfirm'), { danger: true, confirmText: t('common.delete') }))) return;
+    try {
+      await deletePost(post);
+      toast(t('common.deleted'), 'success');
+      navigate('#/explore');
+    } catch (ex) { toast(friendlyError(ex), 'error'); }
+  }
+
+  const titleEl = h('h1', null, post.title);
+  const bodyEl = h('p', { class: 'post-body' }, post.body);
+  root.append(
+    h('a', { class: 'back-link', href: '#/explore' }, icon('back', 18), t('common.back')),
+    h('article', { class: 'card post-detail' },
+      h('div', { class: 'chips-row' },
+        h('span', { class: 'badge' }, t(`cat.${post.category}`)),
+        post.region && h('span', { class: 'badge badge-soft' }, t(`region.${post.region}`)),
+        post.area && h('span', { class: 'badge badge-soft' }, icon('pin', 12), post.area),
+        post.is_hidden && h('span', { class: 'badge badge-warn' }, t('post.hidden'))),
+      titleEl,
+      post.rating && h('div', { class: 'detail-rating' }, stars(post.rating, { size: 20 })),
+      h('a', { class: 'author author-lg', href: `#/u/${encodeURIComponent(post.author?.username ?? '')}` },
+        avatar(post.author, 40),
+        h('span', { class: 'author-text' },
+          h('strong', null, nameWithFlag(post.author)),
+          h('span', { class: 'muted small' }, `${timeAgo(post.created_at)} · ${formatDate(post.created_at)}`))),
+      gallery,                                                     // 사진 (크게, 세로로 스크롤)
+      bodyEl,                                                      // 설명은 사진 맨 밑. 글자로만 표시, 줄바꿈은 CSS(white-space)로 처리
+      translateButton({ kind: 'post', id: post.id, title: titleEl, body: bodyEl }),
+      placeBlock,
+      actions),
+    commentSection(post.id, { onTotal: (n) => { commentCount.textContent = String(n); } }));
+}
