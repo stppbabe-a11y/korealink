@@ -48,7 +48,14 @@ async function popularSearches() {
 async function topByViews() {
   try {
     const { data, error } = await sb.rpc('top_posts_by_views', { p_days: RECENT_DAYS, p_limit: 5 });
-    return error ? [] : (data ?? []);
+    if (!error) return data ?? [];
+  } catch { /* 아래 대체 방법 사용 */ }
+  // SQL 027 을 아직 안 돌렸을 때의 대체: 글에 저장된 전체 조회수 순 (조회가 있는 글만)
+  try {
+    const { data, error } = await sb.from('posts').select('id,title,region,images,view_count').eq('is_hidden', false)
+      .gt('view_count', 0).order('view_count', { ascending: false }).limit(5);
+    if (error) return [];
+    return (data ?? []).map((p) => ({ id: p.id, title: p.title, region: p.region, views: p.view_count, cover: p.images?.[0] ?? null }));
   } catch { return []; }
 }
 

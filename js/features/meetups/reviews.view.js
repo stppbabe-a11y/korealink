@@ -21,7 +21,7 @@ function errText(ex) {
 
 function openPhoto(path) {
   openDialog(h('div', { class: 'lightbox' },
-    h('img', { src: imageUrl(path), alt: '' }),
+    h('img', { src: imageUrl(path), alt: '', onClick: (e) => e.target.closest('dialog').close('cancel') }),
     h('button', { class: 'btn btn-soft', type: 'button', onClick: (e) => e.target.closest('dialog').close('cancel') }, t('common.close'))));
 }
 

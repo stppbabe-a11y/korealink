@@ -74,7 +74,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--s
 .dialog-body { padding: 1.25rem; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: .6rem; margin-top: 1rem; }
 .lightbox { padding: .75rem; display: flex; flex-direction: column; gap: .75rem; align-items: center; }
-.lightbox img { max-height: 75vh; object-fit: contain; border-radius: 10px; }
+.lightbox img { max-height: 75vh; object-fit: contain; border-radius: 10px; cursor: zoom-out; }
 .dialog:has(.lightbox) { width: min(96vw, 900px); }
 #toasts { position: fixed; z-index: 100; left: 50%; transform: translateX(-50%); bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 1rem); display: flex; flex-direction: column; gap: .5rem; align-items: center; width: min(92vw, 420px); pointer-events: none; }
 .toast { pointer-events: auto; background: var(--text); color: #fff; padding: .7rem 1.1rem; border-radius: 999px; font-weight: 600; font-size: .9rem; box-shadow: var(--shadow-lg); animation: pop .25s ease-out; }

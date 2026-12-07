@@ -92,3 +92,6 @@ select '026 조회수' as item, exists (select 1 from pg_proc where proname = 'r
 
 -- 027 (조회수 TOP5를 글 제목으로): 아래가 true 면 적용됨
 select '027 글 제목 TOP5' as item, exists (select 1 from pg_proc where proname = 'top_posts_by_views') as applied;
+
+-- 028 (조회수 매번 올리기): 아래가 true 면 적용됨
+select '028 조회수 매번' as item, exists (select 1 from information_schema.columns where table_name = 'post_views' and column_name = 'id') as applied;

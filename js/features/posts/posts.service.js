@@ -168,21 +168,16 @@ export async function listMapPosts() {
   return data;
 }
 
-// 조회 1건 알리기: 글을 열 때 한 번. 서버가 "같은 사람·같은 글·같은 날 1번"만 세므로, 앱도 하루 한 번만 보냅니다(요청 절약).
+// 조회 1건 알리기: 글을 열 때마다 1번. (서버가 같은 사람의 20초 안 연속 새로고침만 1번으로 셉니다)
 export async function recordView(postId) {
   try {
-    const day = new Date().toISOString().slice(0, 10);
-    const key = `kl_v_${postId}`;
-    if (localStorage.getItem(key) === day) return false;
     let anon = localStorage.getItem('kl_anon_id');
     if (!anon || !/^[0-9a-f]{32}$/.test(anon)) {
       anon = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
       localStorage.setItem('kl_anon_id', anon);
     }
     const { error } = await sb.rpc('record_post_view', { p_post: postId, p_anon: anon });
-    if (error) return false;
-    localStorage.setItem(key, day);
-    return true;
+    return !error;
   } catch { return false; /* 조회수 기록 실패는 화면에 영향 없음 */ }
 }
 

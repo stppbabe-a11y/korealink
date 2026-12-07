@@ -29,7 +29,7 @@ export async function postDetailView({ root, params }) {
       const src = imageUrl(path);
       return h('button', { class: 'gallery-item', type: 'button', 'aria-label': `${t('post.photos')} ${i + 1}`,
         onClick: () => openDialog(h('div', { class: 'lightbox' },
-          h('img', { src, alt: post.title }),
+          h('img', { src, alt: post.title, onClick: (e) => e.target.closest('dialog').close('cancel') }),   // 크게 보이는 사진을 한 번 더 누르면 닫힘
           h('button', { class: 'btn btn-soft', onClick: (e) => e.target.closest('dialog').close('cancel') }, t('common.close')))) },
         h('img', { src, alt: '', loading: i === 0 ? 'eager' : 'lazy', decoding: 'async' }));
     }));
