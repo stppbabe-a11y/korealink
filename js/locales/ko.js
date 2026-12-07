@@ -137,8 +137,8 @@ export default {
   // 이벤트 메뉴 / 지도 라벨
   'nav.events': '이벤트',
   'post.attachMap': '지도',
-  'post.place': "장소", 'post.placePlaceholder': "예: 부산 해운대 해수욕장",
-  'post.placeHint': "네이버·카카오·구글 지도에서 검색되는 장소 이름이나 주소를 적어 주세요. 글을 보는 사람이 누르면 지도 앱으로 열려요.",
+  'post.place': "장소", 'post.placePlaceholder': "예: 감천문화마을",
+  'post.placeHint': "주소가 아니라 장소 “이름”을 적어 주세요 (예: 감천문화마을). 이 이름이 실시간 TOP5에 표시되고, 글을 보는 사람이 누르면 네이버·카카오·구글 지도에서 검색돼요.",
   'block.btn': "차단하기",
   'block.unblock': "차단 해제",
   'block.confirmTitle': "{name} 님을 차단할까요?",
@@ -377,7 +377,7 @@ export default {
   "home.openMap": "지도 열기",
   "home.rtTitle": "실시간 조회수 TOP 5 여행지",
   "home.rtRange": "최근 7일 기준",
-  "home.rtEmpty": "여행자들이 글에 장소를 적고 다른 사람들이 읽으면 여기에 나타나요.",
+  "home.rtEmpty": "사람들이 글을 읽기 시작하면 여기에 나타나요.",
   "home.popTitle": "인기 여행지",
   "home.popEmpty": "아직 인기 여행지가 없어요.",
   "home.searchTitle": "인기 검색어",
@@ -468,5 +468,5 @@ export default {
   "notif.meetup_approved": "“{title}” 모임 참가가 승인되었어요!",
   "notif.post_like": "내 글 “{title}”에 좋아요가 {n}개 새로 달렸어요!",
   "notif.post_comment": "내 글 “{title}”에 댓글이 {n}개 새로 달렸어요!",
-  "notif.post_top5": "내 글의 장소 “{title}”이(가) 실시간 조회수 TOP5에 올랐어요!",
+  "notif.post_top5": "내 글 “{title}”이(가) 실시간 조회수 TOP5에 올랐어요!",
 };

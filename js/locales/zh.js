@@ -137,8 +137,8 @@ export default {
   // 이벤트 메뉴 / 지도 라벨
   'nav.events': '活动',
   'post.attachMap': '地图',
-  'post.place': "地点", 'post.placePlaceholder': "例如：釜山海云台海滩",
-  'post.placeHint': "请填写能在 Naver、Kakao 或 Google 地图上搜到的地点名称或地址。读者点击后会在地图应用中打开。",
+  'post.place': "地点", 'post.placePlaceholder': "例如：甘川文化村",
+  'post.placeHint': "请填写地点“名称”而不是地址（例如：甘川文化村）。该名称会显示在 TOP5 中，点击可在地图应用中搜索。",
   'block.btn': "屏蔽用户",
   'block.unblock': "取消屏蔽",
   'block.confirmTitle': "屏蔽 {name}？",
@@ -377,7 +377,7 @@ export default {
   "home.openMap": "打开地图",
   "home.rtTitle": "实时浏览量 TOP5 旅行地",
   "home.rtRange": "最近7天",
-  "home.rtEmpty": "旅行者在帖子中添加地点并被阅读后，会显示在这里。",
+  "home.rtEmpty": "帖子被阅读后会显示在这里。",
   "home.popTitle": "热门目的地",
   "home.popEmpty": "暂无热门目的地。",
   "home.searchTitle": "热门搜索",
@@ -468,5 +468,5 @@ export default {
   "notif.meetup_approved": "你加入“{title}”的申请已通过！",
   "notif.post_like": "你的帖子“{title}”新增了 {n} 个赞！",
   "notif.post_comment": "你的帖子“{title}”新增了 {n} 条评论！",
-  "notif.post_top5": "你帖子中的地点“{title}”进入了实时浏览量 TOP5！",
+  "notif.post_top5": "你的帖子“{title}”进入了实时浏览量 TOP5！",
 };

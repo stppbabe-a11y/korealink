@@ -137,8 +137,8 @@ export default {
   // 이벤트 메뉴 / 지도 라벨
   'nav.events': 'อีเวนต์',
   'post.attachMap': 'แผนที่',
-  'post.place': "สถานที่", 'post.placePlaceholder': "เช่น หาดแฮอุนแด ปูซาน",
-  'post.placeHint': "ใส่ชื่อหรือที่อยู่ของสถานที่ที่ค้นหาได้ง่ายใน Naver, Kakao หรือ Google Maps ผู้อ่านแตะเพื่อเปิดในแอปแผนที่เหล่านั้นได้",
+  'post.place': "สถานที่", 'post.placePlaceholder': "เช่น หมู่บ้านวัฒนธรรมคัมชอน",
+  'post.placeHint': "กรอก “ชื่อ” สถานที่ (เช่น หมู่บ้านวัฒนธรรมคัมชอน) ไม่ใช่ที่อยู่ ชื่อนี้จะแสดงใน TOP 5 และแตะเพื่อค้นหาใน Naver, Kakao หรือ Google Maps",
   'block.btn': "บล็อกผู้ใช้",
   'block.unblock': "เลิกบล็อก",
   'block.confirmTitle': "บล็อก {name} ไหม?",
@@ -377,7 +377,7 @@ export default {
   "home.openMap": "เปิดแผนที่",
   "home.rtTitle": "TOP 5 สถานที่ท่องเที่ยวตามยอดวิวแบบเรียลไทม์",
   "home.rtRange": "7 วันที่ผ่านมา",
-  "home.rtEmpty": "สถานที่จะแสดงที่นี่เมื่อนักท่องเที่ยวใส่สถานที่ในโพสต์และมีคนอ่าน",
+  "home.rtEmpty": "โพสต์จะแสดงที่นี่เมื่อมีคนเริ่มอ่าน",
   "home.popTitle": "จุดหมายยอดนิยม",
   "home.popEmpty": "ยังไม่มีจุดหมายยอดนิยม",
   "home.searchTitle": "คำค้นหายอดนิยม",
@@ -468,5 +468,5 @@ export default {
   "notif.meetup_approved": "คำขอเข้าร่วม “{title}” ของคุณได้รับการอนุมัติแล้ว!",
   "notif.post_like": "โพสต์ “{title}” ของคุณมีไลก์ใหม่ {n} รายการ!",
   "notif.post_comment": "โพสต์ “{title}” ของคุณมีความคิดเห็นใหม่ {n} รายการ!",
-  "notif.post_top5": "สถานที่ “{title}” ในโพสต์ของคุณติด TOP 5 ยอดวิวเรียลไทม์แล้ว!",
+  "notif.post_top5": "โพสต์ “{title}” ของคุณติด TOP 5 ยอดวิวเรียลไทม์แล้ว!",
 };

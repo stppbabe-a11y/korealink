@@ -137,8 +137,8 @@ export default {
   // 이벤트 메뉴 / 지도 라벨
   'nav.events': 'Events',
   'post.attachMap': 'Karte',
-  'post.place': "Ort", 'post.placePlaceholder': "z. B. Haeundae-Strand, Busan",
-  'post.placeHint': "Gib den Namen oder die Adresse des Ortes ein, der sich in Naver, Kakao oder Google Maps leicht finden lässt. Leser können darauf tippen, um ihn in diesen Karten-Apps zu öffnen.",
+  'post.place': "Ort", 'post.placePlaceholder': "z. B. Gamcheon-Kulturdorf",
+  'post.placeHint': "Schreibe den NAMEN des Ortes (z. B. Gamcheon-Kulturdorf), nicht die Adresse. Dieser Name erscheint in den TOP 5; ein Tipp öffnet die Suche in Naver, Kakao oder Google Maps.",
   'block.btn': "Nutzer blockieren",
   'block.unblock': "Blockierung aufheben",
   'block.confirmTitle': "{name} blockieren?",
@@ -377,7 +377,7 @@ export default {
   "home.openMap": "Karte öffnen",
   "home.rtTitle": "Live-TOP-5-Reiseziele nach Aufrufen",
   "home.rtRange": "Letzte 7 Tage",
-  "home.rtEmpty": "Reiseziele erscheinen hier, sobald Reisende einen Ort in ihre Beiträge schreiben und diese gelesen werden.",
+  "home.rtEmpty": "Beiträge erscheinen hier, sobald sie gelesen werden.",
   "home.popTitle": "Beliebte Reiseziele",
   "home.popEmpty": "Noch keine beliebten Reiseziele.",
   "home.searchTitle": "Beliebte Suchbegriffe",
@@ -468,5 +468,5 @@ export default {
   "notif.meetup_approved": "Deine Anfrage für „{title}“ wurde angenommen!",
   "notif.post_like": "Dein Beitrag „{title}“ hat {n} neue Likes!",
   "notif.post_comment": "Dein Beitrag „{title}“ hat {n} neue Kommentare!",
-  "notif.post_top5": "Der Ort „{title}“ deines Beitrags ist jetzt in den Live-TOP-5 nach Aufrufen!",
+  "notif.post_top5": "Dein Beitrag „{title}“ ist in den Live-TOP-5 nach Aufrufen!",
 };

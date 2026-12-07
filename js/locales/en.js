@@ -137,8 +137,8 @@ export default {
   // 이벤트 메뉴 / 지도 라벨
   'nav.events': 'Events',
   'post.attachMap': 'Map',
-  'post.place': "Place", 'post.placePlaceholder': "e.g. Haeundae Beach, Busan",
-  'post.placeHint': "Write a place name or address that is easy to find on Naver, Kakao or Google Maps. Readers can tap it to open it in those map apps.",
+  'post.place': "Place", 'post.placePlaceholder': "e.g. Gamcheon Culture Village",
+  'post.placeHint': "Write the place NAME (e.g. Gamcheon Culture Village), not the street address. The name is what is shown in the Top 5, and readers can tap it to search it in Naver, Kakao or Google Maps.",
   'block.btn': "Block user",
   'block.unblock': "Unblock",
   'block.confirmTitle': "Block {name}?",
@@ -377,7 +377,7 @@ export default {
   "home.openMap": "Open Map",
   "home.rtTitle": "Live Top 5 Destinations by Views",
   "home.rtRange": "Last 7 days",
-  "home.rtEmpty": "Destinations will appear here once travelers add a place to their posts and people read them.",
+  "home.rtEmpty": "Posts will appear here once people start reading them.",
   "home.popTitle": "Popular Destinations",
   "home.popEmpty": "No popular destinations yet.",
   "home.searchTitle": "Popular Searches",
@@ -468,5 +468,5 @@ export default {
   "notif.meetup_approved": "Your request to join “{title}” was approved!",
   "notif.post_like": "Your post “{title}” got {n} new like(s)!",
   "notif.post_comment": "Your post “{title}” got {n} new comment(s)!",
-  "notif.post_top5": "Your post is at “{title}”, now in the Live Top 5 by Views!",
+  "notif.post_top5": "Your post “{title}” is in the Live Top 5 by Views!",
 };

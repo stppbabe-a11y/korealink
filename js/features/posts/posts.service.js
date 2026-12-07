@@ -19,7 +19,7 @@ const AUTHOR = 'author:profiles!posts_author_id_fkey(id,username,display_name,av
 // 데이터 절약: 목록에는 글 전체(body, 최대 5000자) 대신 서버가 만든 앞 140자(summary)만 받습니다.
 const PLACE = 'place_name,lat,lng,rating';
 const LIST_COLS = `id,author_id,title,summary,category,area,region,images,like_count,comment_count,view_count,is_hidden,created_at,${PLACE},${AUTHOR}`;
-const COLS = `id,author_id,title,body,category,area,region,images,like_count,comment_count,is_hidden,created_at,updated_at,${PLACE},${AUTHOR}`;
+const COLS = `id,author_id,title,body,category,area,region,images,like_count,comment_count,view_count,is_hidden,created_at,updated_at,${PLACE},${AUTHOR}`;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // 검색어에서 필터 문법을 깨뜨릴 수 있는 문자를 제거 (PostgREST 필터 주입 방지)
@@ -173,13 +173,21 @@ export async function recordView(postId) {
   try {
     const day = new Date().toISOString().slice(0, 10);
     const key = `kl_v_${postId}`;
-    if (localStorage.getItem(key) === day) return;
+    if (localStorage.getItem(key) === day) return false;
     let anon = localStorage.getItem('kl_anon_id');
     if (!anon || !/^[0-9a-f]{32}$/.test(anon)) {
       anon = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
       localStorage.setItem('kl_anon_id', anon);
     }
     const { error } = await sb.rpc('record_post_view', { p_post: postId, p_anon: anon });
-    if (!error) localStorage.setItem(key, day);
-  } catch { /* 조회수 기록 실패는 화면에 영향 없음 */ }
+    if (error) return false;
+    localStorage.setItem(key, day);
+    return true;
+  } catch { return false; /* 조회수 기록 실패는 화면에 영향 없음 */ }
+}
+
+// 조회수 숫자만 다시 읽기 (방금 내 조회가 반영된 값을 보여 주기 위함)
+export async function fetchViewCount(postId) {
+  const { data } = await sb.from('posts').select('view_count').eq('id', postId).maybeSingle();
+  return data?.view_count ?? null;
 }

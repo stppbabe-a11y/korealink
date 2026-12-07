@@ -137,8 +137,8 @@ export default {
   // 이벤트 메뉴 / 지도 라벨
   'nav.events': 'イベント',
   'post.attachMap': '地図',
-  'post.place': "場所", 'post.placePlaceholder': "例: 釜山 海雲台ビーチ",
-  'post.placeHint': "Naver・Kakao・Googleマップで見つかる場所名か住所を入力してください。読む人がタップすると地図アプリで開きます。",
+  'post.place': "場所", 'post.placePlaceholder': "例：甘川文化村",
+  'post.placeHint': "住所ではなく場所の「名前」を書いてください（例：甘川文化村）。この名前がTOP5に表示され、タップすると地図アプリで検索できます。",
   'block.btn': "ブロックする",
   'block.unblock': "ブロック解除",
   'block.confirmTitle': "{name}さんをブロックしますか？",
@@ -377,7 +377,7 @@ export default {
   "home.openMap": "マップを開く",
   "home.rtTitle": "リアルタイム閲覧数TOP5の旅行先",
   "home.rtRange": "直近7日間",
-  "home.rtEmpty": "旅行者が投稿に場所を書き、読まれるとここに表示されます。",
+  "home.rtEmpty": "投稿が読まれ始めるとここに表示されます。",
   "home.popTitle": "人気スポット",
   "home.popEmpty": "まだ人気スポットはありません。",
   "home.searchTitle": "人気の検索ワード",
@@ -468,5 +468,5 @@ export default {
   "notif.meetup_approved": "「{title}」への参加が承認されました！",
   "notif.post_like": "あなたの投稿「{title}」に新しい「いいね」が{n}件つきました！",
   "notif.post_comment": "あなたの投稿「{title}」に新しいコメントが{n}件つきました！",
-  "notif.post_top5": "あなたの投稿の場所「{title}」が閲覧数リアルタイムTOP5入りしました！",
+  "notif.post_top5": "あなたの投稿「{title}」が閲覧数リアルタイムTOP5入りしました！",
 };

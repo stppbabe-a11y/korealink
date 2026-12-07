@@ -44,10 +44,10 @@ async function popularSearches() {
   } catch { return []; }
 }
 
-// 실시간 조회수 TOP5: 최근 7일 동안 그 장소가 적힌 글들의 조회 수 합계 (서버 함수 top_places_by_views, SQL 026). 아직 적용 전이면 빈 목록.
+// 실시간 조회수 TOP5: 최근 7일 동안 그 장소가 적힌 글들의 조회 수 합계 (서버 함수 top_posts_by_views, SQL 027) — 장소 이름이 아니라 "글 제목"으로 보여 줍니다. 아직 적용 전이면 빈 목록.
 async function topByViews() {
   try {
-    const { data, error } = await sb.rpc('top_places_by_views', { p_days: RECENT_DAYS, p_limit: 5 });
+    const { data, error } = await sb.rpc('top_posts_by_views', { p_days: RECENT_DAYS, p_limit: 5 });
     return error ? [] : (data ?? []);
   } catch { return []; }
 }

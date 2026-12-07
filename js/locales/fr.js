@@ -137,8 +137,8 @@ export default {
   // 이벤트 메뉴 / 지도 라벨
   'nav.events': 'Événements',
   'post.attachMap': 'Carte',
-  'post.place': "Lieu", 'post.placePlaceholder': "ex. Plage de Haeundae, Busan",
-  'post.placeHint': "Indiquez le nom ou l’adresse du lieu, facile à trouver sur Naver, Kakao ou Google Maps. Les lecteurs pourront le toucher pour l’ouvrir dans ces applications de cartes.",
+  'post.place': "Lieu", 'post.placePlaceholder': "ex. village culturel de Gamcheon",
+  'post.placeHint': "Écrivez le NOM du lieu (ex. village culturel de Gamcheon), pas l'adresse. Ce nom s'affiche dans le TOP 5 et un appui lance la recherche dans Naver, Kakao ou Google Maps.",
   'block.btn': "Bloquer",
   'block.unblock': "Débloquer",
   'block.confirmTitle': "Bloquer {name} ?",
@@ -377,7 +377,7 @@ export default {
   "home.openMap": "Ouvrir la carte",
   "home.rtTitle": "TOP 5 des destinations par vues en direct",
   "home.rtRange": "7 derniers jours",
-  "home.rtEmpty": "Les destinations apparaîtront ici lorsque des voyageurs ajoutent un lieu à leurs publications et qu'elles sont lues.",
+  "home.rtEmpty": "Les publications apparaîtront ici dès qu'elles seront lues.",
   "home.popTitle": "Destinations populaires",
   "home.popEmpty": "Pas encore de destinations populaires.",
   "home.searchTitle": "Recherches populaires",
@@ -468,5 +468,5 @@ export default {
   "notif.meetup_approved": "Ta demande pour rejoindre « {title} » a été approuvée !",
   "notif.post_like": "Votre publication « {title} » a reçu {n} nouveau(x) j'aime !",
   "notif.post_comment": "Votre publication « {title} » a reçu {n} nouveau(x) commentaire(s) !",
-  "notif.post_top5": "Le lieu « {title} » de votre publication entre dans le TOP 5 des vues en direct !",
+  "notif.post_top5": "Votre publication « {title} » entre dans le TOP 5 des vues en direct !",
 };

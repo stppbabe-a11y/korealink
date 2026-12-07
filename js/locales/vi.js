@@ -137,8 +137,8 @@ export default {
   // 이벤트 메뉴 / 지도 라벨
   'nav.events': 'Sự kiện',
   'post.attachMap': 'Bản đồ',
-  'post.place': "Địa điểm", 'post.placePlaceholder': "VD: Bãi biển Haeundae, Busan",
-  'post.placeHint': "Hãy nhập tên hoặc địa chỉ dễ tìm trên Naver, Kakao hoặc Google Maps. Người đọc có thể chạm vào để mở trong các ứng dụng bản đồ đó.",
+  'post.place': "Địa điểm", 'post.placePlaceholder': "ví dụ: Làng văn hóa Gamcheon",
+  'post.placeHint': "Hãy ghi TÊN địa điểm (ví dụ: Làng văn hóa Gamcheon), không ghi địa chỉ. Tên này sẽ hiển thị trong TOP 5 và chạm vào để tìm trên Naver, Kakao hoặc Google Maps.",
   'block.btn': "Chặn người dùng",
   'block.unblock': "Bỏ chặn",
   'block.confirmTitle': "Chặn {name}?",
@@ -377,7 +377,7 @@ export default {
   "home.openMap": "Mở bản đồ",
   "home.rtTitle": "TOP 5 điểm đến theo lượt xem thời gian thực",
   "home.rtRange": "7 ngày qua",
-  "home.rtEmpty": "Các điểm đến sẽ xuất hiện ở đây khi du khách thêm địa điểm vào bài viết và có người đọc.",
+  "home.rtEmpty": "Bài viết sẽ xuất hiện ở đây khi mọi người bắt đầu đọc.",
   "home.popTitle": "Điểm đến phổ biến",
   "home.popEmpty": "Chưa có điểm đến phổ biến.",
   "home.searchTitle": "Tìm kiếm phổ biến",
@@ -468,5 +468,5 @@ export default {
   "notif.meetup_approved": "Yêu cầu tham gia “{title}” của bạn đã được chấp nhận!",
   "notif.post_like": "Bài viết “{title}” của bạn có {n} lượt thích mới!",
   "notif.post_comment": "Bài viết “{title}” của bạn có {n} bình luận mới!",
-  "notif.post_top5": "Địa điểm “{title}” trong bài viết của bạn đã lọt TOP 5 lượt xem thời gian thực!",
+  "notif.post_top5": "Bài viết “{title}” của bạn đã lọt TOP 5 lượt xem thời gian thực!",
 };

@@ -6,7 +6,7 @@ import { avatar, nameWithFlag, confirmDialog, openDialog, toast, errorBox } from
 import { friendlyError } from '../../core/errors.js';
 import { navigate } from '../../core/router.js';
 import { likeButton } from './likeButton.js';
-import { getPost, likedPostIds, setPostLike, deletePost, imageUrl, recordView } from './posts.service.js';
+import { getPost, likedPostIds, setPostLike, deletePost, imageUrl, recordView, fetchViewCount } from './posts.service.js';
 import { stars } from './rating.js';
 import { openMapChooser } from '../map/mapChooser.js';
 import { commentSection } from '../comments/comments.view.js';
@@ -16,7 +16,6 @@ import { translateButton } from '../translate/translate.button.js';
 
 export async function postDetailView({ root, params }) {
   const post = await getPost(params.id);
-  recordView(post.id);                    // 조회수 +1 (하루 한 번, 실패해도 무시)
   if (!post) {
     root.append(errorBox(t('post.notFound')));
     return;
@@ -41,8 +40,14 @@ export async function postDetailView({ root, params }) {
     h('small', { class: 'muted' }, t('meet.placeTap'))));
 
   const commentCount = h('span', null, String(post.comment_count));
+  const viewCount = h('span', null, String(post.view_count ?? 0));
+  recordView(post.id).then(async (sent) => {            // 조회수 +1 (하루 한 번, 실패해도 무시) 후 숫자 갱신
+    if (!sent) return;
+    const n = await fetchViewCount(post.id).catch(() => null);
+    if (n != null) viewCount.textContent = String(n);
+  });
   const actions = h('div', { class: 'post-actions' },
-    h('span', { class: 'stat', title: t('post.views') }, icon('eye', 18), String(post.view_count ?? 0)),
+    h('span', { class: 'stat', title: t('post.views') }, icon('eye', 18), viewCount),
     likeButton({ liked, count: post.like_count, size: 20, toggle: (v) => setPostLike(post.id, v) }),
     h('span', { class: 'stat', title: t('post.comments') }, icon('chat', 18), commentCount),
     h('span', { class: 'spacer' }),

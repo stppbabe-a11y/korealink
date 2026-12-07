@@ -9,6 +9,17 @@ import { boardData, nearData } from './discover.service.js';
 
 const searchHref = (name) => `#/explore?q=${encodeURIComponent(name)}`;
 
+// 조회수 TOP5: 글 제목을 보여 주고, 누르면 그 글로 이동
+function postRow(p, i) {
+  return h('a', { class: 'dc-row', href: `#/posts/${p.id}` },
+    h('span', { class: 'dc-rank' }, String(i + 1)),
+    h('span', { class: 'dc-thumb' }, p.cover
+      ? h('img', { src: imageUrl(p.cover, { thumb: true }), alt: '', loading: 'lazy', decoding: 'async', onError: (e) => e.target.remove() })
+      : icon('eye', 18)),
+    h('span', { class: 'dc-name' }, p.title),
+    h('span', { class: 'dc-count' }, t('home.viewsN', { n: p.views })));
+}
+
 function placeRow(p, i) {
   return h('a', { class: 'dc-row', href: searchHref(p.name) },
     h('span', { class: 'dc-rank' }, String(i + 1)),
@@ -22,9 +33,9 @@ function placeRow(p, i) {
 const cardHead = (iconName, title, extra) => h('div', { class: 'dc-head' },
   h('h2', null, icon(iconName, 22), title), extra || null);
 
-function boardCard({ iconName, title, list, emptyKey, extra }) {
+function boardCard({ iconName, title, list, emptyKey, extra, row = placeRow }) {
   return h('div', { class: 'card dc-card' }, cardHead(iconName, title, extra),
-    list.length ? h('div', { class: 'dc-list' }, list.map(placeRow)) : h('p', { class: 'muted dc-empty' }, t(emptyKey)));
+    list.length ? h('div', { class: 'dc-list' }, list.map(row)) : h('p', { class: 'muted dc-empty' }, t(emptyKey)));
 }
 
 // 내 주변: 지역 선택(기본 = 내가 정한 거주 지역) + "위치 보기"(기기 위치로 가장 가까운 지역 추천). 위치는 서버로 보내지 않고, 고른 "지역 이름"만 조회에 씁니다.
@@ -86,7 +97,7 @@ export function discoverBoards() {
   const pop = h('div', { class: 'card dc-card' }, cardHead('search', t('home.searchTitle')), spinner());
   wrap.append(live, nearCard(), pop);
   boardData().then((d) => {
-    live.replaceWith(boardCard({ iconName: 'activity', title: t('home.rtTitle'), list: d.live, emptyKey: 'home.rtEmpty',
+    live.replaceWith(boardCard({ iconName: 'activity', title: t('home.rtTitle'), list: d.live, emptyKey: 'home.rtEmpty', row: postRow,
       extra: h('span', { class: 'dc-range' }, t('home.rtRange')) }));
     pop.replaceWith(h('div', { class: 'card dc-card' }, cardHead('search', t('home.searchTitle')),
       d.searches.length ? h('div', { class: 'dc-list' }, d.searches.map(searchRow)) : h('p', { class: 'muted dc-empty' }, t('home.searchEmpty'))));

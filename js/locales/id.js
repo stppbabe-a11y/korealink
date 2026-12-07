@@ -137,8 +137,8 @@ export default {
   // 이벤트 메뉴 / 지도 라벨
   'nav.events': 'Acara',
   'post.attachMap': 'Peta',
-  'post.place': "Tempat", 'post.placePlaceholder': "mis. Pantai Haeundae, Busan",
-  'post.placeHint': "Tulis nama atau alamat tempat yang mudah ditemukan di Naver, Kakao, atau Google Maps. Pembaca bisa mengetuknya untuk membuka di aplikasi peta tersebut.",
+  'post.place': "Tempat", 'post.placePlaceholder': "mis. Desa Budaya Gamcheon",
+  'post.placeHint': "Tulis NAMA tempat (mis. Desa Budaya Gamcheon), bukan alamat. Nama ini tampil di TOP 5 dan bisa diketuk untuk mencari di Naver, Kakao, atau Google Maps.",
   'block.btn': "Blokir pengguna",
   'block.unblock': "Buka blokir",
   'block.confirmTitle': "Blokir {name}?",
@@ -377,7 +377,7 @@ export default {
   "home.openMap": "Buka Peta",
   "home.rtTitle": "TOP 5 destinasi berdasarkan tayangan real-time",
   "home.rtRange": "7 hari terakhir",
-  "home.rtEmpty": "Destinasi akan muncul di sini saat wisatawan menambahkan tempat ke postingan dan dibaca orang.",
+  "home.rtEmpty": "Postingan akan muncul di sini saat orang mulai membacanya.",
   "home.popTitle": "Destinasi Populer",
   "home.popEmpty": "Belum ada destinasi populer.",
   "home.searchTitle": "Pencarian Populer",
@@ -468,5 +468,5 @@ export default {
   "notif.meetup_approved": "Permintaan Anda untuk bergabung ke “{title}” disetujui!",
   "notif.post_like": "Postingan “{title}” Anda mendapat {n} suka baru!",
   "notif.post_comment": "Postingan “{title}” Anda mendapat {n} komentar baru!",
-  "notif.post_top5": "Tempat “{title}” di postingan Anda masuk TOP 5 tayangan real-time!",
+  "notif.post_top5": "Postingan “{title}” Anda masuk TOP 5 tayangan real-time!",
 };

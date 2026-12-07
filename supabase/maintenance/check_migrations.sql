@@ -89,3 +89,6 @@ select '025 내 글 알림' as item, exists (select 1 from pg_trigger where tgna
 
 -- 026 (조회수): 아래가 true 면 적용됨
 select '026 조회수' as item, exists (select 1 from pg_proc where proname = 'record_post_view') as applied;
+
+-- 027 (조회수 TOP5를 글 제목으로): 아래가 true 면 적용됨
+select '027 글 제목 TOP5' as item, exists (select 1 from pg_proc where proname = 'top_posts_by_views') as applied;
