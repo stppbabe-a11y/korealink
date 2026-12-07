@@ -83,3 +83,6 @@ select * from (
   select 20, '관리자 계정(role=admin) 1명 이상',
          case when exists (select 1 from public.profiles where role='admin') then 'OK' else 'MISSING → 관리자 지정 필요' end
 ) t order by n;
+
+-- 025 (내 글 알림): 아래가 true 면 적용됨
+select '025 내 글 알림' as item, exists (select 1 from pg_trigger where tgname = 'notify_like_trg') as applied;

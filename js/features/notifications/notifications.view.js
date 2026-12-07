@@ -4,7 +4,7 @@ import { t, timeAgo } from '../../core/i18n.js';
 import { toast, emptyState, errorBox } from '../../core/ui.js';
 import { friendlyError } from '../../core/errors.js';
 import { navigate } from '../../core/router.js';
-import { listNotifications, markRead, markAllRead, removeNotification, notifText } from './notifications.service.js';
+import { listNotifications, markRead, markAllRead, removeNotification, notifText, notifLink } from './notifications.service.js';
 
 export async function notificationsView({ root }) {
   const list = h('div', { class: 'stack notif-list' });
@@ -23,7 +23,7 @@ export async function notificationsView({ root }) {
     for (const n of items) {
       const open = async () => {
         if (!n.is_read) { n.is_read = true; try { await markRead(n.id); } catch { /* 읽음 표시 실패는 무시하고 이동 */ } }
-        navigate(`#/meetups/${n.meetup_id}`);
+        navigate(notifLink(n));
       };
       list.append(h('div', { class: `card notif-item${n.is_read ? '' : ' unread'}` },
         h('button', { class: 'notif-main', type: 'button', onClick: open },

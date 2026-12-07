@@ -7,13 +7,12 @@ import { openMapChooser } from '../map/mapChooser.js';
 import { VISITKOREA, HOTLINE, REGIONS } from './events.data.js';
 import { REGION_IDS } from '../../core/regions.js';
 import { extLink, lazyLink } from '../../core/extLink.js';
-import { state } from '../../core/store.js';
-import { myRegion } from '../../core/regionChips.js';   // 설정에서 켠 경우에만 내 거주 지역이 ★로 맨 앞에 나옴 (기본은 전국)
 import { resolveHomepage, listEvents, refreshNow, isOngoing, ktoStatus } from './events.service.js';
 
 const regionOf = (id) => (id === 'gyeongju' ? 'gyeongbuk' : id);      // 경주는 경북 소속
 const ext = (href, ...kids) => extLink({ class: 'btn btn-soft btn-sm', href }, ...kids, icon('external', 14));
 
+// 내가 "거주 지역"으로 정한 지역 (한국 밖이면 없음). 이 지역은 목록 맨 앞에 ★로 보여 줍니다.
 
 // 행사 카드를 누르면 그 행사의 공식 홈페이지로 바로 이동. 한국관광공사에 홈페이지가 없는 행사만 "구글 검색"으로 대체합니다
 const searchUrl = (title, lang) => `https://www.google.com/search?q=${encodeURIComponent(lang === 'ko' ? title : `${title} Korea`)}`;
@@ -57,19 +56,16 @@ function eventCard(e, lang) {
 
 function liveSection() {
   const lang = getLang();
-  let region = myRegion();          // 처음에는 내가 프로필에 정한 거주 지역 ('' = 전국)
+  let region = '';          // 항상 전국으로 시작
   const list = h('div', { class: 'live-list', 'aria-live': 'polite' });
   // 지역은 드롭다운이 아니라 "전국 + 17개 시·도"를 전부 펼쳐 놓고 하나씩 누르면 바뀝니다
   const chips = h('div', { class: 'chips-row region-chips', role: 'group', 'aria-label': t('region.label') });
-  const mine = myRegion();
-  // 내 거주 지역(★)이 맨 앞, 그다음 전국, 나머지 지역
   const chipList = () => [
-    ...(mine ? [{ id: mine, label: `★ ${t(`region.${mine}`)}`, star: true }] : []),
     { id: '', label: t('region.all') },
-    ...REGION_IDS.filter((id) => id !== mine).map((id) => ({ id, label: t(`region.${id}`) })),
+    ...REGION_IDS.map((id) => ({ id, label: t(`region.${id}`) })),
   ];
   const paintChips = () => chips.replaceChildren(...chipList().map((r) =>
-    h('button', { class: `chip${r.id === region ? ' active' : ''}${r.star ? ' chip-star' : ''}`, type: 'button', 'aria-pressed': r.id === region ? 'true' : 'false', onClick: () => { region = r.id; paintChips(); load(); } }, r.label)));
+    h('button', { class: `chip${r.id === region ? ' active' : ''}`, type: 'button', 'aria-pressed': r.id === region ? 'true' : 'false', onClick: () => { region = r.id; paintChips(); load(); } }, r.label)));
   paintChips();
   let seq = 0;
 
@@ -125,8 +121,8 @@ export function eventsView({ root }) {
 
     h('h2', { class: 'section-title' }, t('events.regions')),
     h('div', { class: 'region-grid' },
-      [...REGIONS].sort((a, b) => Number(regionOf(b.id) === myRegion() && !!myRegion()) - Number(regionOf(a.id) === myRegion() && !!myRegion())).map((r) => h('section', { class: `card event-card${myRegion() && regionOf(r.id) === myRegion() ? ' is-mine' : ''}` },
-        h('h3', null, icon('pin', 18), ' ', myRegion() && regionOf(r.id) === myRegion() ? '★ ' : '', t(`events.region.${r.id}`)),
+      REGIONS.map((r) => h('section', { class: 'card event-card' },
+        h('h3', null, icon('pin', 18), ' ', t(`events.region.${r.id}`)),
         h('p', null, t(`events.region.${r.id}.text`)),
         h('div', { class: 'link-rows' }, r.links.map((l) => extLink({ class: 'link-row', href: l.url }, h('span', null, t(l.label)), icon('external', 16))))))),
 

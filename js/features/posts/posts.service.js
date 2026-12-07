@@ -130,7 +130,7 @@ const placeFields = (place, rating) => ({
 });
 
 export async function createPost({ title, body, category, area, region, files, place, rating }) {
-  const images = await uploadImages(files);
+  const images = await uploadImages(files);   // files = 고른 순서 그대로
   const { data, error } = await sb.from('posts')
     .insert({ title, body, category, area: area || null, region: region || null, images, ...placeFields(place, rating) })
     .select('id').single();
@@ -138,9 +138,12 @@ export async function createPost({ title, body, category, area, region, files, p
   return data.id;
 }
 
-export async function updatePost(original, { title, body, category, area, region, keepImages, files, place, rating }) {
-  const newPaths = await uploadImages(files);
-  const next = { title, body, category, area: area || null, region: region || null, images: [...keepImages, ...newPaths], ...placeFields(place, rating) };
+export async function updatePost(original, { title, body, category, area, region, items, place, rating }) {
+  // items = 화면에 보이는 순서 그대로의 사진 목록 (기존 경로 글자 또는 새 파일). 새 파일만 올리고 자리에 끼워 넣음
+  const newPaths = await uploadImages(items.filter((x) => typeof x !== 'string'));
+  let n = 0;
+  const images = items.map((x) => (typeof x === 'string' ? x : newPaths[n++]));
+  const next = { title, body, category, area: area || null, region: region || null, images, ...placeFields(place, rating) };
   const changes = diff(original, next);                        // ★ 바뀐 칸만
   if (isEmpty(changes)) return false;                          // 바뀐 게 없으면 서버 요청 없음
   const { error } = await sb.from('posts').update(changes).eq('id', original.id);

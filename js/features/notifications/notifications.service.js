@@ -1,5 +1,5 @@
-// notifications.service.js | 앱 안 알림 (모임 승인 등)
-//   알림은 서버(meetup_decide 함수)만 만들 수 있고, 여기서는 읽기/읽음 표시/삭제만 합니다.
+// notifications.service.js | 앱 안 알림 (모임 승인, 내 글 좋아요/댓글/TOP5)
+//   알림은 서버(함수·트리거)만 만들 수 있고, 여기서는 읽기/읽음 표시/삭제만 합니다.
 //   새 알림이 오면 실시간으로 받아서 작은 알림창(toast)과 종 모양 숫자를 갱신합니다.
 import { sb } from '../../core/supabase.js';
 import { state, on, emit, userId, isLoggedIn } from '../../core/store.js';
@@ -10,11 +10,12 @@ export const notifState = { unread: 0 };
 let channel = null;
 let channelUser = null;
 
-export const notifText = (n) => t('notif.meetup_approved', { title: n.title });
+export const notifText = (n) => t(`notif.${n.kind}`, { title: n.title, n: n.n ?? 1 });
+export const notifLink = (n) => (n.kind === 'meetup_approved' ? `#/meetups/${n.meetup_id}` : `#/posts/${n.post_id}`);
 
 export async function listNotifications() {
   const { data, error } = await sb.from('notifications')
-    .select('id,kind,meetup_id,title,is_read,created_at').order('created_at', { ascending: false }).limit(50);
+    .select('id,kind,meetup_id,post_id,n,title,is_read,created_at').order('created_at', { ascending: false }).limit(50);
   if (error) throw error;
   return data;
 }
@@ -55,6 +56,8 @@ function sync() {
   channel = sb.channel(`notif-${uid}`)
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications', filter: `user_id=eq.${uid}` },
       (p) => { toast(`🎉 ${notifText(p.new)}`, 'success'); refreshUnread(); })
+    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'notifications', filter: `user_id=eq.${uid}` },   // 좋아요·댓글 알림은 합쳐져서 UPDATE 로 옴
+      (p) => { if (p.new && !p.new.is_read) toast(`🎉 ${notifText(p.new)}`, 'success'); refreshUnread(); })
     .subscribe();
   refreshUnread();
 }

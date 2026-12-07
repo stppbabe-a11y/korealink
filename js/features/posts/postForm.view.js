@@ -36,40 +36,47 @@ function renderForm({ root }, post) {
   const err = formError();
 
   // 사진 상태: 기존 사진(유지할 것) + 새로 고른 파일
-  let keep = [...(post?.images ?? [])];
-  let files = [];
+  let items = [...(post?.images ?? [])];     // 순서 그대로: 기존 사진(경로 글자) 또는 새 파일(File)
   const urls = new Map();                 // File -> 미리보기 주소 (나중에 반드시 해제)
   const previews = h('div', { class: 'thumbs' });
   const picker = h('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp,image/heic,image/heif', multiple: true, hidden: true });
   const addBtn = h('button', { class: 'thumb thumb-add', type: 'button', 'aria-label': t('post.addPhotos'), onClick: () => picker.click() },
     icon('image', 24), h('span', null, t('post.addPhotos')));
 
+  function move(i, d) {
+    const j = i + d;
+    if (j < 0 || j >= items.length) return;
+    [items[i], items[j]] = [items[j], items[i]];
+    renderThumbs();
+  }
   function renderThumbs() {
     clear(previews);
-    for (const path of keep) {
-      previews.append(thumb(imageUrl(path, { thumb: true }), () => { keep = keep.filter((p) => p !== path); renderThumbs(); }));
-    }
-    for (const f of files) {
-      if (!urls.has(f)) urls.set(f, URL.createObjectURL(f));
-      previews.append(thumb(urls.get(f), () => {
-        URL.revokeObjectURL(urls.get(f)); urls.delete(f);
-        files = files.filter((x) => x !== f); renderThumbs();
+    items.forEach((it, i) => {
+      const isFile = typeof it !== 'string';
+      if (isFile && !urls.has(it)) urls.set(it, URL.createObjectURL(it));
+      previews.append(thumb(isFile ? urls.get(it) : imageUrl(it, { thumb: true }), i, () => {
+        if (isFile) { URL.revokeObjectURL(urls.get(it)); urls.delete(it); }
+        items = items.filter((x) => x !== it); renderThumbs();
       }));
-    }
-    if (keep.length + files.length < MAX_IMAGES) previews.append(addBtn);
+    });
+    if (items.length < MAX_IMAGES) previews.append(addBtn);
   }
-  function thumb(src, onRemove) {
+  function thumb(src, i, onRemove) {
     return h('div', { class: 'thumb' },
-      h('img', { src, alt: '' }),
-      h('button', { class: 'thumb-x', type: 'button', 'aria-label': t('common.remove'), onClick: onRemove }, icon('x', 14)));
+      h('img', { src, alt: '', draggable: false }),
+      h('span', { class: 'thumb-no' }, String(i + 1)),
+      h('button', { class: 'thumb-x', type: 'button', 'aria-label': t('common.remove'), onClick: onRemove }, icon('x', 14)),
+      items.length > 1 && h('div', { class: 'thumb-move' },
+        h('button', { type: 'button', 'aria-label': t('post.moveLeft'), disabled: i === 0, onClick: () => move(i, -1) }, '◀'),
+        h('button', { type: 'button', 'aria-label': t('post.moveRight'), disabled: i === items.length - 1, onClick: () => move(i, 1) }, '▶')));
   }
   picker.addEventListener('change', () => {
     err.set('');
     const picked = [...picker.files];
     picker.value = '';
     try {
-      validateImageFiles(picked, keep.length + files.length);
-      files = [...files, ...picked];
+      validateImageFiles(picked, items.length);
+      items = [...items, ...picked];
       renderThumbs();
     } catch (ex) {
       err.set(ex.message === 'image_count' ? t('post.maxPhotos', { n: MAX_IMAGES }) : friendlyError(ex));
@@ -119,8 +126,8 @@ function renderForm({ root }, post) {
     if (values.title.length < 1 || values.body.length < 1) return err.set(t('post.tooShort'));
     try {
       const result = await runBusy(form, async () => {
-        if (!editing) return { id: await createPost({ ...values, files }), changed: true };
-        return { id: post.id, changed: await updatePost(post, { ...values, keepImages: keep, files }) };
+        if (!editing) return { id: await createPost({ ...values, files: items }), changed: true };
+        return { id: post.id, changed: await updatePost(post, { ...values, items }) };
       });
       if (!result.changed) toast(t('common.nothingChanged'));
       else toast(editing ? t('common.saved') : t('post.published'), 'success');
