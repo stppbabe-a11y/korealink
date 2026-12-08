@@ -5,7 +5,7 @@ import { t } from '../../core/i18n.js';
 import { isLoggedIn } from '../../core/store.js';
 import { spinner, emptyState, errorBox } from '../../core/ui.js';
 import { friendlyError } from '../../core/errors.js';
-import { TIP_CATEGORIES, TIP_REGIONS, isTip, tipArt } from './categories.js';
+import { TIP_CATEGORIES, isTip, tipArt } from './categories.js';
 import { listPosts, likedPostIds } from './posts.service.js';
 import { postCard } from './postCard.js';
 
@@ -27,30 +27,19 @@ export function tipsHubView({ root }) {
       ' ', h('a', { class: 'btn btn-primary', href: writeHref('') }, icon('plus', 18), t('tips.write'))));
 }
 
-export function tipsListView({ root, params, query }) {
+export function tipsListView({ root, params }) {
   const cat = isTip(params.cat) ? params.cat : '';            // 'all' 또는 잘못된 값 = 꿀팁 전체
-  let region = ['other', ...TIP_REGIONS].includes(query.get('region')) ? query.get('region') : '';
   let page = 0;
   let loadId = 0;
   const seen = new Set();
   const list = h('div', { class: 'post-grid' });
   const more = h('div', { class: 'center more-wrap' });
   const status = h('div');
-  const chips = h('div', { class: 'chips-row region-chips', role: 'group', 'aria-label': t('region.label') });
-
-  function paintChips() {
-    const items = [['', t('region.all')], ...TIP_REGIONS.map((r) => [r, t(`region.${r}`)]), ['other', t('cat.other')]];
-    chips.replaceChildren(...items.map(([id, label]) => h('button', {
-      class: `chip${id === region ? ' active' : ''}`, type: 'button', 'aria-pressed': id === region ? 'true' : 'false',
-      onClick: () => { region = id; paintChips(); reload(); },
-    }, label)));
-  }
-
   async function fetchPage(reset) {
     const my = ++loadId;
     more.replaceChildren(spinner());
     try {
-      const { posts, hasMore } = await listPosts({ category: cat, scope: 'tips', region, page });
+      const { posts, hasMore } = await listPosts({ category: cat, scope: 'tips', page });
       if (my !== loadId) return;
       const liked = await likedPostIds(posts.map((p) => p.id));
       if (my !== loadId) return;
@@ -85,9 +74,8 @@ export function tipsListView({ root, params, query }) {
       cat && h('img', { src: tipArt(cat), alt: '', width: 64, height: 64 }),
       h('h1', null, cat ? t(`cat.${cat}`) : t('tips.all')),
       h('p', null, cat ? t(`tips.desc_${tipKey(cat)}`) : t('tips.text'))),
-    chips, status, list, more,
+    status, list, more,
     isLoggedIn() && h('a', { class: 'fab', href: writeHref(cat), 'aria-label': t('tips.write') }, icon('plus', 26)));
-  paintChips();
   reload();
   return () => { loadId += 1; };
 }

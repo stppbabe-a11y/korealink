@@ -490,7 +490,6 @@ export default {
   "tips.tileStat": "6 topik untuk hidup di Korea",
   "tips.all": "Semua tips",
   "tips.write": "Tulis tips",
-  "tips.regionHint": "Pilih wilayah yang cocok untuk tips Anda. Pilih “Lainnya” untuk tips seluruh negeri.",
   "tips.empty": "Belum ada tips di sini. Jadilah yang pertama berbagi!",
   "tips.desc_transport": "Kereta bawah tanah, bus, taksi, T-money, KTX",
   "tips.desc_payment": "Kartu, tunai, aplikasi pembayaran, pengembalian pajak, belanja",

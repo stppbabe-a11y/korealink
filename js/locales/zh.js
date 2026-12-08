@@ -490,7 +490,6 @@ export default {
   "tips.tileStat": "6 个韩国生活主题",
   "tips.all": "全部贴士",
   "tips.write": "写贴士",
-  "tips.regionHint": "请选择贴士适用的地区。全国通用请选“其他”。",
   "tips.empty": "这里还没有贴士，来分享第一条吧！",
   "tips.desc_transport": "地铁、公交、出租车、T-money、KTX",
   "tips.desc_payment": "银行卡、现金、支付应用、退税、购物",

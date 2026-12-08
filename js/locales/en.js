@@ -490,7 +490,6 @@ export default {
   "tips.tileStat": "6 topics for life in Korea",
   "tips.all": "All tips",
   "tips.write": "Write a tip",
-  "tips.regionHint": "Pick where your tip applies. Choose “Other” for nationwide tips.",
   "tips.empty": "No tips here yet. Be the first to share one!",
   "tips.desc_transport": "Subway, buses, taxis, T-money and KTX",
   "tips.desc_payment": "Cards, cash, Pay apps, tax refund and shopping",

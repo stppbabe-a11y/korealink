@@ -490,7 +490,6 @@ export default {
   "tips.tileStat": "한국 생활 주제 6개",
   "tips.all": "전체 꿀팁",
   "tips.write": "꿀팁 쓰기",
-  "tips.regionHint": "꿀팁이 해당되는 지역을 골라 주세요. 전국 공통이면 “기타”를 고르세요.",
   "tips.empty": "아직 꿀팁이 없어요. 첫 번째로 공유해 보세요!",
   "tips.desc_transport": "지하철·버스·택시·티머니·KTX",
   "tips.desc_payment": "카드·현금·페이 앱·세금환급·쇼핑",

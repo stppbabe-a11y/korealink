@@ -490,7 +490,6 @@ export default {
   "tips.tileStat": "6 個韓國生活主題",
   "tips.all": "全部技巧",
   "tips.write": "寫技巧",
-  "tips.regionHint": "請選擇技巧適用的地區。全國通用請選「其他」。",
   "tips.empty": "這裡還沒有技巧，來分享第一則吧！",
   "tips.desc_transport": "地鐵、公車、計程車、T-money、KTX",
   "tips.desc_payment": "信用卡、現金、支付App、退稅、購物",

@@ -490,7 +490,6 @@ export default {
   "tips.tileStat": "韓国生活の6つのテーマ",
   "tips.all": "すべてのヒント",
   "tips.write": "ヒントを書く",
-  "tips.regionHint": "ヒントが当てはまる地域を選んでください。全国共通なら「その他」を選びます。",
   "tips.empty": "まだヒントがありません。最初に共有しましょう！",
   "tips.desc_transport": "地下鉄・バス・タクシー・T-money・KTX",
   "tips.desc_payment": "カード・現金・ペイアプリ・免税・買い物",

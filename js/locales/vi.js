@@ -490,7 +490,6 @@ export default {
   "tips.tileStat": "6 chủ đề về cuộc sống ở Hàn Quốc",
   "tips.all": "Tất cả mẹo",
   "tips.write": "Viết mẹo",
-  "tips.regionHint": "Chọn khu vực mẹo áp dụng. Chọn “Khác” nếu áp dụng toàn quốc.",
   "tips.empty": "Chưa có mẹo nào. Hãy là người đầu tiên chia sẻ!",
   "tips.desc_transport": "Tàu điện, xe buýt, taxi, T-money và KTX",
   "tips.desc_payment": "Thẻ, tiền mặt, ứng dụng thanh toán, hoàn thuế, mua sắm",

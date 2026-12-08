@@ -490,7 +490,6 @@ export default {
   "tips.tileStat": "6 thèmes pour la vie en Corée",
   "tips.all": "Toutes les astuces",
   "tips.write": "Écrire une astuce",
-  "tips.regionHint": "Choisissez où s’applique votre astuce. Choisissez « Autre » pour tout le pays.",
   "tips.empty": "Pas encore d’astuce ici. Soyez le premier à en partager une !",
   "tips.desc_transport": "Métro, bus, taxis, T-money et KTX",
   "tips.desc_payment": "Cartes, espèces, apps de paiement, détaxe et shopping",

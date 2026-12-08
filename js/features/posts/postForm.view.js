@@ -111,7 +111,7 @@ function renderForm({ root, query }, post) {
 
   const form = h('form', { class: 'stack card form-card' },
     h('h1', null, editing ? t('post.editTitle') : t('post.newTitle')),
-    title.root, category.root, region.root, tipMode && h('p', { class: 'hint' }, t('tips.regionHint')), body.root,
+    title.root, category.root, !tipMode && region.root, body.root,
     h('div', { class: 'field' }, h('label', { for: place.input.id }, t('post.place')),
       place.input, h('p', { class: 'hint' }, t('post.placeHint'))),
     !tipMode && ratingField,
@@ -127,7 +127,7 @@ function renderForm({ root, query }, post) {
     err.set('');
     const values = {
       title: title.input.value.trim(), body: body.input.value.trim(),
-      category: category.input.value, region: region.input.value, area: post?.area ?? '',
+      category: category.input.value, region: tipMode ? '' : region.input.value, area: post?.area ?? '',
       place: readPlace(), rating: tipMode ? (post?.rating ?? null) : rating.get(),
     };
     if (values.title.length < 1 || values.body.length < 1) return err.set(t('post.tooShort'));
