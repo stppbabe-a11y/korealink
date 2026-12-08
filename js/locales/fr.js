@@ -429,6 +429,7 @@ export default {
   "chat.sharedLocation": "Position partagée",
   "chat.openMap": "Ouvrir dans la carte",
   "profile.interests": "Centres d'intérêt",
+  "profile.birthYear": "Année de naissance",
   "profile.interestsHint": "Toujours visibles sur votre profil public. Choisissez ceux qui vous correspondent.",
   "interest.food": "Cuisine & Boissons",
   "interest.kculture": "K-Culture & Divertissement",

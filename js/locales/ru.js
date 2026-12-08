@@ -429,6 +429,7 @@ export default {
   "chat.sharedLocation": "Отправленное местоположение",
   "chat.openMap": "Открыть на карте",
   "profile.interests": "Интересы",
+  "profile.birthYear": "Год рождения",
   "profile.interestsHint": "Всегда отображаются в вашем публичном профиле. Выберите всё, что вам подходит.",
   "interest.food": "Еда & напитки",
   "interest.kculture": "K-Culture & развлечения",

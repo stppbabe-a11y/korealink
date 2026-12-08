@@ -39,7 +39,7 @@ function detailList(p, { mine = false } = {}) {
     p.country && infoRow('globe', t('profile.nationality'), [flagImg(p.country), countryName(p.country)]),
     p.residence_region && infoRow('pin', t('profile.residence'), regionLabel(p.residence_region)),
     p.gender && infoRow('user', t('profile.gender'), t(`gender.${p.gender}`)),
-    age != null && infoRow('calendar', t('profile.age'), t('profile.ageValue', { n: age }), { privateNote: priv('show_age') }),
+    p.birth_year && infoRow('calendar', t('profile.birthYear'), `${p.birth_year} (${t('profile.ageValue', { n: age })})`, { privateNote: priv('show_age') }),
   ].filter(Boolean);
   return rows.length ? h('div', { class: 'info-list' }, rows) : null;
 }
@@ -194,8 +194,8 @@ export async function userProfileView({ root, params }) {
         h('h1', null, displayName(full), flagBadge(full.country)),
         h('p', { class: 'muted' }, `@${p.username}`),
         full.bio && h('p', { class: 'bio' }, full.bio),
-        interestChips(full.interests),
         details,
+        full.interests?.length > 0 && h('div', { class: 'info-interests' }, h('strong', { class: 'muted small' }, t('profile.interests')), interestChips(full.interests)),
         h('p', { class: 'muted small' }, t('profile.joined', { date: formatDate(p.created_at) })),
         blockBox)),
     h('h2', { class: 'section-title' }, t('profile.posts')),

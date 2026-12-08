@@ -429,6 +429,7 @@ export default {
   "chat.sharedLocation": "Vị trí đã chia sẻ",
   "chat.openMap": "Mở bản đồ",
   "profile.interests": "Sở thích",
+  "profile.birthYear": "Năm sinh",
   "profile.interestsHint": "Luôn hiển thị trên hồ sơ công khai của bạn. Hãy chọn những mục phù hợp với bạn.",
   "interest.food": "Ẩm thực & Đồ uống",
   "interest.kculture": "K-Culture & Giải trí",

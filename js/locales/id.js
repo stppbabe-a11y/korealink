@@ -429,6 +429,7 @@ export default {
   "chat.sharedLocation": "Lokasi yang dibagikan",
   "chat.openMap": "Buka di peta",
   "profile.interests": "Minat",
+  "profile.birthYear": "Tahun lahir",
   "profile.interestsHint": "Selalu tampil di profil publikmu. Pilih semua yang cocok denganmu.",
   "interest.food": "Makanan & Minuman",
   "interest.kculture": "K-Culture & Hiburan",

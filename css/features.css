@@ -466,3 +466,5 @@ a.is-loading { opacity: .55; cursor: progress; }
 .member-country { display: inline-flex; align-items: center; gap: .25rem; }
 .member-date { flex: none; }
 @media (max-width: 480px) { .member-date { display: none; } }
+
+.info-interests { display: flex; flex-direction: column; gap: .3rem; margin-top: .5rem; }

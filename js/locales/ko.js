@@ -429,6 +429,7 @@ export default {
   "chat.sharedLocation": "공유한 위치",
   "chat.openMap": "지도에서 열기",
   "profile.interests": "관심사",
+  "profile.birthYear": "출생연도",
   "profile.interestsHint": "공개 프로필에 항상 보여요. 해당되는 것을 모두 골라 주세요.",
   "interest.food": "음식 & 미식",
   "interest.kculture": "K-컬처 & 엔터테인먼트",

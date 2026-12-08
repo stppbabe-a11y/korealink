@@ -429,6 +429,7 @@ export default {
   "chat.sharedLocation": "共有された位置情報",
   "chat.openMap": "地図で開く",
   "profile.interests": "興味のあること",
+  "profile.birthYear": "生まれた年",
   "profile.interestsHint": "公開プロフィールに常に表示されます。当てはまるものを選んでください。",
   "interest.food": "グルメ & ドリンク",
   "interest.kculture": "K-Culture & エンタメ",
