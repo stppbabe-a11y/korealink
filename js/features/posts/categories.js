@@ -8,6 +8,6 @@ export const isCategory = (v) => CATEGORIES.includes(v);
 // 문구 키: cat.<값>, tips.desc_<값 중 tip_ 뒤>   그림: icons/art/<값 중 '_' 를 '-'로>.svg
 export const TIP_CATEGORIES = ['tip_transport', 'tip_payment', 'tip_mobile', 'tip_life', 'tip_culture', 'tip_qna'];
 export const isTip = (v) => TIP_CATEGORIES.includes(v);
-export const tipArt = (c) => `icons/art/${c.replace('_', '-')}.svg`;
+export const TIP_WRITE_CATEGORY = 'tip_life';     // 꿀팁 게시판은 세부 카테고리가 없어서 새 글은 모두 이 값으로 저장 (기존 글의 값은 그대로 보임)
 // 꿀팁 글의 지역: 서울/부산/인천/기타(전국 공통 = 지역 비움)
 export const TIP_REGIONS = ['seoul', 'busan', 'incheon'];

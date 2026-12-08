@@ -100,8 +100,8 @@ function upcoming(data) {
   return h('section', { class: 'home-sec' }, head(t('home.upcoming'), '#/meetups', t('home.viewAll')), body);
 }
 
-function communityTile({ img, title, stat, href }) {
-  return h('a', { class: 'com-tile', href },
+function communityTile({ img, title, stat, href, light }) {
+  return h('a', { class: `com-tile${light ? ' com-tile-light' : ''}`, href },
     h('img', { src: `icons/art/${img}.webp`, alt: '', width: 448, height: 244, loading: 'lazy', decoding: 'async' }),
     h('span', { class: 'com-shade' }),
     h('span', { class: 'com-info' }, h('strong', null, title), h('span', null, icon('users', 15), stat)));
@@ -111,7 +111,7 @@ function community(data) {
   const none = t('home.beFirst');
   const food = data.byCat?.food;
   const tiles = [
-    { img: 'v-tips', title: t('tips.title'), href: '#/tips', stat: t('tips.tileStat') },
+    { img: 'v-tips', title: t('tips.title'), href: '#/tips', stat: t('tips.tileStat'), light: true },
     { img: 'v-palace', title: t('home.travelKorea'), href: '#/explore',
       stat: data.places ? t('home.places', { n: data.places.toLocaleString() }) : none },
     { img: 'v-street', title: t('home.kfood'), href: '#/meetups?cat=food',

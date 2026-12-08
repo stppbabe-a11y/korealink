@@ -159,3 +159,10 @@
 .dc-sub { margin: .8rem 0 .3rem; font-size: .85rem; color: var(--muted); font-weight: 700; }
 @media (min-width: 900px) { .dc-grid { grid-template-columns: repeat(3, 1fr); } }
 .dc-people { display: inline-flex; align-items: center; gap: .25rem; }
+
+/* 밝은 그림 타일(한국 생활 꿀팁): 흰 글씨 대신 진한 글씨를 흰 바탕 띠 위에 표시 */
+.com-tile-light { color: var(--text); background: var(--primary-soft); }
+.com-tile-light .com-shade { display: none; }
+.com-tile-light .com-info { left: .7rem; right: .7rem; bottom: .7rem; padding: .5rem .8rem; background: rgba(255,255,255,.92); border-radius: 14px; }
+.com-tile-light .com-info strong { color: var(--primary); text-shadow: none; }
+.com-tile-light .com-info span { color: var(--muted); opacity: 1; }

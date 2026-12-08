@@ -7,7 +7,7 @@ import { toast, spinner, errorBox } from '../../core/ui.js';
 import { friendlyError } from '../../core/errors.js';
 import { navigate } from '../../core/router.js';
 import { userId } from '../../core/store.js';
-import { CATEGORIES, TIP_CATEGORIES, TIP_REGIONS, isTip, isCategory } from './categories.js';
+import { CATEGORIES, TIP_WRITE_CATEGORY, TIP_REGIONS, isTip, isCategory } from './categories.js';
 import { MAX_IMAGES, createPost, updatePost, getPost, validateImageFiles, imageUrl } from './posts.service.js';
 import { ratingInput } from './rating.js';
 
@@ -27,11 +27,10 @@ function renderForm({ root, query }, post) {
   const editing = !!post;
   const preset = query?.get('cat') ?? '';
   const tipMode = post ? isTip(post.category) : isTip(preset);      // 꿀팁 글: 카테고리는 꿀팁 6개, 지역은 서울/부산/인천/기타
-  const cats = tipMode ? TIP_CATEGORIES : CATEGORIES;
-  const firstCat = tipMode ? (isTip(preset) ? preset : TIP_CATEGORIES[0]) : (isCategory(preset) ? preset : 'sightseeing');
+  const firstCat = tipMode ? (post?.category ?? TIP_WRITE_CATEGORY) : (isCategory(preset) ? preset : 'sightseeing');   // 꿀팁은 세부 카테고리 없음
   const title = field({ label: t('post.title'), name: 'title', required: true, minlength: 1, maxlength: 120, value: post?.title ?? '' });
   const category = field({ label: t('post.category'), name: 'category', optionalMark: false, type: 'select', value: post?.category ?? firstCat,
-    options: cats.map((c) => ({ value: c, label: t(`cat.${c}`) })) });
+    options: CATEGORIES.map((c) => ({ value: c, label: t(`cat.${c}`) })) });
   const regionOptions = tipMode
     ? [...TIP_REGIONS.map((r) => ({ value: r, label: t(`region.${r}`) })), { value: '', label: t('cat.other') }]
     : [{ value: '', label: t('region.select') }, ...REGION_IDS.map((r) => ({ value: r, label: t(`region.${r}`) }))];
@@ -111,7 +110,7 @@ function renderForm({ root, query }, post) {
 
   const form = h('form', { class: 'stack card form-card' },
     h('h1', null, editing ? t('post.editTitle') : t('post.newTitle')),
-    title.root, category.root, !tipMode && region.root, body.root,
+    title.root, !tipMode && category.root, !tipMode && region.root, body.root,
     h('div', { class: 'field' }, h('label', { for: place.input.id }, t('post.place')),
       place.input, h('p', { class: 'hint' }, t('post.placeHint'))),
     !tipMode && ratingField,
@@ -127,7 +126,7 @@ function renderForm({ root, query }, post) {
     err.set('');
     const values = {
       title: title.input.value.trim(), body: body.input.value.trim(),
-      category: category.input.value, region: tipMode ? '' : region.input.value, area: post?.area ?? '',
+      category: tipMode ? firstCat : category.input.value, region: tipMode ? '' : region.input.value, area: post?.area ?? '',
       place: readPlace(), rating: tipMode ? (post?.rating ?? null) : rating.get(),
     };
     if (values.title.length < 1 || values.body.length < 1) return err.set(t('post.tooShort'));
