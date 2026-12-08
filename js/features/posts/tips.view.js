@@ -56,7 +56,6 @@ export function tipsView({ root }) {
 
   root.append(
     h('section', { class: 'hero tip-hero' }, h('h1', null, t('tips.title')), h('p', null, t('tips.text'))),
-    h('div', { class: 'center more-wrap' }, h('a', { class: 'btn btn-primary', href: writeHref() }, icon('plus', 18), t('tips.write'))),
     status, list, more,
     isLoggedIn() && h('a', { class: 'fab', href: writeHref(), 'aria-label': t('tips.write') }, icon('plus', 26)));
   fetchPage(true);

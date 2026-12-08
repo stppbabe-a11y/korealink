@@ -497,4 +497,5 @@ export default {
   "tips.desc_life": "便利店、洗衣、药店等生活信息",
   "tips.desc_culture": "礼仪、习俗与须知",
   "tips.desc_qna": "关于韩国生活，随便问",
+  "tips.bodyPlaceholder": "分享对韩国生活有帮助的小贴士。例如：“T-money 卡可以在便利店（CU、GS25、7-Eleven）充值。告诉收银员金额，把卡贴在读卡器上即可，仅限现金。”",
 };

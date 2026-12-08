@@ -497,4 +497,5 @@ export default {
   "tips.desc_life": "Minimarket, laundry, apotek, dan lainnya",
   "tips.desc_culture": "Sopan santun, adat, dan hal yang perlu diketahui",
   "tips.desc_qna": "Tanyakan apa saja tentang hidup di Korea",
+  "tips.bodyPlaceholder": "Bagikan tips yang berguna untuk hidup di Korea. Contoh: “Kartu T-money bisa diisi ulang di minimarket mana pun (CU, GS25, 7-Eleven). Sebutkan nominal ke kasir lalu tempelkan kartu ke mesin. Hanya tunai.”",
 };

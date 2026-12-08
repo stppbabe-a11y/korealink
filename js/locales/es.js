@@ -497,4 +497,5 @@ export default {
   "tips.desc_life": "Tiendas 24h, lavanderías, farmacias y más",
   "tips.desc_culture": "Modales, costumbres y cosas que conviene saber",
   "tips.desc_qna": "Pregunta lo que quieras sobre la vida en Corea",
+  "tips.bodyPlaceholder": "Comparte un consejo para la vida en Corea. Ejemplo: «Puedes recargar la tarjeta T-money en cualquier tienda 24h (CU, GS25, 7-Eleven). Dile al cajero el importe y apoya la tarjeta en el lector. Solo efectivo.»",
 };
