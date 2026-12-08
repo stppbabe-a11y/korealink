@@ -111,8 +111,7 @@ function community(data) {
   const none = t('home.beFirst');
   const food = data.byCat?.food;
   const tiles = [
-    { img: 'v-group', title: t('home.global'), href: '#/members',
-      stat: data.members != null ? t('home.members', { n: data.members.toLocaleString() }) : none },
+    { img: 'v-tips', title: t('tips.title'), href: '#/tips', stat: t('tips.tileStat') },
     { img: 'v-palace', title: t('home.travelKorea'), href: '#/explore',
       stat: data.places ? t('home.places', { n: data.places.toLocaleString() }) : none },
     { img: 'v-street', title: t('home.kfood'), href: '#/meetups?cat=food',

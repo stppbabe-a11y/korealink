@@ -15,6 +15,7 @@ const files = [];
 // 동적 키(템플릿 문자열)는 여기에 가능한 값을 직접 나열
 const DYNAMIC = [
   ...['sightseeing', 'food', 'nature', 'nightlife', 'culture', 'shopping', 'transport', 'other'].map((c) => `cat.${c}`),
+  ...['transport', 'payment', 'mobile', 'life', 'culture', 'qna'].flatMap((c) => [`cat.tip_${c}`, `tips.desc_${c}`]),
   ...['spam', 'abuse', 'inappropriate', 'other'].map((r) => `report.${r}`),
   ...['reports', 'users', 'rooms'].map((k) => `admin.tab.${k}`),
   ...['open', 'resolved', 'dismissed'].map((s) => `admin.status.${s}`),
