@@ -458,3 +458,11 @@ a.is-loading { opacity: .55; cursor: progress; }
 .thumb-move { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 4px; }
 .thumb-move button { width: 28px; height: 28px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .9); color: var(--primary); font-size: .8rem; padding: 0; cursor: pointer; }
 .thumb-move button:disabled { opacity: .3; cursor: default; }
+
+.member-list { gap: .5rem; }
+.member-row { display: flex; align-items: center; gap: .75rem; padding: .7rem .9rem; text-decoration: none; color: inherit; }
+.member-info { display: flex; flex-direction: column; gap: .15rem; min-width: 0; flex: 1; }
+.member-info strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.member-country { display: inline-flex; align-items: center; gap: .25rem; }
+.member-date { flex: none; }
+@media (max-width: 480px) { .member-date { display: none; } }

@@ -11,6 +11,7 @@ export const ROUTES = [
   { path: '/home', access: 'public', nav: 'home', load: () => import('./features/home/home.view.js'), fn: 'homeView' },
   { path: '/about', access: 'public', nav: 'home', load: () => import('./features/about/about.view.js'), fn: 'aboutView' },
   { path: '/guidelines', access: 'public', nav: 'home', load: () => import('./features/about/about.view.js'), fn: 'guidelinesView' },
+  { path: '/members', access: 'public', nav: 'home', load: () => import('./features/members/members.view.js'), fn: 'membersView' },
   { path: '/explore', access: 'public', nav: 'explore', load: () => import('./features/posts/posts.view.js'), fn: 'postListView' },
   { path: '/events', access: 'public', nav: 'events', load: () => import('./features/events/events.view.js'), fn: 'eventsView' },
   { path: '/meetups', access: 'public', nav: 'meetups', load: () => import('./features/meetups/meetups.view.js'), fn: 'meetupsView' },
