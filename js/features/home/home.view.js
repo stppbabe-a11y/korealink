@@ -7,6 +7,7 @@ import { emptyState, spinner, avatar } from '../../core/ui.js';
 import { catArt } from '../meetups/categories.js';
 import { imageUrl } from '../posts/posts.service.js';
 import { meetupTile } from '../meetups/meetupCard.js';
+import { postCard } from '../posts/postCard.js';
 import { homeData } from './home.service.js';
 import { koreaMap } from './koreaMap.js';
 import { discoverBoards } from './discover.view.js';
@@ -91,6 +92,14 @@ function head(title, href, linkText) {
   return h('div', { class: 'sec-head' }, h('h2', null, title), href && h('a', { class: 'sec-link', href }, linkText, icon('arrow', 16)));
 }
 
+// 추천 여행지 새 글: 가장 새 글이 맨 왼쪽/맨 위, 웹은 한 줄 3칸, 앱은 세로 3개
+function newPlaces(data) {
+  const np = data.newPosts;
+  if (!np?.items.length) return null;
+  return h('section', { class: 'home-sec' }, head(t('home.newPlaces'), '#/explore', t('home.viewAll')),
+    h('div', { class: 'home-posts' }, np.items.map((p) => postCard(p, { liked: np.liked.has(p.id) }))));
+}
+
 function upcoming(data) {
   const body = !data.meetups ? null
     : data.meetups.length
@@ -138,7 +147,7 @@ export function homeView({ root }) {
   let alive = true;
   homeData().then((data) => {
     if (!alive) return;
-    lower.replaceChildren(...[featured(data), upcoming(data), discoverBoards(), interests(data), community(data), FEATURES.mapTab && mapSection(data)].filter(Boolean));
+    lower.replaceChildren(...[featured(data), newPlaces(data), upcoming(data), discoverBoards(), interests(data), community(data), FEATURES.mapTab && mapSection(data)].filter(Boolean));
   }).catch(() => {
     if (alive) lower.replaceChildren(...[discoverBoards(), interests(null), FEATURES.mapTab && mapSection({ byRegion: {} })].filter(Boolean));
   });

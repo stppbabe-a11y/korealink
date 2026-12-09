@@ -498,4 +498,5 @@ export default {
   "tips.desc_culture": "Phép lịch sự, phong tục cần biết",
   "tips.desc_qna": "Hỏi bất cứ điều gì về cuộc sống ở Hàn Quốc",
   "tips.bodyPlaceholder": "Hãy chia sẻ mẹo hữu ích cho cuộc sống ở Hàn Quốc. Ví dụ: “Bạn có thể nạp thẻ T-money ở bất kỳ cửa hàng tiện lợi nào (CU, GS25, 7-Eleven). Nói số tiền với thu ngân rồi chạm thẻ vào máy đọc. Chỉ nhận tiền mặt.”",
+  "home.newPlaces": "Điểm đến mới đăng",
 };

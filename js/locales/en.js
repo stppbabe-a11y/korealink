@@ -498,4 +498,5 @@ export default {
   "tips.desc_culture": "Manners, customs and things to know",
   "tips.desc_qna": "Ask anything about life in Korea",
   "tips.bodyPlaceholder": "Share a tip for life in Korea. Example: “You can top up your T-money card at any convenience store (CU, GS25, 7-Eleven). Just tell the cashier the amount and tap your card on the reader. Cash only.”",
+  "home.newPlaces": "New Travel Picks",
 };

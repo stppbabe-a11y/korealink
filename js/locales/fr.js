@@ -498,4 +498,5 @@ export default {
   "tips.desc_culture": "Politesse, coutumes et bons réflexes",
   "tips.desc_qna": "Posez vos questions sur la vie en Corée",
   "tips.bodyPlaceholder": "Partagez une astuce pour la vie en Corée. Exemple : « Vous pouvez recharger votre carte T-money dans n’importe quelle supérette (CU, GS25, 7-Eleven). Indiquez le montant à la caisse et posez la carte sur le lecteur. Espèces uniquement. »",
+  "home.newPlaces": "Nouveautés des lieux à visiter",
 };

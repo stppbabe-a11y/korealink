@@ -498,4 +498,5 @@ export default {
   "tips.desc_culture": "マナー・習慣・知っておきたいこと",
   "tips.desc_qna": "韓国生活について何でも質問",
   "tips.bodyPlaceholder": "韓国生活に役立つヒントを教えてください。例：「T-moneyカードはコンビニ（CU、GS25、セブンイレブン）でチャージできます。レジで金額を伝えてカードを端末にタッチ。現金のみです。」",
+  "home.newPlaces": "おすすめ旅行先の新着",
 };

@@ -498,4 +498,5 @@ export default {
   "tips.desc_culture": "禮儀、習俗與須知",
   "tips.desc_qna": "關於韓國生活，歡迎提問",
   "tips.bodyPlaceholder": "分享對韓國生活有幫助的小技巧。例如：「T-money 卡可以在便利商店（CU、GS25、7-Eleven）儲值。告訴店員金額，再把卡片貼在讀卡機上即可，僅限現金。」",
+  "home.newPlaces": "推薦旅遊地新文",
 };

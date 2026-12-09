@@ -498,4 +498,5 @@ export default {
   "tips.desc_culture": "예절·관습·알아두면 좋은 것",
   "tips.desc_qna": "한국 생활, 뭐든 물어보세요",
   "tips.bodyPlaceholder": "한국 생활에 도움이 되는 꿀팁을 알려 주세요. 예: “티머니 카드는 편의점(CU, GS25, 세븐일레븐)에서 충전할 수 있어요. 계산대에서 충전할 금액을 말하고 카드를 단말기에 대면 돼요. 현금만 가능해요.”",
+  "home.newPlaces": "추천 여행지 새 글",
 };

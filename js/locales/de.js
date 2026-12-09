@@ -498,4 +498,5 @@ export default {
   "tips.desc_culture": "Benehmen, Bräuche und Wissenswertes",
   "tips.desc_qna": "Frag alles zum Leben in Korea",
   "tips.bodyPlaceholder": "Teile einen Tipp fürs Leben in Korea. Beispiel: „Die T-money-Karte kannst du in jedem Convenience-Store (CU, GS25, 7-Eleven) aufladen. Nenne der Kasse den Betrag und halte die Karte ans Lesegerät. Nur Bargeld.“",
+  "home.newPlaces": "Neue Reisetipps",
 };

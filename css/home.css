@@ -107,6 +107,10 @@
 .km-pin:focus-visible .km-dot { stroke: var(--text); }
 .km-label { font-size: 12px; font-weight: 800; fill: var(--text); paint-order: stroke; stroke: #fff; stroke-width: 3px; pointer-events: none; }
 
+/* 추천 여행지 새 글: 앱 1열(세로 3개), 웹 3칸 */
+.home-posts { display: grid; gap: 1rem; grid-template-columns: 1fr; justify-items: stretch; }
+@media (min-width: 900px) { .home-posts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
 @media (min-width: 640px) {
   .mt-grid, .com-grid { grid-template-columns: repeat(2, 1fr); }
   .interest { flex: 1 1 0; min-width: 96px; }
