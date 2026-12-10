@@ -1,7 +1,7 @@
 // home.view.js | 첫 화면(Discover): 히어로+검색 / 관심사 / 다가오는 모임 / 실시간·내 주변·인기 여행지 / 커뮤니티 / 한국 지도
 //   숫자와 모임은 전부 실제 DB 에서 가져옵니다. 데이터가 없으면 "없음" 안내를 보여 줍니다. (가짜 가입자/모임 표시 없음)
 import { h, icon } from '../../core/dom.js';
-import { t, formatDateTime } from '../../core/i18n.js';
+import { t, formatDateTime, timeAgo } from '../../core/i18n.js';
 import { isLoggedIn } from '../../core/store.js';
 import { emptyState, spinner, avatar } from '../../core/ui.js';
 import { catArt } from '../meetups/categories.js';
@@ -100,13 +100,35 @@ function newPlaces(data) {
     h('div', { class: 'home-posts' }, np.items.map((p) => postCard(p, { liked: np.liked.has(p.id) }))));
 }
 
-function upcoming(data) {
+// 가운데 줄: 왼쪽 = 한국 생활 꿀팁 새 글, 오른쪽 = 다가오는 모임 1칸 (앱은 위아래로)
+function tipsCol(data) {
+  const items = data.tipPosts;
+  const body = !items ? null
+    : items.length
+      ? h('div', { class: 'tip-list' }, items.map((p) => h('a', { class: 'tip-row', href: `#/posts/${p.id}` },
+        p.images?.[0]
+          ? h('img', { class: 'tip-thumb', src: imageUrl(p.images[0], { thumb: true }), alt: '', loading: 'lazy', decoding: 'async' })
+          : h('span', { class: 'tip-thumb tip-thumb-empty' }, icon('image', 22)),
+        h('span', { class: 'tip-body' },
+          h('span', { class: 'badge' }, t(`cat.${p.category}`)),
+          h('strong', { class: 'tip-title' }, p.title),
+          h('span', { class: 'muted small' }, `${timeAgo(p.created_at)} · `, icon('chat', 13), ` ${p.comment_count ?? 0}`)))))
+      : emptyState({ iconName: 'chat', title: t('tips.empty'),
+        action: h('a', { class: 'btn btn-primary', href: '#/tips' }, t('tips.title')) });
+  return h('div', { class: 'home-col' }, head(t('tips.title'), '#/tips', t('home.viewAll')), body);
+}
+
+function meetupCol(data) {
   const body = !data.meetups ? null
     : data.meetups.length
-      ? h('div', { class: 'mt-grid' }, data.meetups.slice(0, 3).map(meetupTile))
+      ? h('div', { class: 'mt-grid' }, data.meetups.slice(0, 1).map(meetupTile))
       : emptyState({ iconName: 'users', title: t('meet.none'), text: t('meet.noneText'),
         action: h('a', { class: 'btn btn-primary', href: isLoggedIn() ? '#/meetups/new' : `#/login?next=${encodeURIComponent('#/meetups/new')}` }, icon('plus', 18), t('meet.host')) });
-  return h('section', { class: 'home-sec' }, head(t('home.upcoming'), '#/meetups', t('home.viewAll')), body);
+  return h('div', { class: 'home-col' }, head(t('home.upcoming'), '#/meetups', t('home.viewAll')), body);
+}
+
+function upcoming(data) {
+  return h('section', { class: 'home-sec home-duo' }, tipsCol(data), meetupCol(data));
 }
 
 function communityTile({ img, title, stat, href, light }) {

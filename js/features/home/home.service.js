@@ -12,6 +12,12 @@ async function newPlaces() {
   return { items, liked };
 }
 
+// 한국 생활 꿀팁 새 글 최신 3개
+async function newTips() {
+  const { posts } = await listPosts({ scope: 'tips', page: 0 });
+  return posts.slice(0, 3);
+}
+
 async function count(table, apply) {
   try {
     let q = sb.from(table).select('id', { count: 'exact', head: true });
@@ -22,7 +28,7 @@ async function count(table, apply) {
 }
 
 export async function homeData() {
-  const [meetups, members, places, foodPosts, upcoming, newPosts] = await Promise.all([
+  const [meetups, members, places, foodPosts, upcoming, newPosts, tipPosts] = await Promise.all([
     listMeetups({ page: 0 }).then((r) => r.items.slice(0, 4)).catch(() => null),
     count('profiles'),
     count('posts', (q) => q.eq('is_hidden', false)),
@@ -30,6 +36,7 @@ export async function homeData() {
     sb.from('meetups').select('category,region,joined_count').eq('is_cancelled', false).gt('starts_at', new Date().toISOString()).limit(500)
       .then((r) => (r.error ? null : r.data)).catch(() => null),
     newPlaces().catch(() => null),
+    newTips().catch(() => null),
   ]);
   const byCat = {}, byRegion = {};
   for (const m of upcoming ?? []) {
@@ -37,5 +44,5 @@ export async function homeData() {
     c.meetups += 1; c.people += m.joined_count ?? 0;
     if (m.region) byRegion[m.region] = (byRegion[m.region] ?? 0) + 1;
   }
-  return { newPosts, meetups, members, places, foodPosts, byCat, byRegion, totalMeetups: upcoming ? upcoming.length : null };
+  return { newPosts, tipPosts, meetups, members, places, foodPosts, byCat, byRegion, totalMeetups: upcoming ? upcoming.length : null };
 }

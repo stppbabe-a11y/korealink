@@ -107,6 +107,19 @@
 .km-pin:focus-visible .km-dot { stroke: var(--text); }
 .km-label { font-size: 12px; font-weight: 800; fill: var(--text); paint-order: stroke; stroke: #fff; stroke-width: 3px; pointer-events: none; }
 
+/* 꿀팁(왼쪽) + 다가오는 모임 1칸(오른쪽): 앱은 위아래 */
+.home-duo { display: grid; grid-template-columns: 1fr; gap: 1.6rem; align-items: start; }
+.home-col { min-width: 0; }
+.home-duo .mt-grid { grid-template-columns: 1fr; }
+.tip-list { display: grid; gap: .7rem; }
+.tip-row { display: flex; gap: .8rem; align-items: center; padding: .6rem; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; color: var(--text); box-shadow: var(--shadow); transition: box-shadow .2s, transform .2s; }
+.tip-row:hover { text-decoration: none; box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+.tip-thumb { flex: 0 0 auto; width: 84px; height: 84px; border-radius: 14px; object-fit: cover; background: linear-gradient(135deg, #e5dcff, #ffe1ea); }
+.tip-thumb-empty { display: grid; place-items: center; color: var(--muted); }
+.tip-body { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; min-width: 0; }
+.tip-title { font-size: .98rem; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+@media (min-width: 900px) { .home-duo { grid-template-columns: 1.35fr 1fr; } }
+
 /* 추천 여행지 새 글: 앱 1열(세로 3개), 웹 3칸 */
 .home-posts { display: grid; gap: 1rem; grid-template-columns: 1fr; justify-items: stretch; }
 @media (min-width: 900px) { .home-posts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -170,3 +183,4 @@
 .com-tile-light .com-info { left: .7rem; right: .7rem; bottom: .7rem; padding: .5rem .8rem; background: rgba(255,255,255,.92); border-radius: 14px; }
 .com-tile-light .com-info strong { color: var(--primary); text-shadow: none; }
 .com-tile-light .com-info span { color: var(--muted); opacity: 1; }
+@media (min-width: 640px) { .home-duo .mt-grid { grid-template-columns: 1fr; } }
