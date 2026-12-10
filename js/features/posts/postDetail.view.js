@@ -57,7 +57,7 @@ export async function postDetailView({ root, params }) {
     !mine && isLoggedIn() && h('button', { class: 'btn btn-text btn-sm', type: 'button', onClick: () => openReportDialog('post', post.id) }, icon('flag', 16), t('report.title')),
     !mine && isLoggedIn() && post.author && blockButton(post.author));
 
-  const backHref = isTip(post.category) ? '#/tips' : '#/explore';
+  const backHref = isTip(post.category) ? `#/tips/${post.category}` : '#/explore';
 
   async function remove() {
     if (!(await confirmDialog(t('post.deleteConfirm'), { danger: true, confirmText: t('common.delete') }))) return;
@@ -74,7 +74,7 @@ export async function postDetailView({ root, params }) {
     h('a', { class: 'back-link', href: backHref }, icon('back', 18), t('common.back')),
     h('article', { class: 'card post-detail' },
       h('div', { class: 'chips-row' },
-        h('span', { class: 'badge' }, isTip(post.category) ? t('tips.title') : t(`cat.${post.category}`)),
+        h('span', { class: 'badge' }, t(`cat.${post.category}`)),
         post.region && h('span', { class: 'badge badge-soft' }, t(`region.${post.region}`)),
         post.area && h('span', { class: 'badge badge-soft' }, icon('pin', 12), post.area),
         post.is_hidden && h('span', { class: 'badge badge-warn' }, t('post.hidden'))),
