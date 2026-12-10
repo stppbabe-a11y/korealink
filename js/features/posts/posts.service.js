@@ -7,6 +7,7 @@
 //     숫자(like_count)는 서버 트리거가 +1/-1 로만 바꿉니다. (동시에 눌러도 숫자가 틀어지지 않음)
 //   - 사진: 새로 고른 사진만 업로드하고, 지운 사진만 저장소에서 삭제합니다.
 import { FEATURES } from '../../config.js';
+import { TIP_CATEGORIES, TIP_REGIONS } from './categories.js';
 import { sb } from '../../core/supabase.js';
 import { userId, isLoggedIn } from '../../core/store.js';
 import { compressPostImage, PHOTO_POST, extOf, randomId, escapeLike, diff, isEmpty } from '../../core/utils.js';
@@ -28,10 +29,15 @@ function cleanSearch(q) {
   return escapeLike(String(q ?? '').replace(/[,()"'*:]/g, ' ').trim().slice(0, 60));
 }
 
-export async function listPosts({ category = '', region = '', q = '', sort = 'latest', page = 0, authorId = '' } = {}) {
+// scope: 'travel' = 꿀팁 글 제외(기존 커뮤니티), 'tips' = 꿀팁 글만, '' = 전부(프로필 등)
+// region 'other' = 서울/부산/인천 이외(지역 비움 포함) — 꿀팁의 "기타"
+export async function listPosts({ category = '', region = '', q = '', sort = 'latest', page = 0, authorId = '', scope = '' } = {}) {
   let query = sb.from('posts').select(LIST_COLS);
   if (category) query = query.eq('category', category);
-  if (region) query = query.eq('region', region);
+  else if (scope === 'tips') query = query.in('category', TIP_CATEGORIES);
+  else if (scope === 'travel') query = query.not('category', 'in', `(${TIP_CATEGORIES.join(',')})`);
+  if (region === 'other') query = query.or(`region.is.null,region.not.in.(${TIP_REGIONS.join(',')})`);
+  else if (region) query = query.eq('region', region);
   if (authorId) query = query.eq('author_id', authorId);
   const term = cleanSearch(q);
   if (term) query = query.or(`title.ilike.%${term}%,body.ilike.%${term}%,place_name.ilike.%${term}%`);

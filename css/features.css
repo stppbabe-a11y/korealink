@@ -468,3 +468,15 @@ a.is-loading { opacity: .55; cursor: progress; }
 @media (max-width: 480px) { .member-date { display: none; } }
 
 .info-interests { display: flex; flex-direction: column; gap: .3rem; margin-top: .5rem; }
+
+/* ---- 한국 생활 꿀팁 (v061) ---- */
+.tip-grid { display: grid; gap: .8rem; grid-template-columns: 1fr; margin-bottom: 1rem; }
+.tip-card { display: flex; align-items: center; gap: .9rem; padding: .9rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow); color: var(--text); transition: transform .15s ease, border-color .15s ease; }
+.tip-card:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--primary); }
+.tip-card img { width: 72px; height: 72px; flex: none; border-radius: 20px; background: var(--primary-soft); }
+.tip-text { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+.tip-text strong { font-size: 1.05rem; }
+.tip-text span { color: var(--muted); font-size: .85rem; }
+.tip-hero img { width: 64px; height: 64px; border-radius: 18px; margin-bottom: .4rem; position: relative; z-index: 1; display: block; }
+@media (min-width: 640px) { .tip-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .tip-grid { grid-template-columns: repeat(3, 1fr); } }

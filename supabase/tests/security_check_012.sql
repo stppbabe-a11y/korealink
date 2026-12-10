@@ -54,8 +54,6 @@ begin
     insert into _r12 values (default, '포인트 기록을 직접 만들 수 없다', ok1);
     begin perform public.roll_points(); ok1 := false; exception when others then ok1 := true; end;
     insert into _r12 values (default, '추첨 함수를 앱에서 직접 부를 수 없다', ok1);
-    begin update public.profiles set avatar_cfg = 'f1.s1' where id = a; ok1 := false; exception when others then ok1 := true; end;
-    insert into _r12 values (default, '아바타를 직접 고칠 수 없다 (함수로만)', ok1);
     reset role;
 
     perform set_config('request.jwt.claims', cb, true);
@@ -71,31 +69,9 @@ begin
     insert into _r12 values (default, '게스트는 출석체크를 할 수 없다', ok1);
     reset role;
 
-    -- 아바타: 첫 저장 무료, 이후 10P
-    perform set_config('request.jwt.claims', cb, true);
-    set local role authenticated;
-    j := public.save_avatar('f1.s2.h3');
-    reset role;
-    insert into _r12 values (default, '첫 아바타 저장은 포인트 없이 무료', (j->>'charged')::int = 0 and exists (select 1 from public.profiles where id = b and avatar_cfg = 'f1.s2.h3'));
-    perform set_config('request.jwt.claims', cb, true);
-    set local role authenticated;
-    begin perform public.save_avatar('f2.s2.h3'); ok1 := false; exception when others then ok1 := sqlerrm like '%not_enough_points%'; end;
-    reset role;
-    insert into _r12 values (default, '포인트가 없으면 아바타 변경이 거절되고 모양도 그대로다', ok1 and exists (select 1 from public.profiles where id = b and avatar_cfg = 'f1.s2.h3'));
-    update public.user_points set points = 25 where user_id = b;
-    perform set_config('request.jwt.claims', cb, true);
-    set local role authenticated;
-    j := public.save_avatar('f2.s2.h3');
-    j2 := public.save_avatar('f2.s2.h3');
-    reset role;
-    insert into _r12 values (default, '변경하면 10P 가 차감되고 (25→15), 같은 모양을 다시 저장하면 차감되지 않는다', (j->>'charged')::int = 10 and (j->>'points')::int = 15 and (j2->>'charged')::int = 0 and (j2->>'points')::int = 15);
-    perform set_config('request.jwt.claims', cb, true);
-    set local role authenticated;
-    begin perform public.save_avatar('<script>'); ok1 := false; exception when others then ok1 := true; end;
-    reset role;
-    insert into _r12 values (default, '이상한 아바타 값은 서버가 거절한다', ok1);
-    select points into pts from public.user_points where user_id = b;
-    insert into _r12 values (default, '거절된 요청으로는 포인트가 줄지 않는다', pts = 15);
+    -- (019 이후) 아바타 기능은 삭제됨: 관련 함수가 더 이상 없어야 함
+    insert into _r12 values (default, '아바타 저장 함수(save_avatar)가 삭제되었다', not exists (select 1 from pg_proc where proname = 'save_avatar'));
+    insert into _r12 values (default, '아바타 설정 칸(avatar_cfg)이 삭제되었다', not exists (select 1 from information_schema.columns where table_name = 'profiles' and column_name = 'avatar_cfg'));
 
     delete from auth.users where id in (a, b, g);
   exception when others then

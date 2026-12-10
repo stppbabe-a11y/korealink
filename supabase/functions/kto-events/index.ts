@@ -58,25 +58,63 @@ const homepageOf = (raw: unknown): string => {
   const u = (m?.[1] ?? '').trim().replaceAll('&amp;', '&');
   return /^https?:\/\/[^\s<>"]+$/i.test(u) && u.length <= 300 ? u : '';
 };
-async function ktoItem(service: string, key: string, op: string, contentId: string, extra: Record<string, string> = {}): Promise<any | null> {
+async function ktoItem(service: string, key: string, op: string, contentId: string, extra: Record<string, string> = {}, trace?: any[]): Promise<any | null> {
   const qs = new URLSearchParams({ serviceKey: key, MobileOS: 'ETC', MobileApp: 'BusanTravelers', _type: 'json', contentId, ...extra });
   try {
     const res = await fetch(`${BASE}/${service}/${op}?${qs}`, { headers: { Accept: 'application/json' } });
-    if (!res.ok) return null;
-    const body = JSON.parse(await res.text());
-    if (body?.response?.header?.resultCode !== '0000') return null;
+    const text = await res.text();
+    if (!res.ok) { trace?.push({ op, http: res.status, body: text.slice(0, 200) }); return null; }
+    const body = JSON.parse(text);
+    if (body?.response?.header?.resultCode !== '0000') { trace?.push({ op, code: body?.response?.header?.resultCode, msg: body?.response?.header?.resultMsg }); return null; }
     const it = body?.response?.body?.items?.item;
-    return (Array.isArray(it) ? it[0] : it) ?? {};
-  } catch { return null; }
+    const item = (Array.isArray(it) ? it[0] : it) ?? {};
+    trace?.push({ op, ok: true, keys: Object.keys(item).slice(0, 40), eventhomepage: String(item.eventhomepage ?? '').slice(0, 200), homepage: String(item.homepage ?? '').slice(0, 200) });
+    return item;
+  } catch (e) { trace?.push({ op, error: String(e).slice(0, 150) }); return null; }
 }
 // 1순위: 행사 전용 홈페이지(detailIntro2.eventhomepage), 2순위: 일반 홈페이지(detailCommon2.homepage). null = 호출 실패(다음에 다시 시도), '' = 홈페이지 없음
-async function fetchHomepage(service: string, key: string, contentId: string): Promise<string | null> {
-  const intro = await ktoItem(service, key, 'detailIntro2', contentId, { contentTypeId: '15' });
+async function fetchHomepage(service: string, key: string, contentId: string, trace?: any[]): Promise<string | null> {
+  const intro = await ktoItem(service, key, 'detailIntro2', contentId, { contentTypeId: '15' }, trace);
   const ev = intro ? homepageOf(intro.eventhomepage) : '';
   if (ev) return ev;
-  const common = await ktoItem(service, key, 'detailCommon2', contentId);
+  const common = await ktoItem(service, key, 'detailCommon2', contentId, {}, trace);
   if (common === null && intro === null) return null;
   return common ? homepageOf(common.homepage) : '';
+}
+
+// 영문 서비스에는 홈페이지가 비어 있는 행사가 많습니다. 영문/국문 데이터는 행사 번호가 서로 다르므로,
+// "같은 날짜(시작·종료) + 300m 안 같은 장소"의 국문 행사를 찾아 그 홈페이지로 대신합니다. (영어 외 모든 언어가 영문 데이터를 씁니다)
+async function koMatchHomepage(db: any, key: string, ev: any, trace?: any[]): Promise<string> {
+  // 1순위: 영문 제목 끝의 괄호 안 한국어 이름 (예: "Gwangalli M Drone Show (광안리 M 드론쇼)") 이 국문 행사 제목과 같으면 같은 행사
+  const mt = /\(([^()]*[가-힣][^]*)\)\s*$/.exec(String(ev.title ?? ''));
+  const koTitle = (mt?.[1] ?? '').trim();
+  if (koTitle) {
+    const { data: byTitle } = await db.from('kto_events').select('id, homepage').eq('lang', 'ko').eq('title', koTitle).limit(3);
+    trace?.push({ koTitle, titleMatches: byTitle?.length ?? 0 });
+    for (const k of byTitle ?? []) {
+      let hp: string | null = k.homepage;
+      if (hp === null) { hp = await fetchHomepage(SERVICES.ko, key, String(k.id).split(':')[1], trace); if (hp !== null) await db.from('kto_events').update({ homepage: hp }).eq('id', k.id); }
+      if (hp) return hp;
+    }
+  }
+  // 2순위: 같은 날짜 + 300m 안
+  if (!ev?.start_date || ev.lat == null || ev.lng == null) return '';
+  const { data } = await db.from('kto_events').select('id, lat, lng, homepage').eq('lang', 'ko').eq('start_date', ev.start_date).eq('end_date', ev.end_date ?? ev.start_date).limit(50);
+  const near = (data ?? []).filter((k: any) => k.lat != null && k.lng != null && Math.abs(k.lat - ev.lat) < 0.003 && Math.abs(k.lng - ev.lng) < 0.003)
+    .sort((a: any, b: any) => (Math.abs(a.lat - ev.lat) + Math.abs(a.lng - ev.lng)) - (Math.abs(b.lat - ev.lat) + Math.abs(b.lng - ev.lng)));
+  trace?.push({ koCandidates: near.length });
+  for (const k of near) {
+    let hp: string | null = k.homepage;
+    if (hp === null) { hp = await fetchHomepage(SERVICES.ko, key, String(k.id).split(':')[1], trace); if (hp !== null) await db.from('kto_events').update({ homepage: hp }).eq('id', k.id); }
+    if (hp) return hp;
+  }
+  return '';
+}
+async function resolveEventHomepage(db: any, key: string, ev: any, trace?: any[]): Promise<string | null> {
+  const lang = String(ev.id).split(':')[0], cid = String(ev.id).split(':')[1];
+  const hp = await fetchHomepage(SERVICES[lang], key, cid, trace);
+  if (hp !== '' || lang === 'ko') return hp;
+  return await koMatchHomepage(db, key, ev, trace);
 }
 
 const num = (v: unknown) => { const n = Number(v); return Number.isFinite(n) && n !== 0 ? n : null; };
@@ -103,10 +141,12 @@ Deno.serve(async (req) => {
   try {
     const url = new URL(req.url);
     let lang = url.searchParams.get('lang') ?? '';
-    if (req.method === 'POST') { try { lang = (await req.json())?.lang ?? lang; } catch { /* body 없음 */ } }
+    let body: any = {};
+    if (req.method === 'POST') { try { body = (await req.json()) ?? {}; } catch { /* body 없음 */ } }      // 본문은 한 번만 읽을 수 있어서 여기서 모두 읽어 둡니다
+    lang = body?.lang ?? lang;
     lang = lang === 'ko' ? 'ko' : 'en';          // 한국어는 국문, 그 외는 영문
     let detail = url.searchParams.get('detail') ?? '';
-    if (req.method === 'POST') { try { detail = (await req.clone().json())?.detail ?? detail; } catch { /* 없음 */ } }
+    detail = body?.detail ?? detail;
 
     let key = (Deno.env.get('KTO_API_KEY') ?? '').trim();
     if (key.includes('%')) { try { key = decodeURIComponent(key); } catch { /* 그대로 사용 */ } }   // Encoding 키를 넣어도 동작하게 보정
@@ -117,10 +157,13 @@ Deno.serve(async (req) => {
     if (detail) {
       const m = /^(en|ko):(\d{1,12})$/.exec(String(detail));
       if (!m) return json({ status: 'error', message: 'bad_id' }, 400);
-      const { data: row } = await db.from('kto_events').select('id, homepage').eq('id', detail).maybeSingle();
+      const { data: row } = await db.from('kto_events').select('id, title, homepage, start_date, end_date, lat, lng').eq('id', detail).maybeSingle();
       if (!row) return json({ status: 'unknown_event' }, 404);
+      // 점검용: 요청에 "debug": true 가 있으면 저장하지 않고 한국관광공사 응답을 그대로 보여줍니다 (키는 포함되지 않음)
+      const wantDebug = body?.debug === true;
+      if (wantDebug) { const trace: any[] = []; const hp = await resolveEventHomepage(db, key, row, trace); return json({ status: 'debug', saved: row.homepage, now: hp, trace }); }
       if (row.homepage !== null) return json({ status: 'ok', homepage: row.homepage });
-      const hp = await fetchHomepage(SERVICES[m[1]], key, m[2]);
+      const hp = await resolveEventHomepage(db, key, row);
       if (hp === null) return json({ status: 'unavailable', homepage: '' });
       await db.from('kto_events').update({ homepage: hp }).eq('id', detail);
       return json({ status: 'ok', homepage: hp });
@@ -171,11 +214,11 @@ Deno.serve(async (req) => {
       // 홈페이지 주소가 아직 없는 행사만 골라 알아봅니다 (013 SQL 을 안 돌렸으면 조용히 건너뜀)
       let detailed = 0;
       try {
-        const { data: todo, error: terr } = await db.from('kto_events').select('id').eq('lang', lang).is('homepage', null).order('end_date', { ascending: true }).limit(DETAIL_PER_RUN);
+        const { data: todo, error: terr } = await db.from('kto_events').select('id, title, start_date, end_date, lat, lng').eq('lang', lang).is('homepage', null).order('end_date', { ascending: true }).limit(DETAIL_PER_RUN);
         if (!terr && todo?.length) {
           for (let i = 0; i < todo.length; i += 5) {                        // 5개씩 동시에
             await Promise.all(todo.slice(i, i + 5).map(async (r: any) => {
-              const hp = await fetchHomepage(SERVICES[lang], key, String(r.id).split(':')[1]);
+              const hp = await resolveEventHomepage(db, key, r);
               if (hp !== null) { await db.from('kto_events').update({ homepage: hp }).eq('id', r.id); detailed += 1; }
             }));
           }

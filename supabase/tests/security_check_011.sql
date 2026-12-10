@@ -18,22 +18,27 @@ begin
     set local role authenticated;
     update public.profile_private set residence_region = 'busan' where user_id = a;
     reset role;
-    update public.profiles set avatar_cfg = 'f2.s3.h4.c1.b0.e2.m1.k2.a0' where id = a;      -- (012 이후 아바타는 save_avatar 함수로만 바뀌므로 점검용으로 직접 넣음)
-    insert into _r11 values (default, '내 아바타 설정을 저장할 수 있다', exists (select 1 from public.profiles where id = a and avatar_cfg = 'f2.s3.h4.c1.b0.e2.m1.k2.a0'));
+    update public.profiles set avatar_path = a::text || '/p' || repeat('a', 32) || '.webp' where id = a;      -- (019 이후: 프로필 사진 경로. 내 폴더 안의 파일만 허용)
+    insert into _r11 values (default, '내 프로필 사진 경로를 저장할 수 있다', exists (select 1 from public.profiles where id = a and avatar_path = a::text || '/p' || repeat('a', 32) || '.webp'));
     insert into _r11 values (default, '거주 지역이 공개 프로필에 자동 복사된다', exists (select 1 from public.profiles where id = a and residence_region = 'busan'));
 
     perform set_config('request.jwt.claims', ca, true);
     set local role authenticated;
     j := public.my_profile();
     reset role;
-    insert into _r11 values (default, 'my_profile 에 거주 지역과 아바타가 들어 있다', j->>'residence_region' = 'busan' and j->>'avatar_cfg' = 'f2.s3.h4.c1.b0.e2.m1.k2.a0');
+    insert into _r11 values (default, 'my_profile 에 거주 지역과 프로필 사진 경로가 들어 있다', j->>'residence_region' = 'busan' and j->>'avatar_path' = a::text || '/p' || repeat('a', 32) || '.webp');
 
     perform set_config('request.jwt.claims', ca, true);
     set local role authenticated;
-    begin update public.profiles set avatar_cfg = '<script>alert(1)</script>' where id = a; ok1 := false; exception when others then ok1 := true; end;      -- (권한 또는 형식 검사 중 하나가 막음)
-    insert into _r11 values (default, '아바타 값에 특수문자/스크립트는 서버가 거절한다', ok1);
-    begin update public.profiles set avatar_cfg = repeat('a', 61) where id = a; ok1 := false; exception when others then ok1 := true; end;
-    insert into _r11 values (default, '아바타 값이 너무 길면 거절한다', ok1);
+    begin update public.profiles set avatar_path = '<script>alert(1)</script>' where id = a; ok1 := false; exception when others then ok1 := true; end;
+    insert into _r11 values (default, '사진 경로에 특수문자/스크립트는 서버가 거절한다', ok1);
+    begin update public.profiles set avatar_path = b::text || '/p' || repeat('a', 32) || '.webp' where id = a; ok1 := false; exception when others then ok1 := true; end;
+    insert into _r11 values (default, '남의 폴더 안 사진을 내 프로필 사진으로 지정할 수 없다', ok1);
+    begin update public.profiles set avatar_path = 'https://evil.example/x.png' where id = a; ok1 := false; exception when others then ok1 := true; end;
+    insert into _r11 values (default, '외부 주소를 프로필 사진으로 지정할 수 없다', ok1);
+    begin update public.profiles set avatar_path = null where id = a; ok1 := true; exception when others then ok1 := false; end;
+    insert into _r11 values (default, '프로필 사진을 지울 수 있다 (경로를 비움)', ok1);
+    update public.profiles set avatar_path = a::text || '/p' || repeat('a', 32) || '.webp' where id = a;
     begin update public.profile_private set residence_region = 'atlantis' where user_id = a; ok1 := false; exception when others then ok1 := true; end;
     insert into _r11 values (default, '목록에 없는 거주 지역은 거절한다', ok1);
     begin update public.profile_private set residence_region = 'abroad' where user_id = a; ok1 := true; exception when others then ok1 := false; end;
@@ -42,17 +47,17 @@ begin
 
     perform set_config('request.jwt.claims', cb, true);
     set local role authenticated;
-    begin update public.profiles set avatar_cfg = 'f1.s1' where id = a; get diagnostics cnt = row_count; exception when others then cnt := 0; end;
+    begin update public.profiles set avatar_path = null where id = a; get diagnostics cnt = row_count; exception when others then cnt := 0; end;
     begin update public.profiles set residence_region = 'seoul' where id = a; exception when others then null; end;
     reset role;
-    insert into _r11 values (default, '남의 아바타는 바꿀 수 없다 (0건)', cnt = 0 and exists (select 1 from public.profiles where id = a and avatar_cfg = 'f2.s3.h4.c1.b0.e2.m1.k2.a0'));
+    insert into _r11 values (default, '남의 프로필 사진은 바꿀 수 없다 (0건)', cnt = 0 and exists (select 1 from public.profiles where id = a and avatar_path = a::text || '/p' || repeat('a', 32) || '.webp'));
     insert into _r11 values (default, '남의 거주 지역(공개 프로필 칸)은 직접 바꿀 수 없다', not exists (select 1 from public.profiles where id = a and residence_region = 'seoul'));
 
     perform set_config('request.jwt.claims', '{}', true);
     set local role anon;
-    select avatar_cfg into v from public.profiles where id = a;
+    select avatar_path into v from public.profiles where id = a;
     reset role;
-    insert into _r11 values (default, '로그인 안 한 방문자도 아바타를 볼 수 있다', v = 'f2.s3.h4.c1.b0.e2.m1.k2.a0');
+    insert into _r11 values (default, '로그인 안 한 방문자도 프로필 사진 경로를 볼 수 있다', v = a::text || '/p' || repeat('a', 32) || '.webp');
 
     perform set_config('request.jwt.claims', cb, true);
     set local role authenticated;

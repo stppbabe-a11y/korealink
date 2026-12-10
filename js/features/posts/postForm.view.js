@@ -7,11 +7,11 @@ import { toast, spinner, errorBox } from '../../core/ui.js';
 import { friendlyError } from '../../core/errors.js';
 import { navigate } from '../../core/router.js';
 import { userId } from '../../core/store.js';
-import { CATEGORIES } from './categories.js';
+import { CATEGORIES, TIP_WRITE_CATEGORY, TIP_REGIONS, isTip, isCategory } from './categories.js';
 import { MAX_IMAGES, createPost, updatePost, getPost, validateImageFiles, imageUrl } from './posts.service.js';
 import { ratingInput } from './rating.js';
 
-export function newPostView(ctx) { return renderForm(ctx, null); }
+export function newPostView(ctx) { return renderForm(ctx, null); }   // #/posts/new?cat=tip_life 처럼 열면 꿀팁 글쓰기
 
 export async function editPostView(ctx) {
   const post = await getPost(ctx.params.id);
@@ -23,16 +23,22 @@ export async function editPostView(ctx) {
   return renderForm(ctx, post);
 }
 
-function renderForm({ root }, post) {
+function renderForm({ root, query }, post) {
   const editing = !!post;
+  const preset = query?.get('cat') ?? '';
+  const tipMode = post ? isTip(post.category) : isTip(preset);      // 꿀팁 글: 카테고리는 꿀팁 6개, 지역은 서울/부산/인천/기타
+  const firstCat = tipMode ? (post?.category ?? TIP_WRITE_CATEGORY) : (isCategory(preset) ? preset : 'sightseeing');   // 꿀팁은 세부 카테고리 없음
   const title = field({ label: t('post.title'), name: 'title', required: true, minlength: 1, maxlength: 120, value: post?.title ?? '' });
-  const category = field({ label: t('post.category'), name: 'category', optionalMark: false, type: 'select', value: post?.category ?? 'sightseeing',
+  const category = field({ label: t('post.category'), name: 'category', optionalMark: false, type: 'select', value: post?.category ?? firstCat,
     options: CATEGORIES.map((c) => ({ value: c, label: t(`cat.${c}`) })) });
-  const region = field({ label: t('region.label'), name: 'region', optionalMark: false, type: 'select', value: post?.region ?? '', options: [{ value: '', label: t('region.select') }, ...REGION_IDS.map((r) => ({ value: r, label: t(`region.${r}`) }))] });
+  const regionOptions = tipMode
+    ? [...TIP_REGIONS.map((r) => ({ value: r, label: t(`region.${r}`) })), { value: '', label: t('cat.other') }]
+    : [{ value: '', label: t('region.select') }, ...REGION_IDS.map((r) => ({ value: r, label: t(`region.${r}`) }))];
+  const region = field({ label: t('region.label'), name: 'region', optionalMark: false, type: 'select', value: tipMode && !TIP_REGIONS.includes(post?.region) ? '' : (post?.region ?? ''), options: regionOptions });
   let regionTouched = !!post?.region;
   region.input.addEventListener('change', () => { regionTouched = true; });
   const body = field({ label: t('post.body'), name: 'body', type: 'textarea', required: true, minlength: 1, maxlength: 5000, rows: 8,
-    value: post?.body ?? '', placeholder: t('post.bodyPlaceholder') });
+    value: post?.body ?? '', placeholder: tipMode ? t('tips.bodyPlaceholder') : t('post.bodyPlaceholder') });
   const err = formError();
 
   // 사진 상태: 기존 사진(유지할 것) + 새로 고른 파일
@@ -84,10 +90,10 @@ function renderForm({ root }, post) {
   });
 
   // ---- 장소: 이름이나 주소를 글자로 적기만 합니다 (모임과 동일). 글 화면에서 누르면 네이버/카카오/구글/OSM 으로 검색해 열림 ----
-  const place = field({ label: '', name: 'place', maxlength: 150, value: post?.place_name ?? '', placeholder: t('post.placePlaceholder') });
+  const place = field({ label: '', name: 'place', maxlength: 150, value: post?.place_name ?? '', placeholder: tipMode ? '' : t('post.placePlaceholder') });
   place.input.addEventListener('input', () => {
     const g = guessRegionFromText(place.input.value);
-    if (g && !regionTouched) region.input.value = g;            // 주소에 시·도 이름이 있으면 지역 추천 (직접 고른 적이 없을 때만)
+    if (g && !regionTouched && (!tipMode || TIP_REGIONS.includes(g))) region.input.value = g;            // 주소에 시·도 이름이 있으면 지역 추천 (직접 고른 적이 없을 때만)
   });
   // 글자를 바꾸지 않았다면 기존 좌표는 유지, 바꿨다면 좌표는 비움 / 비워 두면 장소 없음
   const readPlace = () => {
@@ -104,15 +110,15 @@ function renderForm({ root }, post) {
 
   const form = h('form', { class: 'stack card form-card' },
     h('h1', null, editing ? t('post.editTitle') : t('post.newTitle')),
-    title.root, category.root, region.root, body.root,
-    h('div', { class: 'field' }, h('label', { for: place.input.id }, t('post.place')),
-      place.input, h('p', { class: 'hint' }, t('post.placeHint'))),
-    ratingField,
+    title.root, !tipMode && category.root, !tipMode && region.root, body.root,
+    h('div', { class: 'field' }, h('label', { for: place.input.id }, t('post.place'), tipMode && h('span', { class: 'optional' }, ` (${t('common.optional')})`)),
+      place.input, !tipMode && h('p', { class: 'hint' }, t('post.placeHint'))),     // 꿀팁: 장소는 (선택), 예시 문구 없음
+    !tipMode && ratingField,
     h('div', { class: 'field' }, h('label', null, t('post.photos'), h('span', { class: 'optional' }, ` (${t('common.optional')})`)),
       previews, picker, h('p', { class: 'hint' }, t('post.photoHint', { n: MAX_IMAGES }))),
     err.el,
     h('div', { class: 'actions' },
-      h('a', { class: 'btn btn-ghost', href: editing ? `#/posts/${post.id}` : '#/explore' }, t('common.cancel')),
+      h('a', { class: 'btn btn-ghost', href: editing ? `#/posts/${post.id}` : (tipMode ? '#/tips' : '#/explore') }, t('common.cancel')),
       h('button', { class: 'btn btn-primary', type: 'submit' }, editing ? t('common.save') : t('post.publish'))));
 
   form.addEventListener('submit', async (e) => {
@@ -120,8 +126,8 @@ function renderForm({ root }, post) {
     err.set('');
     const values = {
       title: title.input.value.trim(), body: body.input.value.trim(),
-      category: category.input.value, region: region.input.value, area: post?.area ?? '',
-      place: readPlace(), rating: rating.get(),
+      category: tipMode ? firstCat : category.input.value, region: tipMode ? '' : region.input.value, area: post?.area ?? '',
+      place: readPlace(), rating: tipMode ? (post?.rating ?? null) : rating.get(),
     };
     if (values.title.length < 1 || values.body.length < 1) return err.set(t('post.tooShort'));
     try {

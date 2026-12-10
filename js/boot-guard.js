@@ -2,6 +2,11 @@
 //   시작 화면에서 영원히 멈추는 대신 안내 문구 + "다른 브라우저로 열기" 버튼을 보여 줍니다.
 //   * 일부러 아주 단순한 옛 문법(var, function)만 사용 — 오래된 브라우저에서도 이 파일은 실행되어야 하기 때문.
 (function () {
+  // 카톡 등에서 주소를 http:// 로 받아 열면 앱 코드가 막혀 시작 화면에서 멈춥니다 → 곧바로 https:// 로 바꿔 다시 엽니다.
+  if (location.protocol === 'http:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+    location.replace('https://' + location.host + location.pathname + location.search + location.hash);
+    return;
+  }
   var lastError = '';
   function remember(msg) { if (!lastError && msg) lastError = String(msg).slice(0, 160); }
   window.addEventListener('error', function (e) { remember(e && (e.message || (e.target && e.target.src))); }, true);
