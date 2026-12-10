@@ -6,7 +6,6 @@ import { userId } from '../../core/store.js';
 import { likeButton } from './likeButton.js';
 import { setPostLike, imageUrl } from './posts.service.js';
 import { stars } from './rating.js';
-import { isTip } from './categories.js';
 
 export function postCard(post, { liked = false } = {}) {
   const cover = post.images?.[0];
@@ -19,7 +18,7 @@ export function postCard(post, { liked = false } = {}) {
         : h('div', { class: 'post-cover post-cover-empty' }, icon('image', 28)),
       h('div', { class: 'post-main' },
         h('div', { class: 'chips-row' },
-          h('span', { class: 'badge' }, isTip(post.category) ? t('tips.title') : t(`cat.${post.category}`)),
+          h('span', { class: 'badge' }, t(`cat.${post.category}`)),
           post.region && h('span', { class: 'badge badge-soft' }, t(`region.${post.region}`)),
           (post.place_name || post.area) && h('span', { class: 'badge badge-soft' }, icon('pin', 12), post.place_name || post.area),
           post.is_hidden && h('span', { class: 'badge badge-warn' }, t('post.hidden'))),

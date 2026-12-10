@@ -60,7 +60,7 @@ export function postListView({ root, query }) {
     const my = ++loadId;
     more.replaceChildren(spinner());
     try {
-      const { posts, hasMore } = await listPosts({ ...filters, page, scope: 'travel' });
+      const { posts, hasMore } = await listPosts({ ...filters, page });
       if (my !== loadId) return;                               // 그 사이 필터가 바뀌었으면 버림
       const liked = await likedPostIds(posts.map((p) => p.id));
       if (my !== loadId) return;
