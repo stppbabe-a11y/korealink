@@ -480,3 +480,5 @@ a.is-loading { opacity: .55; cursor: progress; }
 .tip-hero img { width: 64px; height: 64px; border-radius: 18px; margin-bottom: .4rem; position: relative; z-index: 1; display: block; }
 @media (min-width: 640px) { .tip-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 960px) { .tip-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.md-zoom { cursor: zoom-in; }
