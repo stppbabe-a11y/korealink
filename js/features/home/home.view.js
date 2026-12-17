@@ -92,7 +92,7 @@ function head(title, href, linkText) {
   return h('div', { class: 'sec-head' }, h('h2', null, title), href && h('a', { class: 'sec-link', href }, linkText, icon('arrow', 16)));
 }
 
-// 추천 여행지 새 글: 가장 새 글이 맨 왼쪽/맨 위, 웹은 한 줄 3칸, 앱은 세로 3개
+// 추천 여행지 새 글: 가장 새 글이 맨 왼쪽/맨 위, 웹은 3칸 × 2줄(6개), 앱은 세로 6개
 function newPlaces(data) {
   const np = data.newPosts;
   if (!np?.items.length) return null;

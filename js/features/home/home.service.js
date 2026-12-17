@@ -4,10 +4,10 @@ import { sb } from '../../core/supabase.js';
 import { listMeetups } from '../meetups/meetups.service.js';
 import { listPosts, likedPostIds } from '../posts/posts.service.js';
 
-// 추천 여행지 새 글(꿀팁 제외) 최신 3개 + 내가 좋아요한 글 표시
+// 추천 여행지 새 글(꿀팁 제외) 최신 6개 + 내가 좋아요한 글 표시
 async function newPlaces() {
   const { posts } = await listPosts({ scope: 'travel', page: 0 });
-  const items = posts.slice(0, 3);
+  const items = posts.slice(0, 6);
   const liked = await likedPostIds(items.map((p) => p.id)).catch(() => new Set());
   return { items, liked };
 }
