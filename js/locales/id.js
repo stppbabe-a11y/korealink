@@ -507,7 +507,7 @@ export default {
   "admin.lastSeen": "Kunjungan terakhir",
   "admin.neverSeen": "Belum ada catatan",
   "admin.joined": "Bergabung",
-  "admin.activity": "Postingan {p} · Komentar {c} · Obrolan {m} · Pertemuan {u}",
+  "admin.activity": "Postingan {p} · Komentar {c} · Obrolan {m} · Pertemuan {u} · Suka diberikan {l}",
   "admin.sort": "Urutkan",
   "admin.sort.recent": "Kunjungan terbaru",
   "admin.sort.new": "Terbaru",

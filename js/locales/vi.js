@@ -507,7 +507,7 @@ export default {
   "admin.lastSeen": "Lần truy cập cuối",
   "admin.neverSeen": "Chưa có dữ liệu",
   "admin.joined": "Tham gia",
-  "admin.activity": "Bài viết {p} · Bình luận {c} · Chat {m} · Nhóm {u}",
+  "admin.activity": "Bài viết {p} · Bình luận {c} · Chat {m} · Nhóm {u} · Lượt thích đã nhấn {l}",
   "admin.sort": "Sắp xếp",
   "admin.sort.recent": "Truy cập gần nhất",
   "admin.sort.new": "Mới nhất",

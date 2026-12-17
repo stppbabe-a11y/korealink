@@ -101,3 +101,6 @@ select '029 지도 좌표 변환' as item, exists (select 1 from pg_proc where p
 
 -- 031 (관리자 회원 현황·최종 방문): 아래가 true 면 적용됨
 select '031 관리자 회원 현황' as item, exists (select 1 from pg_proc where proname = 'admin_user_stats') as applied;
+
+-- 032 (관리자 회원 좋아요 수): 아래가 true 면 적용됨
+select '032 관리자 회원 좋아요' as item, exists (select 1 from information_schema.parameters where specific_schema = 'public' and parameter_name = 'like_count' and parameter_mode = 'OUT') as applied;

@@ -507,7 +507,7 @@ export default {
   "admin.lastSeen": "Última visita",
   "admin.neverSeen": "Sin registro",
   "admin.joined": "Alta",
-  "admin.activity": "Publicaciones {p} · Comentarios {c} · Chats {m} · Quedadas {u}",
+  "admin.activity": "Publicaciones {p} · Comentarios {c} · Chats {m} · Quedadas {u} · Me gusta dados {l}",
   "admin.sort": "Ordenar",
   "admin.sort.recent": "Visita reciente",
   "admin.sort.new": "Más nuevos",

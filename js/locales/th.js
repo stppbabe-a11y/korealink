@@ -507,7 +507,7 @@ export default {
   "admin.lastSeen": "เข้าล่าสุด",
   "admin.neverSeen": "ยังไม่มีบันทึก",
   "admin.joined": "สมัคร",
-  "admin.activity": "โพสต์ {p} · ความคิดเห็น {c} · แชต {m} · นัดพบ {u}",
+  "admin.activity": "โพสต์ {p} · ความคิดเห็น {c} · แชต {m} · นัดพบ {u} · กดถูกใจ {l}",
   "admin.sort": "เรียงลำดับ",
   "admin.sort.recent": "เข้าล่าสุด",
   "admin.sort.new": "ใหม่สุด",

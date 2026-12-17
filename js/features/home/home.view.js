@@ -13,18 +13,6 @@ import { koreaMap } from './koreaMap.js';
 import { discoverBoards } from './discover.view.js';
 import { FEATURES } from '../../config.js';
 
-// 관심사 카드 8개: 모임 종류(id) / 아이콘 / 색 / (있으면) 시안에서 가져온 그림
-const INTERESTS = [
-  { id: 'food', icon: 'utensils', tone: 'orange' },
-  { id: 'language', icon: 'chat', tone: 'blue' },
-  { id: 'sightseeing', icon: 'plane', tone: 'mint' },
-  { id: 'nature', icon: 'mountain', tone: 'pink' },
-  { id: 'nightlife', icon: 'cocktail', tone: 'purple' },
-  { id: 'culture', icon: 'landmark', tone: 'yellow' },
-  { id: 'sports', icon: 'activity', tone: 'teal' },
-  { id: 'photo', icon: 'camera', tone: 'rose' },
-];
-
 function hero() {
   return h('section', { class: 'home-hero' },
     h('div', { class: 'hh-text' },
@@ -75,17 +63,6 @@ function featured(data) {
     h('span', { class: 'ft-side' },
       h('span', { class: 'ft-count' }, avatar(m.host, 28), t('meet.spotsOf', { n: m.joined_count, max: m.capacity }))),
     h('span', { class: 'btn btn-coral' }, t('home.joinNow'), icon('arrow', 16)));
-}
-
-function interests(stats) {
-  return h('section', { class: 'home-sec' },
-    h('div', { class: 'interest-row', role: 'list' }, INTERESTS.map((it) => {
-      const n = stats?.byCat?.[it.id]?.meetups;
-      return h('a', { class: `interest tone-${it.tone}`, role: 'listitem', href: `#/meetups?cat=${it.id}` },
-        h('span', { class: 'interest-tile' }, icon(it.icon, 34)),
-        h('span', { class: 'interest-name' }, t(`meet.cat.${it.id}`)),
-        n ? h('span', { class: 'interest-n' }, t('home.meetupsCount', { n })) : null);
-    })));
 }
 
 function head(title, href, linkText) {
@@ -168,9 +145,9 @@ export function homeView({ root }) {
   let alive = true;
   homeData().then((data) => {
     if (!alive) return;
-    lower.replaceChildren(...[featured(data), newPlaces(data), upcoming(data), discoverBoards(), interests(data), community(data), FEATURES.mapTab && mapSection(data)].filter(Boolean));
+    lower.replaceChildren(...[featured(data), newPlaces(data), upcoming(data), discoverBoards(), community(data), FEATURES.mapTab && mapSection(data)].filter(Boolean));
   }).catch(() => {
-    if (alive) lower.replaceChildren(...[discoverBoards(), interests(null), FEATURES.mapTab && mapSection({ byRegion: {} })].filter(Boolean));
+    if (alive) lower.replaceChildren(...[discoverBoards(), FEATURES.mapTab && mapSection({ byRegion: {} })].filter(Boolean));
   });
   return () => { alive = false; };
 }

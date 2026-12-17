@@ -507,7 +507,7 @@ export default {
   "admin.lastSeen": "最終訪問",
   "admin.neverSeen": "記録なし",
   "admin.joined": "登録",
-  "admin.activity": "投稿 {p} · コメント {c} · チャット {m} · 集まり {u}",
+  "admin.activity": "投稿 {p} · コメント {c} · チャット {m} · 集まり {u} · 押したいいね {l}",
   "admin.sort": "並び替え",
   "admin.sort.recent": "最近の訪問順",
   "admin.sort.new": "新しい順",

@@ -151,7 +151,7 @@ function usersTab(host) {
         u.role !== 'admin' && btn),
       h('p', { class: 'muted small user-line' }, seen),
       h('p', { class: 'muted small user-line' },
-        `${t('admin.activity', { p: u.post_count, c: u.comment_count, m: u.chat_count, u: u.meetup_count })} · ${t('admin.joined')}: ${formatStamp(u.created_at)}`));
+        `${t('admin.activity', { p: u.post_count, c: u.comment_count, m: u.chat_count, u: u.meetup_count, l: u.like_count ?? 0 })} · ${t('admin.joined')}: ${formatStamp(u.created_at)}`));
   }
 
   q.addEventListener('input', debounce(() => load(), 350));

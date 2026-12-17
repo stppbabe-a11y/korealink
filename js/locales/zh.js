@@ -507,7 +507,7 @@ export default {
   "admin.lastSeen": "最近访问",
   "admin.neverSeen": "暂无记录",
   "admin.joined": "注册",
-  "admin.activity": "帖子 {p} · 评论 {c} · 聊天 {m} · 聚会 {u}",
+  "admin.activity": "帖子 {p} · 评论 {c} · 聊天 {m} · 聚会 {u} · 点赞 {l}",
   "admin.sort": "排序",
   "admin.sort.recent": "最近访问",
   "admin.sort.new": "最新注册",

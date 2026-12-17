@@ -507,7 +507,7 @@ export default {
   "admin.lastSeen": "Letzter Besuch",
   "admin.neverSeen": "Noch kein Eintrag",
   "admin.joined": "Beigetreten",
-  "admin.activity": "Beiträge {p} · Kommentare {c} · Chats {m} · Treffen {u}",
+  "admin.activity": "Beiträge {p} · Kommentare {c} · Chats {m} · Treffen {u} · Vergebene Likes {l}",
   "admin.sort": "Sortieren",
   "admin.sort.recent": "Letzter Besuch",
   "admin.sort.new": "Neueste",

@@ -507,7 +507,7 @@ export default {
   "admin.lastSeen": "Последний визит",
   "admin.neverSeen": "Записей нет",
   "admin.joined": "Регистрация",
-  "admin.activity": "Посты {p} · Комментарии {c} · Чаты {m} · Встречи {u}",
+  "admin.activity": "Посты {p} · Комментарии {c} · Чаты {m} · Встречи {u} · Поставлено лайков {l}",
   "admin.sort": "Сортировка",
   "admin.sort.recent": "Недавний визит",
   "admin.sort.new": "Новые",

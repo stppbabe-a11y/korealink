@@ -507,7 +507,7 @@ export default {
   "admin.lastSeen": "최종 방문",
   "admin.neverSeen": "기록 없음",
   "admin.joined": "가입",
-  "admin.activity": "글 {p} · 댓글 {c} · 채팅 {m} · 모임 {u}",
+  "admin.activity": "글 {p} · 댓글 {c} · 채팅 {m} · 모임 {u} · 누른 좋아요 {l}",
   "admin.sort": "정렬",
   "admin.sort.recent": "최근 방문순",
   "admin.sort.new": "가입 최신순",
