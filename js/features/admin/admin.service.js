@@ -29,10 +29,17 @@ export async function setBan(userId, banned) {
   if (error) throw error;
 }
 
-export async function listUsers(query = '') {
-  const { data, error } = await sb.rpc('admin_list_users', { p_query: query, p_limit: 50 });
+export async function listUsers(query = '', { offset = 0, sort = 'recent', limit = 30 } = {}) {
+  const { data, error } = await sb.rpc('admin_list_users', { p_query: query, p_limit: limit, p_offset: offset, p_sort: sort });
   if (error) throw error;
   return data;
+}
+
+// 총 회원수 · 24시간/7일 활동 · 7일 신규 · 차단 (한 줄짜리 결과)
+export async function userStats() {
+  const { data, error } = await sb.rpc('admin_user_stats');
+  if (error) throw error;
+  return Array.isArray(data) ? data[0] : data;
 }
 
 export async function listAllRooms() {

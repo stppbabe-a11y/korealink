@@ -246,7 +246,7 @@ begin
     select string_agg(c.relname, ', ') into bad
     from pg_class c join pg_namespace n on n.oid = c.relnamespace
     where n.nspname = 'public' and c.relkind = 'r' and c.relrowsecurity
-      and c.relname not in ('reports', 'translations', 'translate_usage', 'geocode_cache', 'geocode_usage', 'search_log', 'post_views')   -- 서버 전용 표: 정책 없음 = 일반 회원 접근 전부 차단(의도)
+      and c.relname not in ('reports', 'translations', 'translate_usage', 'geocode_cache', 'geocode_usage', 'search_log', 'post_views', 'user_activity')   -- 서버 전용 표: 정책 없음 = 일반 회원 접근 전부 차단(의도)
       and not exists (select 1 from pg_policies p where p.schemaname = 'public' and p.tablename = c.relname);
     perform pg_temp.chk('정책이 하나도 없는 테이블이 없음(reports·서버 전용 표 제외)', 'none', coalesce(bad, 'none'));
 

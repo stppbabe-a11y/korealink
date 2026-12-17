@@ -55,6 +55,14 @@ export async function loadMyProfile() {
 // 서버 응답이 늦거나 멈춰도 앱이 시작 화면에서 멈추지 않도록 시간 제한을 둡니다 (제한 시간이 지나면 로그아웃 상태로 먼저 열림)
 const withTimeout = (promise, ms) => Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))]);
 
+// 최종 방문 기록: 로그인 회원이 앱을 열거나 다시 돌아오면 서버에 알림 (5분에 한 번만, 실패해도 무시 — SQL 031 전이면 조용히 건너뜀)
+let lastSeenSent = 0;
+function touchSeen() {
+  if (!isLoggedIn() || document.hidden || Date.now() - lastSeenSent < 5 * 60 * 1000) return;
+  lastSeenSent = Date.now();
+  Promise.resolve(sb.rpc('touch_last_seen')).catch(() => {});
+}
+
 export async function initAuth() {
   let session = null;
   try { session = (await withTimeout(sb.auth.getSession(), 4000)).data.session; } catch (e) { console.error('[auth] getSession failed', e); }
@@ -69,6 +77,8 @@ export async function initAuth() {
     if (state.profile?.language && isLoggedIn()) setLang(state.profile.language, { persist: true });
   }
   state.ready = true;
+  touchSeen();
+  document.addEventListener('visibilitychange', touchSeen);
 
   sb.auth.onAuthStateChange((event, session) => {
     const wasUser = state.session?.user?.id;
@@ -85,6 +95,7 @@ export async function initAuth() {
         if (state.profile?.language && isLoggedIn()) setLang(state.profile.language);
       }
       emit('auth');
+      touchSeen();
     }, 0);
   });
 }

@@ -98,3 +98,6 @@ select '028 조회수 매번' as item, exists (select 1 from information_schema.
 
 -- 029 (장소 좌표 변환): 아래가 true 면 적용됨
 select '029 지도 좌표 변환' as item, exists (select 1 from pg_proc where proname = 'geocode_use') as applied;
+
+-- 031 (관리자 회원 현황·최종 방문): 아래가 true 면 적용됨
+select '031 관리자 회원 현황' as item, exists (select 1 from pg_proc where proname = 'admin_user_stats') as applied;

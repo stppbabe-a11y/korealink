@@ -2,7 +2,7 @@
 // 이 파일은 관리자만 내려받습니다 (routes.js 에서 필요할 때만 불러옴).
 // 일반 회원이 주소를 직접 입력해도 router 가 막고, 설령 뚫어도 서버 함수가 'forbidden' 을 돌려줍니다.
 import { h, icon, clear } from '../../core/dom.js';
-import { t, timeAgo } from '../../core/i18n.js';
+import { t, timeAgo, formatStamp } from '../../core/i18n.js';
 import { field, formError, runBusy } from '../../core/form.js';
 import { toast, spinner, emptyState, errorBox, confirmDialog } from '../../core/ui.js';
 import { friendlyError } from '../../core/errors.js';
@@ -89,19 +89,38 @@ function reportsTab(host) {
 }
 
 // ------------------------------------------------------------------ 회원
+const USER_PAGE = 30;
+
 function usersTab(host) {
   const list = h('div', { class: 'stack' });
+  const stats = h('div', { class: 'admin-stats' });
+  const more = h('button', { class: 'btn btn-soft', type: 'button', hidden: true }, t('admin.more'));
   const q = h('input', { type: 'search', class: 'search-input', placeholder: t('admin.searchUsers'), maxlength: 40, 'aria-label': t('admin.searchUsers') });
-  host.append(h('div', { class: 'search-wrap' }, icon('search', 18), q), list);
+  const sortSel = h('select', { class: 'select-sm', 'aria-label': t('admin.sort') },
+    ['recent', 'new'].map((k) => h('option', { value: k }, t(`admin.sort.${k}`))));
+  host.append(stats, h('div', { class: 'admin-tools' }, h('div', { class: 'search-wrap' }, icon('search', 18), q), sortSel), list, h('div', { class: 'admin-more' }, more));
+  let offset = 0;
 
-  async function load() {
-    list.replaceChildren(spinner());
+  async function loadStats() {
     try {
-      const rows = await admin.listUsers(q.value.trim());
-      clear(list);
-      if (rows.length === 0) return list.append(emptyState({ title: t('post.noResults') }));
+      const s = await admin.userStats();
+      const cell = (key, n) => h('div', { class: 'admin-stat' }, h('strong', null, String(n ?? 0)), h('span', null, t(`admin.stats.${key}`)));
+      stats.replaceChildren(cell('total', s.total), cell('active24', s.active_24h), cell('active7', s.active_7d), cell('new7', s.new_7d), cell('banned', s.banned));
+    } catch (ex) { stats.replaceChildren(errorBox(friendlyError(ex), loadStats)); }
+  }
+
+  async function load(append = false) {
+    if (!append) { offset = 0; list.replaceChildren(spinner()); more.hidden = true; }
+    else more.disabled = true;
+    try {
+      const rows = await admin.listUsers(q.value.trim(), { offset, sort: sortSel.value, limit: USER_PAGE });
+      if (!append) clear(list);
+      if (!append && rows.length === 0) return list.append(emptyState({ title: t('post.noResults') }));
       rows.forEach((u) => list.append(userRow(u)));
-    } catch (ex) { list.replaceChildren(errorBox(friendlyError(ex), load)); }
+      offset += rows.length;
+      more.hidden = rows.length < USER_PAGE;
+    } catch (ex) { if (append) toast(friendlyError(ex), 'error'); else list.replaceChildren(errorBox(friendlyError(ex), () => load())); }
+    finally { more.disabled = false; }
   }
 
   function userRow(u) {
@@ -118,15 +137,27 @@ function usersTab(host) {
         btn.classList.toggle('danger', !next);
         badge.hidden = !next;
         toast(t(next ? 'admin.banned' : 'admin.unbanned'), 'success');
+        loadStats();
       } catch (ex) { toast(friendlyError(ex), 'error'); }
     });
-    return h('div', { class: 'card user-row' },
-      h('a', { href: `#/u/${encodeURIComponent(u.username)}` }, h('strong', null, u.display_name || u.username), h('span', { class: 'muted' }, ` @${u.username}`)),
-      u.role === 'admin' && h('span', { class: 'badge' }, t('admin.roleAdmin')),
-      badge, h('span', { class: 'spacer' }),
-      u.role !== 'admin' && btn);
+    const seen = u.last_seen_at
+      ? `${t('admin.lastSeen')}: ${formatStamp(u.last_seen_at)} (${timeAgo(u.last_seen_at)})`
+      : `${t('admin.lastSeen')}: ${t('admin.neverSeen')}`;
+    return h('div', { class: 'card user-row user-row-admin' },
+      h('div', { class: 'user-main' },
+        h('a', { href: `#/u/${encodeURIComponent(u.username)}` }, h('strong', null, u.display_name || u.username), h('span', { class: 'muted' }, ` @${u.username}`)),
+        u.role === 'admin' && h('span', { class: 'badge' }, t('admin.roleAdmin')),
+        badge, h('span', { class: 'spacer' }),
+        u.role !== 'admin' && btn),
+      h('p', { class: 'muted small user-line' }, seen),
+      h('p', { class: 'muted small user-line' },
+        `${t('admin.activity', { p: u.post_count, c: u.comment_count, m: u.chat_count, u: u.meetup_count })} · ${t('admin.joined')}: ${formatStamp(u.created_at)}`));
   }
-  q.addEventListener('input', debounce(load, 350));
+
+  q.addEventListener('input', debounce(() => load(), 350));
+  sortSel.addEventListener('change', () => load());
+  more.addEventListener('click', () => load(true));
+  loadStats();
   load();
 }
 
