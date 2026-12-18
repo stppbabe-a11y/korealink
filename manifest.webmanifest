@@ -2,7 +2,7 @@
   "id": "/",
   "name": "KoreaLink",
   "short_name": "KoreaLink",
-  "description": "A friendly community for travelers exploring Korea.",
+  "description": "Korea travel community: meet locals and travelers, language exchange, meetups and real travel tips.",
   "start_url": "./index.html#/explore",
   "scope": "./",
   "display": "standalone",

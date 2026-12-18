@@ -512,4 +512,11 @@ export default {
   "admin.sort.recent": "Truy cập gần nhất",
   "admin.sort.new": "Mới nhất",
   "admin.more": "Xem thêm",
+  "admin.sort.old": "Cũ nhất",
+  "admin.sort.last_post": "Bài viết mới nhất",
+  "admin.sort.posts": "Nhiều bài viết nhất",
+  "admin.sort.likes": "Nhấn thích nhiều nhất",
+  "admin.sort.points": "Nhiều điểm nhất",
+  "admin.lastPost": "Bài viết cuối",
+  "admin.points": "Điểm",
 };

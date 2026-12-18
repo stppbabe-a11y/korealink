@@ -512,4 +512,11 @@ export default {
   "admin.sort.recent": "Недавний визит",
   "admin.sort.new": "Новые",
   "admin.more": "Показать ещё",
+  "admin.sort.old": "Сначала старые",
+  "admin.sort.last_post": "Последний пост",
+  "admin.sort.posts": "Больше постов",
+  "admin.sort.likes": "Больше лайков",
+  "admin.sort.points": "Больше баллов",
+  "admin.lastPost": "Последний пост",
+  "admin.points": "Баллы",
 };

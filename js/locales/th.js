@@ -512,4 +512,11 @@ export default {
   "admin.sort.recent": "เข้าล่าสุด",
   "admin.sort.new": "ใหม่สุด",
   "admin.more": "ดูเพิ่ม",
+  "admin.sort.old": "เก่าสุด",
+  "admin.sort.last_post": "โพสต์ล่าสุด",
+  "admin.sort.posts": "โพสต์มากสุด",
+  "admin.sort.likes": "กดถูกใจมากสุด",
+  "admin.sort.points": "แต้มมากสุด",
+  "admin.lastPost": "โพสต์ล่าสุด",
+  "admin.points": "แต้ม",
 };

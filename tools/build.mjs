@@ -14,7 +14,7 @@ if (check.status !== 0) { console.error('\n점검에 실패해서 배포 폴더�
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
-for (const item of ['index.html', 'privacy.html', 'delete-account.html', 'manifest.webmanifest', 'sw.js', '_headers', 'vercel.json', 'css', 'js', 'icons', 'neon-breaker']) {
+for (const item of ['index.html', 'privacy.html', 'delete-account.html', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'sw.js', '_headers', 'vercel.json', 'css', 'js', 'icons', 'neon-breaker']) {
   cpSync(join(ROOT, item), join(OUT, item), { recursive: true });
 }
 // Play 스토어(TWA) 인증 파일: 숨김 폴더(.well-known)는 GitHub 웹 업로드에서 빠지기 쉬워서, 보이는 폴더 well-known/ 에 두고 빌드 때 .well-known/ 으로 복사합니다.

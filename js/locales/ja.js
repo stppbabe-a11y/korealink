@@ -512,4 +512,11 @@ export default {
   "admin.sort.recent": "最近の訪問順",
   "admin.sort.new": "新しい順",
   "admin.more": "もっと見る",
+  "admin.sort.old": "登録が古い順",
+  "admin.sort.last_post": "最新の投稿順",
+  "admin.sort.posts": "投稿が多い順",
+  "admin.sort.likes": "いいねが多い順",
+  "admin.sort.points": "ポイントが多い順",
+  "admin.lastPost": "最終投稿",
+  "admin.points": "ポイント",
 };

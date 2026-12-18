@@ -104,3 +104,6 @@ select '031 관리자 회원 현황' as item, exists (select 1 from pg_proc wher
 
 -- 032 (관리자 회원 좋아요 수): 아래가 true 면 적용됨
 select '032 관리자 회원 좋아요' as item, exists (select 1 from information_schema.parameters where specific_schema = 'public' and parameter_name = 'like_count' and parameter_mode = 'OUT') as applied;
+
+-- 033 (관리자 회원 정렬): 아래가 true 면 적용됨
+select '033 관리자 회원 정렬' as item, exists (select 1 from information_schema.parameters where specific_schema = 'public' and parameter_name = 'last_post_at' and parameter_mode = 'OUT') as applied;

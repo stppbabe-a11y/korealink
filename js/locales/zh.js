@@ -512,4 +512,11 @@ export default {
   "admin.sort.recent": "最近访问",
   "admin.sort.new": "最新注册",
   "admin.more": "加载更多",
+  "admin.sort.old": "注册最早",
+  "admin.sort.last_post": "最近发帖",
+  "admin.sort.posts": "发帖最多",
+  "admin.sort.likes": "点赞最多",
+  "admin.sort.points": "积分最多",
+  "admin.lastPost": "最近发帖",
+  "admin.points": "积分",
 };

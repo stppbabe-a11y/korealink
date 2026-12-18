@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /neon-breaker/
+
+Sitemap: https://korealink.stppbabe.workers.dev/sitemap.xml

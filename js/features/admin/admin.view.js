@@ -97,7 +97,7 @@ function usersTab(host) {
   const more = h('button', { class: 'btn btn-soft', type: 'button', hidden: true }, t('admin.more'));
   const q = h('input', { type: 'search', class: 'search-input', placeholder: t('admin.searchUsers'), maxlength: 40, 'aria-label': t('admin.searchUsers') });
   const sortSel = h('select', { class: 'select-sm', 'aria-label': t('admin.sort') },
-    ['recent', 'new'].map((k) => h('option', { value: k }, t(`admin.sort.${k}`))));
+    ['recent', 'new', 'old', 'last_post', 'posts', 'likes', 'points'].map((k) => h('option', { value: k }, t(`admin.sort.${k}`))));
   host.append(stats, h('div', { class: 'admin-tools' }, h('div', { class: 'search-wrap' }, icon('search', 18), q), sortSel), list, h('div', { class: 'admin-more' }, more));
   let offset = 0;
 
@@ -150,6 +150,8 @@ function usersTab(host) {
         badge, h('span', { class: 'spacer' }),
         u.role !== 'admin' && btn),
       h('p', { class: 'muted small user-line' }, seen),
+      h('p', { class: 'muted small user-line' },
+        `${t('admin.lastPost')}: ${u.last_post_at ? `${formatStamp(u.last_post_at)} (${timeAgo(u.last_post_at)})` : '—'} · ${t('admin.points')}: ${u.points ?? 0}`),
       h('p', { class: 'muted small user-line' },
         `${t('admin.activity', { p: u.post_count, c: u.comment_count, m: u.chat_count, u: u.meetup_count, l: u.like_count ?? 0 })} · ${t('admin.joined')}: ${formatStamp(u.created_at)}`));
   }

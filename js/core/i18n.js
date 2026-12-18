@@ -47,7 +47,8 @@ export function initLang() {
 function apply(code) {
   current = code;
   document.documentElement.lang = HTML_LANG[code] ?? 'en';
-  document.title = DICTS[code]['app.name'] ?? 'KoreaLink';
+  // 검색엔진(영어 화면)에는 키워드가 들어간 제목을, 다른 언어는 앱 이름만 (index.html 의 <title> 과 같게 유지)
+  document.title = code === 'en' ? 'KoreaLink – Korea Travel Community, Meetups & Local Tips' : (DICTS[code]['app.name'] ?? 'KoreaLink');
 }
 
 export function setLang(code, { persist = true } = {}) {

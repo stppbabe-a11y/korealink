@@ -512,4 +512,11 @@ export default {
   "admin.sort.recent": "Kunjungan terbaru",
   "admin.sort.new": "Terbaru",
   "admin.more": "Muat lebih banyak",
+  "admin.sort.old": "Terlama",
+  "admin.sort.last_post": "Postingan terbaru",
+  "admin.sort.posts": "Postingan terbanyak",
+  "admin.sort.likes": "Suka terbanyak diberikan",
+  "admin.sort.points": "Poin terbanyak",
+  "admin.lastPost": "Postingan terakhir",
+  "admin.points": "Poin",
 };

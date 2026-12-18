@@ -512,4 +512,11 @@ export default {
   "admin.sort.recent": "最近造訪",
   "admin.sort.new": "最新註冊",
   "admin.more": "載入更多",
+  "admin.sort.old": "註冊最早",
+  "admin.sort.last_post": "最近發文",
+  "admin.sort.posts": "發文最多",
+  "admin.sort.likes": "按讚最多",
+  "admin.sort.points": "點數最多",
+  "admin.lastPost": "最近發文",
+  "admin.points": "點數",
 };

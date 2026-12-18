@@ -512,4 +512,11 @@ export default {
   "admin.sort.recent": "Letzter Besuch",
   "admin.sort.new": "Neueste",
   "admin.more": "Mehr laden",
+  "admin.sort.old": "Älteste Mitglieder",
+  "admin.sort.last_post": "Letzter Beitrag",
+  "admin.sort.posts": "Meiste Beiträge",
+  "admin.sort.likes": "Meiste Likes vergeben",
+  "admin.sort.points": "Meiste Punkte",
+  "admin.lastPost": "Letzter Beitrag",
+  "admin.points": "Punkte",
 };

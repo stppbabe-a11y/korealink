@@ -512,4 +512,11 @@ export default {
   "admin.sort.recent": "최근 방문순",
   "admin.sort.new": "가입 최신순",
   "admin.more": "더 보기",
+  "admin.sort.old": "가입 오래된 순",
+  "admin.sort.last_post": "최신 글 쓴 순",
+  "admin.sort.posts": "글 많은 순",
+  "admin.sort.likes": "좋아요 많이 누른 순",
+  "admin.sort.points": "포인트 많은 순",
+  "admin.lastPost": "마지막 글",
+  "admin.points": "포인트",
 };
