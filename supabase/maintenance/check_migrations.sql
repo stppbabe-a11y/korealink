@@ -107,3 +107,6 @@ select '032 관리자 회원 좋아요' as item, exists (select 1 from informati
 
 -- 033 (관리자 회원 정렬): 아래가 true 면 적용됨
 select '033 관리자 회원 정렬' as item, exists (select 1 from information_schema.parameters where specific_schema = 'public' and parameter_name = 'last_post_at' and parameter_mode = 'OUT') as applied;
+
+-- 034 (최종 방문 보정): 아래가 true 면 적용됨
+select '034 최종 방문 보정' as item, exists (select 1 from pg_proc where proname = '_member_last_activity') as applied;
