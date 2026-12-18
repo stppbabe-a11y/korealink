@@ -112,7 +112,7 @@ export default {
   'report.own': '내 글은 신고할 수 없어요.',
 
   'admin.subtitle': '운영 도구입니다. 관리자만 이 페이지를 볼 수 있어요.',
-  'admin.tab.reports': '신고', 'admin.tab.users': '회원', 'admin.tab.rooms': '채팅방',
+  'admin.tab.reports': '신고', 'admin.tab.users': '회원관리', 'admin.tab.rooms': '채팅방',
   'admin.status': '상태', 'admin.status.open': '대기 중', 'admin.status.resolved': '처리 완료', 'admin.status.dismissed': '기각',
   'admin.type.post': '게시글', 'admin.type.comment': '댓글', 'admin.type.message': '채팅 메시지',
   'admin.noReports': '신고가 없어요. 모두 깨끗해요!', 'admin.reportedBy': '{name} 님이 신고', 'admin.author': '작성자 @{name}',

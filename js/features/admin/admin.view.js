@@ -11,8 +11,8 @@ import * as admin from './admin.service.js';
 import { roomName } from '../chat/chat.service.js';
 
 export function adminView({ root }) {
-  const tabs = ['reports', 'users', 'rooms'];
-  let current = 'reports';
+  const tabs = ['users', 'reports', 'rooms'];
+  let current = 'users';
   const body = h('div', { class: 'admin-body' });
   const tabBar = h('div', { class: 'chips', role: 'tablist' });
 
