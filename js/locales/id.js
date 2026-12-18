@@ -519,4 +519,6 @@ export default {
   "admin.sort.points": "Poin terbanyak",
   "admin.lastPost": "Postingan terakhir",
   "admin.points": "Poin",
+  "admin.statusOn": "Aktif",
+  "admin.statusOff": "Tidak aktif",
 };

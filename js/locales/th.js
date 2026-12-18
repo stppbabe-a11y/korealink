@@ -519,4 +519,6 @@ export default {
   "admin.sort.points": "แต้มมากสุด",
   "admin.lastPost": "โพสต์ล่าสุด",
   "admin.points": "แต้ม",
+  "admin.statusOn": "กำลังใช้งาน",
+  "admin.statusOff": "ไม่ใช้งาน",
 };

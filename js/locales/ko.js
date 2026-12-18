@@ -519,4 +519,6 @@ export default {
   "admin.sort.points": "포인트 많은 순",
   "admin.lastPost": "마지막 글",
   "admin.points": "포인트",
+  "admin.statusOn": "활동중",
+  "admin.statusOff": "비활동",
 };

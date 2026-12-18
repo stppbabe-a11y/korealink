@@ -143,9 +143,11 @@ function usersTab(host) {
     const seen = u.last_seen_at
       ? `${t('admin.lastSeen')}: ${formatStamp(u.last_seen_at)} (${timeAgo(u.last_seen_at)})`
       : `${t('admin.lastSeen')}: ${t('admin.neverSeen')}`;
+    const active = !!u.last_seen_at && Date.now() - new Date(u.last_seen_at).getTime() < 24 * 60 * 60 * 1000;   // 24시간 안에 방문하면 "활동중"(초록)
     return h('div', { class: 'card user-row user-row-admin' },
       h('div', { class: 'user-main' },
         h('a', { href: `#/u/${encodeURIComponent(u.username)}` }, h('strong', null, u.display_name || u.username), h('span', { class: 'muted' }, ` @${u.username}`)),
+        h('span', { class: `status-pill ${active ? 'on' : 'off'}` }, h('i', { class: 'status-dot' }), t(active ? 'admin.statusOn' : 'admin.statusOff')),
         u.role === 'admin' && h('span', { class: 'badge' }, t('admin.roleAdmin')),
         badge, h('span', { class: 'spacer' }),
         u.role !== 'admin' && btn),

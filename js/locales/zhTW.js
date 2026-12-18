@@ -519,4 +519,6 @@ export default {
   "admin.sort.points": "點數最多",
   "admin.lastPost": "最近發文",
   "admin.points": "點數",
+  "admin.statusOn": "活躍",
+  "admin.statusOff": "不活躍",
 };

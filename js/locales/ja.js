@@ -519,4 +519,6 @@ export default {
   "admin.sort.points": "ポイントが多い順",
   "admin.lastPost": "最終投稿",
   "admin.points": "ポイント",
+  "admin.statusOn": "活動中",
+  "admin.statusOff": "非活動",
 };

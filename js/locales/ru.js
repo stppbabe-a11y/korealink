@@ -519,4 +519,6 @@ export default {
   "admin.sort.points": "Больше баллов",
   "admin.lastPost": "Последний пост",
   "admin.points": "Баллы",
+  "admin.statusOn": "Активен",
+  "admin.statusOff": "Не активен",
 };

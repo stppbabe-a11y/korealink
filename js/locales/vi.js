@@ -519,4 +519,6 @@ export default {
   "admin.sort.points": "Nhiều điểm nhất",
   "admin.lastPost": "Bài viết cuối",
   "admin.points": "Điểm",
+  "admin.statusOn": "Đang hoạt động",
+  "admin.statusOff": "Không hoạt động",
 };

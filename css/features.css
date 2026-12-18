@@ -493,3 +493,9 @@ a.is-loading { opacity: .55; cursor: progress; }
 .user-main { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
 .user-line { margin: 0; }
 
+.status-pill { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .6rem; border-radius: 999px; font-size: .75rem; font-weight: 700; }
+.status-pill .status-dot { width: .6rem; height: .6rem; border-radius: 50%; display: inline-block; }
+.status-pill.on { background: #e3f8ea; color: #12803b; }
+.status-pill.on .status-dot { background: #1fb457; box-shadow: 0 0 0 3px rgba(31, 180, 87, .25); }
+.status-pill.off { background: #fde8e8; color: #b42323; }
+.status-pill.off .status-dot { background: #e03a3a; }

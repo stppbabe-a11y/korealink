@@ -519,4 +519,6 @@ export default {
   "admin.sort.points": "积分最多",
   "admin.lastPost": "最近发帖",
   "admin.points": "积分",
+  "admin.statusOn": "活跃",
+  "admin.statusOff": "不活跃",
 };

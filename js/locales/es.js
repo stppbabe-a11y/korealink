@@ -519,4 +519,6 @@ export default {
   "admin.sort.points": "Más puntos",
   "admin.lastPost": "Última publicación",
   "admin.points": "Puntos",
+  "admin.statusOn": "Activo",
+  "admin.statusOff": "Inactivo",
 };
