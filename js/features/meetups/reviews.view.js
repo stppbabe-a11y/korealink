@@ -19,7 +19,7 @@ function errText(ex) {
   return friendlyError(ex);
 }
 
-function openPhoto(path) { openPhotoViewer(imageUrl(path)); }
+function openPhoto(paths, i) { openPhotoViewer(paths.map((x) => imageUrl(x)), i); }
 
 export function reviewsSection(init) {
   let { meetup, isHost, isJoined } = init;
@@ -95,8 +95,8 @@ export function reviewsSection(init) {
         h('a', { class: 'person', href: `#/u/${encodeURIComponent(r.author?.username ?? '')}` }, avatar(r.author, 32), h('span', { class: 'person-name' }, nameWithFlag(r.author))),
         h('span', { class: 'muted small' }, formatDate(r.created_at))),
       h('p', { class: 'rv-body' }, r.body),
-      r.images?.length > 0 && h('div', { class: 'rv-photos' }, r.images.map((path) =>
-        h('button', { class: 'rv-photo', type: 'button', 'aria-label': t('post.photos'), onClick: () => openPhoto(path) },
+      r.images?.length > 0 && h('div', { class: 'rv-photos' }, r.images.map((path, i) =>
+        h('button', { class: 'rv-photo', type: 'button', 'aria-label': t('post.photos'), onClick: () => openPhoto(r.images, i) },
           h('img', { src: imageUrl(path, { thumb: true }), alt: '', loading: 'lazy', decoding: 'async' })))),
       canDelete && h('button', { class: 'btn btn-text btn-sm danger', type: 'button', onClick: () => remove(r) }, icon('trash', 14), t('meet.rv.delete')));
   }

@@ -29,7 +29,7 @@ export async function postDetailView({ root, params }) {
     post.images.map((path, i) => {
       const src = imageUrl(path);
       return h('button', { class: 'gallery-item', type: 'button', 'aria-label': `${t('post.photos')} ${i + 1}`,
-        onClick: () => openPhotoViewer(src, post.title) },
+        onClick: () => openPhotoViewer(post.images.map((x) => imageUrl(x)), i, post.title) },
         h('img', { src, alt: '', loading: i === 0 ? 'eager' : 'lazy', decoding: 'async' }));
     }));
 

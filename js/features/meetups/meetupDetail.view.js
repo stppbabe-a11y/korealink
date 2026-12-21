@@ -211,7 +211,7 @@ export async function meetupDetailView({ root, params }) {
       h('a', { class: 'back-link', href: '#/meetups' }, icon('back', 16), t('meet.back')),
       h('div', { class: 'card meetup-head' },
         m.cover && h('img', { class: 'md-cover md-zoom', src: imageUrl(m.cover), alt: '', decoding: 'async', onError: (e) => e.target.remove(),
-          onClick: () => openPhotoViewer(imageUrl(m.cover), m.title) }),
+          onClick: () => openPhotoViewer(imageUrl(m.cover), 0, m.title) }),
         h('div', { class: 'md-body stack' },
           h('div', { class: 'mc-badges' }, h('span', { class: 'badge badge-soft' }, `${catEmoji(m.category)} ${t(`meet.cat.${m.category}`)}`), statusBadges({ ...m, my_status: undefined })),
           titleEl,

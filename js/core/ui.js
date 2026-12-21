@@ -32,85 +32,122 @@ export function openDialog(content, { onClose } = {}) {
   return dlg;
 }
 
-// 사진 크게 보기: 화면을 꽉 채워 사진 전체를 보여주고, 두 손가락으로 확대/축소, 확대 후 한 손가락으로 이동.
-// 한 번 누르면: 확대 상태면 원래 크기로, 원래 크기면 닫힘. (PC: 마우스 휠 확대, +/- 버튼, Esc 닫기)
-export function openPhotoViewer(src, alt = '') {
+// 사진 크게 보기: 화면을 꽉 채워 사진 전체를 보여줌.
+//  - 사진이 여러 장이면 좌우로 밀어서 넘김(처음/끝에서는 고무줄처럼 늘어났다 튕겨 돌아옴)
+//  - 두 손가락 확대/축소, 확대 후 한 손가락 이동
+//  - 한 번 누르면: 확대 상태 → 원래 크기, 원래 크기 → 닫힘 (PC: 휠 확대, 방향키 넘김, Esc 닫기)
+export function openPhotoViewer(srcs, startIndex = 0, alt = '') {
+  const list = Array.isArray(srcs) ? srcs : [srcs];
+  const n = list.length;
   const MAX = 6;
-  const img = h('img', { src, alt, decoding: 'async', draggable: 'false' });
-  const stage = h('div', { class: 'pv-stage' }, img);
+  let idx = Math.min(Math.max(startIndex, 0), n - 1);
+  let sc = 1, tx = 0, ty = 0, dragX = 0;
   let dlg;
-  let sc = 1, tx = 0, ty = 0;
-  const pts = new Map();
-  let pinch = null, moved = 0, downAt = 0;
+  const imgs = list.map(() => h('img', { alt, decoding: 'async', draggable: 'false' }));
+  const strip = h('div', { class: 'pv-strip' }, imgs.map((im) => h('div', { class: 'pv-slide' }, im)));
+  const stage = h('div', { class: 'pv-stage' }, strip);
+  const counter = h('span', { class: 'pv-count', hidden: n < 2 });
 
+  const W = () => stage.clientWidth || window.innerWidth;
+  const ensure = (i) => { for (const j of [i - 1, i, i + 1]) if (imgs[j] && !imgs[j].getAttribute('src')) imgs[j].setAttribute('src', list[j]); };
+  const place = (animate) => {
+    strip.style.setProperty('transition', animate ? 'transform .28s cubic-bezier(.2, 1.25, .4, 1)' : 'none');
+    strip.style.setProperty('transform', `translate3d(${-idx * W() + dragX}px, 0, 0)`);
+    counter.textContent = `${idx + 1} / ${n}`;
+  };
+  const cur = () => imgs[idx];
   const clamp = () => {
-    const mx = Math.max(0, (img.clientWidth * sc - stage.clientWidth) / 2);
-    const my = Math.max(0, (img.clientHeight * sc - stage.clientHeight) / 2);
+    const im = cur();
+    const mx = Math.max(0, (im.clientWidth * sc - stage.clientWidth) / 2);
+    const my = Math.max(0, (im.clientHeight * sc - stage.clientHeight) / 2);
     tx = Math.min(mx, Math.max(-mx, tx));
     ty = Math.min(my, Math.max(-my, ty));
   };
   const apply = () => {
     if (sc <= 1) { sc = 1; tx = 0; ty = 0; }
     clamp();
-    img.style.setProperty('transform', `translate(${tx}px, ${ty}px) scale(${sc})`);
+    cur().style.setProperty('transform', `translate(${tx}px, ${ty}px) scale(${sc})`);
     stage.classList.toggle('zoomed', sc > 1);
   };
-  const zoomAt = (ns, cx, cy) => {                       // (cx, cy) = 화면 중앙 기준 좌표, 그 점을 고정한 채 확대
+  const resetZoom = () => { sc = 1; tx = 0; ty = 0; apply(); };
+  const zoomAt = (ns, cx, cy) => {
     ns = Math.min(MAX, Math.max(1, ns));
     const k = ns / sc;
-    tx = cx - (cx - tx) * k;
-    ty = cy - (cy - ty) * k;
-    sc = ns;
+    tx = cx - (cx - tx) * k; ty = cy - (cy - ty) * k; sc = ns;
     apply();
   };
-  const center = (e) => { const r = stage.getBoundingClientRect(); return { x: e.clientX - r.left - r.width / 2, y: e.clientY - r.top - r.height / 2 }; };
-  const dist = () => { const [a, b2] = [...pts.values()]; return Math.hypot(a.x - b2.x, a.y - b2.y) || 1; };
-  const mid = () => { const [a, b2] = [...pts.values()]; const r = stage.getBoundingClientRect(); return { x: (a.x + b2.x) / 2 - r.left - r.width / 2, y: (a.y + b2.y) / 2 - r.top - r.height / 2 }; };
+  const go = (to) => {                                    // 다른 사진으로 (범위를 벗어나면 제자리로 튕김)
+    if (to >= 0 && to < n && to !== idx) { resetZoom(); idx = to; ensure(idx); }
+    dragX = 0; place(true);
+  };
+
+  const pts = new Map();
+  let pinch = null, mode = null, sx = 0, sy = 0, lastX = 0, lastY = 0, moved = 0, downAt = 0, lastT = 0, vx = 0;
+  const rel = (x, y) => { const r = stage.getBoundingClientRect(); return { x: x - r.left - r.width / 2, y: y - r.top - r.height / 2 }; };
+  const two = () => { const [a, c] = [...pts.values()]; return { d: Math.hypot(a.x - c.x, a.y - c.y) || 1, ...rel((a.x + c.x) / 2, (a.y + c.y) / 2) }; };
 
   stage.addEventListener('pointerdown', (e) => {
-    try { stage.setPointerCapture(e.pointerId); } catch { /* 일부 브라우저는 무시 */ }
+    try { stage.setPointerCapture(e.pointerId); } catch { /* 무시 */ }
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pts.size === 1) { moved = 0; downAt = Date.now(); }
-    if (pts.size === 2) { const m = mid(); pinch = { d: dist(), sc, tx, ty, mx: m.x, my: m.y }; moved = 99; }
+    if (pts.size === 1) { mode = null; moved = 0; sx = lastX = e.clientX; sy = lastY = e.clientY; downAt = lastT = Date.now(); vx = 0; }
+    if (pts.size === 2) {
+      if (mode === 'swipe') { dragX = 0; place(true); }
+      const m = two(); pinch = { d: m.d, sc, tx, ty, mx: m.x, my: m.y }; mode = 'pinch'; moved = 99;
+    }
   });
   stage.addEventListener('pointermove', (e) => {
-    const prev = pts.get(e.pointerId);
-    if (!prev) return;
+    if (!pts.has(e.pointerId)) return;
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pts.size >= 2 && pinch) {
-      const ns = Math.min(MAX, Math.max(1, pinch.sc * dist() / pinch.d));
-      const m = mid(), k = ns / pinch.sc;
-      sc = ns;
-      tx = m.x - (pinch.mx - pinch.tx) * k;
-      ty = m.y - (pinch.my - pinch.ty) * k;
-      apply();
-    } else if (pts.size === 1) {
-      moved += Math.abs(e.clientX - prev.x) + Math.abs(e.clientY - prev.y);
-      if (sc > 1) { tx += e.clientX - prev.x; ty += e.clientY - prev.y; apply(); }
+    if (mode === 'pinch' && pts.size >= 2 && pinch) {
+      const m = two(), ns = Math.min(MAX, Math.max(1, pinch.sc * m.d / pinch.d)), k = ns / pinch.sc;
+      sc = ns; tx = m.x - (pinch.mx - pinch.tx) * k; ty = m.y - (pinch.my - pinch.ty) * k; apply();
+      return;
     }
+    if (pts.size !== 1) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    moved = Math.max(moved, Math.abs(dx) + Math.abs(dy));
+    const now = Date.now();
+    if (now > lastT) vx = (e.clientX - lastX) / (now - lastT);
+    if (mode === null && moved > 12) mode = sc > 1 ? 'pan' : (Math.abs(dx) > Math.abs(dy) ? 'swipe' : 'none');
+    if (mode === 'pan') { tx += e.clientX - lastX; ty += e.clientY - lastY; apply(); }
+    else if (mode === 'swipe') {
+      const atEdge = (idx === 0 && dx > 0) || (idx === n - 1 && dx < 0);
+      dragX = atEdge ? dx * 0.3 : dx;                    // 끝에서는 저항이 생겨 잘 안 밀림
+      place(false);
+    }
+    lastX = e.clientX; lastY = e.clientY; lastT = now;
   });
   const up = (e) => {
     if (!pts.has(e.pointerId)) return;
-    const wasSingle = pts.size === 1;
+    const single = pts.size === 1;
     pts.delete(e.pointerId);
     if (pts.size < 2) pinch = null;
-    if (wasSingle && e.type === 'pointerup' && moved < 10 && Date.now() - downAt < 500) {
-      if (sc > 1) { sc = 1; apply(); } else dlg.close('cancel');        // 한 번 더 누르면 닫힘
+    if (!single) { if (pts.size === 1) { mode = 'none'; moved = 99; } return; }
+    if (mode === 'swipe') {
+      const dx = e.clientX - sx;
+      const far = Math.abs(dx) > W() * 0.18 || Math.abs(vx) > 0.45;
+      go(far ? idx + (dx < 0 ? 1 : -1) : idx);
+    } else if (mode === null && e.type === 'pointerup' && moved < 16 && Date.now() - downAt < 700) {
+      if (sc > 1) resetZoom(); else dlg.close('cancel');          // 한 번 누르면 원래 크기, 한 번 더 누르면 닫힘
     }
-    if (pts.size === 1) { const [id, p0] = [...pts.entries()][0]; pts.set(id, p0); moved = 99; }
+    mode = null;
   };
   stage.addEventListener('pointerup', up);
   stage.addEventListener('pointercancel', up);
-  stage.addEventListener('wheel', (e) => { e.preventDefault(); const c = center(e); zoomAt(sc * (e.deltaY < 0 ? 1.2 : 1 / 1.2), c.x, c.y); }, { passive: false });
-  stage.addEventListener('dblclick', (e) => { e.preventDefault(); });
+  stage.addEventListener('wheel', (e) => { e.preventDefault(); const c = rel(e.clientX, e.clientY); zoomAt(sc * (e.deltaY < 0 ? 1.2 : 1 / 1.2), c.x, c.y); }, { passive: false });
+  const onKey = (e) => { if (e.key === 'ArrowRight') go(idx + 1); else if (e.key === 'ArrowLeft') go(idx - 1); };
+  const onResize = () => { place(false); apply(); };
+  window.addEventListener('keydown', onKey);
+  window.addEventListener('resize', onResize);
 
-  const btn = (label, fn, cls = '') => h('button', { class: `btn btn-soft pv-btn ${cls}`, type: 'button', 'aria-label': label, onClick: (e) => { e.stopPropagation(); fn(); } }, label);
-  const bar = h('div', { class: 'pv-bar' },
+  const btn = (label, fn) => h('button', { class: 'btn btn-soft pv-btn', type: 'button', 'aria-label': label, onClick: (e) => { e.stopPropagation(); fn(); } }, label);
+  const bar = h('div', { class: 'pv-bar' }, counter,
     btn('\u2212', () => zoomAt(sc / 1.5, 0, 0)), btn('+', () => zoomAt(sc * 1.5, 0, 0)),
     h('button', { class: 'btn btn-soft pv-btn', type: 'button', onClick: (e) => { e.stopPropagation(); dlg.close('cancel'); } }, t('common.close')));
-  bar.addEventListener('pointerdown', (e) => e.stopPropagation());
-  bar.addEventListener('pointerup', (e) => e.stopPropagation());
-  dlg = openDialog(h('div', { class: 'pv' }, stage, bar));
+  dlg = openDialog(h('div', { class: 'pv' }, stage, bar), {
+    onClose: () => { window.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize); },
+  });
+  ensure(idx); place(false);
   return dlg;
 }
 
