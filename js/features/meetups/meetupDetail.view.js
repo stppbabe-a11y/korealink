@@ -3,7 +3,7 @@ import { translateButton } from '../translate/translate.button.js';
 import { h, icon, clear } from '../../core/dom.js';
 import { t, formatDateTime, formatTime, LANGS } from '../../core/i18n.js';
 import { userId, isLoggedIn, isAdmin } from '../../core/store.js';
-import { avatar, nameWithFlag, toast, spinner, errorBox, confirmDialog, openDialog } from '../../core/ui.js';
+import { avatar, nameWithFlag, toast, spinner, errorBox, confirmDialog, openDialog, openPhotoViewer } from '../../core/ui.js';
 import { friendlyError } from '../../core/errors.js';
 import { navigate } from '../../core/router.js';
 import { imageUrl } from '../posts/posts.service.js';
@@ -211,9 +211,7 @@ export async function meetupDetailView({ root, params }) {
       h('a', { class: 'back-link', href: '#/meetups' }, icon('back', 16), t('meet.back')),
       h('div', { class: 'card meetup-head' },
         m.cover && h('img', { class: 'md-cover md-zoom', src: imageUrl(m.cover), alt: '', decoding: 'async', onError: (e) => e.target.remove(),
-          onClick: () => openDialog(h('div', { class: 'lightbox' },       // 누르면 확대, 확대된 사진을 다시 누르면 닫힘
-            h('img', { src: imageUrl(m.cover), alt: m.title, onClick: (e) => e.target.closest('dialog').close('cancel') }),
-            h('button', { class: 'btn btn-soft', type: 'button', onClick: (e) => e.target.closest('dialog').close('cancel') }, t('common.close')))) }),
+          onClick: () => openPhotoViewer(imageUrl(m.cover), m.title) }),
         h('div', { class: 'md-body stack' },
           h('div', { class: 'mc-badges' }, h('span', { class: 'badge badge-soft' }, `${catEmoji(m.category)} ${t(`meet.cat.${m.category}`)}`), statusBadges({ ...m, my_status: undefined })),
           titleEl,

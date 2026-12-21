@@ -3,7 +3,7 @@
 import { h, icon, clear } from '../../core/dom.js';
 import { t, formatDate } from '../../core/i18n.js';
 import { userId, isLoggedIn, isAdmin } from '../../core/store.js';
-import { avatar, nameWithFlag, toast, spinner, confirmDialog, openDialog } from '../../core/ui.js';
+import { avatar, nameWithFlag, toast, spinner, confirmDialog, openDialog, openPhotoViewer } from '../../core/ui.js';
 import { friendlyError } from '../../core/errors.js';
 import { imageUrl, validateImageFiles } from '../posts/posts.service.js';
 import * as svc from './reviews.service.js';
@@ -19,11 +19,7 @@ function errText(ex) {
   return friendlyError(ex);
 }
 
-function openPhoto(path) {
-  openDialog(h('div', { class: 'lightbox' },
-    h('img', { src: imageUrl(path), alt: '', onClick: (e) => e.target.closest('dialog').close('cancel') }),
-    h('button', { class: 'btn btn-soft', type: 'button', onClick: (e) => e.target.closest('dialog').close('cancel') }, t('common.close'))));
-}
+function openPhoto(path) { openPhotoViewer(imageUrl(path)); }
 
 export function reviewsSection(init) {
   let { meetup, isHost, isJoined } = init;

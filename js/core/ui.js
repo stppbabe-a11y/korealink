@@ -32,6 +32,15 @@ export function openDialog(content, { onClose } = {}) {
   return dlg;
 }
 
+// 사진 크게 보기: 화면을 꽉 채우고 사진을 원본 크기로 보여줌(큰 사진은 밀어서 보기/두 손가락으로 확대).
+// 사진을 한 번 더 누르거나 닫기 버튼·바깥·뒤로가기(Esc)를 누르면 닫힘.
+export function openPhotoViewer(src, alt = '') {
+  const close = (e) => e.target.closest('dialog').close('cancel');
+  return openDialog(h('div', { class: 'pv' },
+    h('div', { class: 'pv-scroll' }, h('img', { src, alt, decoding: 'async', onClick: close })),
+    h('button', { class: 'btn btn-soft pv-close', type: 'button', onClick: close }, t('common.close'))));
+}
+
 // "정말 삭제할까요?" 같은 확인창. 확인하면 true, 취소하면 false
 export function confirmDialog(message, { title, confirmText, cancelText, danger = false } = {}) {
   return new Promise((resolve) => {

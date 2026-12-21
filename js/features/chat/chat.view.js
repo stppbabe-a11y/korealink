@@ -2,7 +2,7 @@
 import { h, icon, clear } from '../../core/dom.js';
 import { t, formatTime, formatDate } from '../../core/i18n.js';
 import { userId, isAdmin, hasSession, isLoggedIn, isGuest } from '../../core/store.js';
-import { avatar, nameWithFlag, confirmDialog, toast, spinner, emptyState, errorBox, openDialog } from '../../core/ui.js';
+import { avatar, nameWithFlag, confirmDialog, toast, spinner, emptyState, errorBox, openDialog, openPhotoViewer } from '../../core/ui.js';
 import { refreshRoute } from '../../core/router.js';
 import { signInAsGuest } from '../auth/auth.service.js';
 import { imageUrl, validateImageFiles } from '../posts/posts.service.js';
@@ -321,8 +321,4 @@ export async function roomView({ root, params }) {
 }
 
 // 사진 크게 보기 (원본 크기 사진은 이때만 내려받음 = 데이터 절약)
-function openPhoto(path) {
-  const dlg = openDialog(h('div', { class: 'dialog-body photo-viewer' },
-    h('img', { src: imageUrl(path), alt: '' }),
-    h('button', { class: 'btn btn-ghost btn-block', type: 'button', onClick: () => dlg.close('ok') }, t('common.close'))));
-}
+function openPhoto(path) { openPhotoViewer(imageUrl(path)); }
