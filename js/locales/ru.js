@@ -521,4 +521,13 @@ export default {
   "admin.points": "Баллы",
   "admin.statusOn": "Активен",
   "admin.statusOff": "Не активен",
+  "admin.tab.comments": "Комментарии",
+  "admin.cmt.search": "Поиск комментариев",
+  "admin.cmt.total": "Всего комментариев: {n}",
+  "admin.cmt.hidden": "Скрыт",
+  "admin.cmt.hide": "Скрыть",
+  "admin.cmt.show": "Показать",
+  "admin.cmt.reply": "Ответ",
+  "admin.cmt.onPost": "Пост",
+  "admin.cmt.delConfirm": "Удалить этот комментарий?",
 };

@@ -521,4 +521,13 @@ export default {
   "admin.points": "Points",
   "admin.statusOn": "Actif",
   "admin.statusOff": "Inactif",
+  "admin.tab.comments": "Commentaires",
+  "admin.cmt.search": "Rechercher des commentaires",
+  "admin.cmt.total": "{n} commentaires au total",
+  "admin.cmt.hidden": "Masqué",
+  "admin.cmt.hide": "Masquer",
+  "admin.cmt.show": "Afficher",
+  "admin.cmt.reply": "Réponse",
+  "admin.cmt.onPost": "Publication",
+  "admin.cmt.delConfirm": "Supprimer ce commentaire ?",
 };

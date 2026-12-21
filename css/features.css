@@ -499,3 +499,6 @@ a.is-loading { opacity: .55; cursor: progress; }
 .status-pill.on .status-dot { background: #1fb457; box-shadow: 0 0 0 3px rgba(31, 180, 87, .25); }
 .status-pill.off { background: #fde8e8; color: #b42323; }
 .status-pill.off .status-dot { background: #e03a3a; }
+
+/* 관리자 댓글 탭 */
+.cmt-body { margin: 6px 0; white-space: pre-wrap; overflow-wrap: anywhere; }

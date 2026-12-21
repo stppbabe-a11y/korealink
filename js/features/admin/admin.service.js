@@ -57,3 +57,15 @@ export async function setRoomActive(id, isActive) {
   const { error } = await sb.from('chat_rooms').update({ is_active: isActive }).eq('id', id);
   if (error) throw error;
 }
+
+// 모든 글의 모든 댓글(숨김 포함, 최신순). 관리자만 호출 가능.
+export async function listComments(query = '', { offset = 0, limit = 30 } = {}) {
+  const { data, error } = await sb.rpc('admin_list_comments', { p_query: query, p_limit: limit, p_offset: offset });
+  if (error) throw error;
+  return data;
+}
+
+export async function deleteComment(id) {
+  const { error } = await sb.from('comments').delete().eq('id', id);
+  if (error) throw error;
+}

@@ -521,4 +521,13 @@ export default {
   "admin.points": "點數",
   "admin.statusOn": "活躍",
   "admin.statusOff": "不活躍",
+  "admin.tab.comments": "留言",
+  "admin.cmt.search": "搜尋留言、作者、文章標題",
+  "admin.cmt.total": "共 {n} 則留言",
+  "admin.cmt.hidden": "已隱藏",
+  "admin.cmt.hide": "隱藏",
+  "admin.cmt.show": "取消隱藏",
+  "admin.cmt.reply": "回覆",
+  "admin.cmt.onPost": "文章",
+  "admin.cmt.delConfirm": "要刪除這則留言嗎？",
 };

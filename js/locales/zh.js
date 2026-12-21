@@ -521,4 +521,13 @@ export default {
   "admin.points": "积分",
   "admin.statusOn": "活跃",
   "admin.statusOff": "不活跃",
+  "admin.tab.comments": "评论",
+  "admin.cmt.search": "搜索评论、作者、文章标题",
+  "admin.cmt.total": "共 {n} 条评论",
+  "admin.cmt.hidden": "已隐藏",
+  "admin.cmt.hide": "隐藏",
+  "admin.cmt.show": "取消隐藏",
+  "admin.cmt.reply": "回复",
+  "admin.cmt.onPost": "文章",
+  "admin.cmt.delConfirm": "要删除这条评论吗？",
 };

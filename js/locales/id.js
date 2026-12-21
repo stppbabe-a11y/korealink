@@ -521,4 +521,13 @@ export default {
   "admin.points": "Poin",
   "admin.statusOn": "Aktif",
   "admin.statusOff": "Tidak aktif",
+  "admin.tab.comments": "Komentar",
+  "admin.cmt.search": "Cari komentar",
+  "admin.cmt.total": "Total {n} komentar",
+  "admin.cmt.hidden": "Disembunyikan",
+  "admin.cmt.hide": "Sembunyikan",
+  "admin.cmt.show": "Tampilkan",
+  "admin.cmt.reply": "Balasan",
+  "admin.cmt.onPost": "Postingan",
+  "admin.cmt.delConfirm": "Hapus komentar ini?",
 };

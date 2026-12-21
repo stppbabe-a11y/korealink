@@ -110,3 +110,6 @@ select '033 관리자 회원 정렬' as item, exists (select 1 from information_
 
 -- 034 (최종 방문 보정): 아래가 true 면 적용됨
 select '034 최종 방문 보정' as item, exists (select 1 from pg_proc where proname = '_member_last_activity') as applied;
+
+-- 035 (관리자 댓글 탭): 아래가 true 면 적용됨
+select '035 관리자 댓글 탭' as item, exists (select 1 from pg_proc where proname = 'admin_list_comments') as applied;

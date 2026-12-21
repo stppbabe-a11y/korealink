@@ -521,4 +521,13 @@ export default {
   "admin.points": "Điểm",
   "admin.statusOn": "Đang hoạt động",
   "admin.statusOff": "Không hoạt động",
+  "admin.tab.comments": "Bình luận",
+  "admin.cmt.search": "Tìm bình luận",
+  "admin.cmt.total": "Tổng {n} bình luận",
+  "admin.cmt.hidden": "Đã ẩn",
+  "admin.cmt.hide": "Ẩn",
+  "admin.cmt.show": "Bỏ ẩn",
+  "admin.cmt.reply": "Trả lời",
+  "admin.cmt.onPost": "Bài viết",
+  "admin.cmt.delConfirm": "Xóa bình luận này?",
 };

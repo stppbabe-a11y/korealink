@@ -11,7 +11,7 @@ import * as admin from './admin.service.js';
 import { roomName } from '../chat/chat.service.js';
 
 export function adminView({ root }) {
-  const tabs = ['users', 'reports', 'rooms'];
+  const tabs = ['users', 'comments', 'reports', 'rooms'];
   let current = 'users';
   const body = h('div', { class: 'admin-body' });
   const tabBar = h('div', { class: 'chips', role: 'tablist' });
@@ -27,7 +27,7 @@ export function adminView({ root }) {
   }
   function show() {
     clear(body);
-    ({ reports: reportsTab, users: usersTab, rooms: roomsTab })[current](body);
+    ({ reports: reportsTab, users: usersTab, comments: commentsTab, rooms: roomsTab })[current](body);
   }
 
   root.append(
@@ -162,6 +162,69 @@ function usersTab(host) {
   sortSel.addEventListener('change', () => load());
   more.addEventListener('click', () => load(true));
   loadStats();
+  load();
+}
+
+// ------------------------------------------------------------------ 댓글 (모든 글의 모든 댓글)
+function commentsTab(host) {
+  const list = h('div', { class: 'stack' });
+  const total = h('p', { class: 'muted small' });
+  const more = h('button', { class: 'btn btn-soft', type: 'button', hidden: true }, t('admin.more'));
+  const q = h('input', { type: 'search', class: 'search-input', placeholder: t('admin.cmt.search'), maxlength: 40, 'aria-label': t('admin.cmt.search') });
+  host.append(h('div', { class: 'admin-tools' }, h('div', { class: 'search-wrap' }, icon('search', 18), q)), total, list, h('div', { class: 'admin-more' }, more));
+  let offset = 0;
+
+  async function load(append = false) {
+    if (!append) { offset = 0; list.replaceChildren(spinner()); more.hidden = true; }
+    else more.disabled = true;
+    try {
+      const rows = await admin.listComments(q.value.trim(), { offset, limit: USER_PAGE });
+      if (!append) clear(list);
+      if (!append && rows.length === 0) { total.textContent = ''; return list.append(emptyState({ title: t('post.noResults') })); }
+      if (rows.length) total.textContent = t('admin.cmt.total', { n: Number(rows[0].total) });
+      rows.forEach((c) => list.append(commentRow(c)));
+      offset += rows.length;
+      more.hidden = rows.length < USER_PAGE;
+    } catch (ex) { if (append) toast(friendlyError(ex), 'error'); else list.replaceChildren(errorBox(friendlyError(ex), () => load())); }
+    finally { more.disabled = false; }
+  }
+
+  function commentRow(c) {
+    const badge = h('span', { class: 'badge badge-warn', hidden: !c.is_hidden }, t('admin.cmt.hidden'));
+    const hideBtn = h('button', { class: 'btn btn-sm btn-soft', type: 'button' }, t(c.is_hidden ? 'admin.cmt.show' : 'admin.cmt.hide'));
+    const delBtn = h('button', { class: 'btn btn-sm btn-soft danger', type: 'button' }, t('common.delete'));
+    const row = h('div', { class: 'card user-row user-row-admin' },
+      h('div', { class: 'user-main' },
+        h('a', { href: `#/u/${encodeURIComponent(c.username || '')}` }, h('strong', null, c.display_name || c.username || '?'), h('span', { class: 'muted' }, ` @${c.username || '?'}`)),
+        c.parent_id && h('span', { class: 'badge' }, t('admin.cmt.reply')),
+        badge, h('span', { class: 'spacer' }), hideBtn, delBtn),
+      h('p', { class: 'cmt-body' }, c.body),
+      h('p', { class: 'muted small user-line' },
+        h('a', { href: `#/posts/${c.post_id}` }, `${t('admin.cmt.onPost')}: ${c.post_title || '—'}`),
+        ` · ${formatStamp(c.created_at)} (${timeAgo(c.created_at)}) · ♥ ${c.like_count ?? 0}`));
+    hideBtn.addEventListener('click', async () => {
+      const next = !c.is_hidden;
+      try {
+        await admin.setHidden('comment', c.id, next);
+        c.is_hidden = next;
+        hideBtn.textContent = t(next ? 'admin.cmt.show' : 'admin.cmt.hide');
+        badge.hidden = !next;
+        toast(t('common.saved'), 'success');
+      } catch (ex) { toast(friendlyError(ex), 'error'); }
+    });
+    delBtn.addEventListener('click', async () => {
+      if (!(await confirmDialog(t('admin.cmt.delConfirm'), { danger: true }))) return;
+      try {
+        await admin.deleteComment(c.id);
+        row.remove();
+        toast(t('common.deleted'), 'success');
+      } catch (ex) { toast(friendlyError(ex), 'error'); }
+    });
+    return row;
+  }
+
+  q.addEventListener('input', debounce(() => load(), 350));
+  more.addEventListener('click', () => load(true));
   load();
 }
 

@@ -521,4 +521,13 @@ export default {
   "admin.points": "แต้ม",
   "admin.statusOn": "กำลังใช้งาน",
   "admin.statusOff": "ไม่ใช้งาน",
+  "admin.tab.comments": "ความคิดเห็น",
+  "admin.cmt.search": "ค้นหาความคิดเห็น",
+  "admin.cmt.total": "ความคิดเห็นทั้งหมด {n} รายการ",
+  "admin.cmt.hidden": "ซ่อนอยู่",
+  "admin.cmt.hide": "ซ่อน",
+  "admin.cmt.show": "เลิกซ่อน",
+  "admin.cmt.reply": "ตอบกลับ",
+  "admin.cmt.onPost": "โพสต์",
+  "admin.cmt.delConfirm": "ลบความคิดเห็นนี้หรือไม่?",
 };

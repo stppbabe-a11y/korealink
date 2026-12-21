@@ -521,4 +521,13 @@ export default {
   "admin.points": "포인트",
   "admin.statusOn": "활동중",
   "admin.statusOff": "비활동",
+  "admin.tab.comments": "댓글",
+  "admin.cmt.search": "댓글·작성자·글 제목 검색",
+  "admin.cmt.total": "전체 댓글 {n}개",
+  "admin.cmt.hidden": "숨김",
+  "admin.cmt.hide": "숨기기",
+  "admin.cmt.show": "숨김 해제",
+  "admin.cmt.reply": "답글",
+  "admin.cmt.onPost": "글",
+  "admin.cmt.delConfirm": "이 댓글을 삭제할까요?",
 };

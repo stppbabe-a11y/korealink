@@ -521,4 +521,13 @@ export default {
   "admin.points": "ポイント",
   "admin.statusOn": "活動中",
   "admin.statusOff": "非活動",
+  "admin.tab.comments": "コメント",
+  "admin.cmt.search": "コメント・投稿者・記事タイトルで検索",
+  "admin.cmt.total": "コメント合計 {n}件",
+  "admin.cmt.hidden": "非表示",
+  "admin.cmt.hide": "非表示にする",
+  "admin.cmt.show": "非表示を解除",
+  "admin.cmt.reply": "返信",
+  "admin.cmt.onPost": "記事",
+  "admin.cmt.delConfirm": "このコメントを削除しますか？",
 };
