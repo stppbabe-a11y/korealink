@@ -162,6 +162,7 @@ function usersTab(host) {
         u.role === 'admin' && h('span', { class: 'badge' }, t('admin.roleAdmin')),
         badge, h('span', { class: 'spacer' }),
         u.role !== 'admin' && btn),
+      h('p', { class: 'muted small user-line' }, icon('mail', 13), ` ${u.email || '—'}`),
       h('p', { class: 'muted small user-line' }, seen),
       h('p', { class: 'muted small user-line' },
         `${t('admin.lastPost')}: ${u.last_post_at ? `${formatStamp(u.last_post_at)} (${timeAgo(u.last_post_at)})` : '—'} · ${t('admin.points')}: ${u.points ?? 0}`),

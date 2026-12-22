@@ -113,3 +113,6 @@ select '034 최종 방문 보정' as item, exists (select 1 from pg_proc where p
 
 -- 035 (관리자 댓글 탭): 아래가 true 면 적용됨
 select '035 관리자 댓글 탭' as item, exists (select 1 from pg_proc where proname = 'admin_list_comments') as applied;
+
+-- 036 (관리자 회원 이메일 표시): 아래가 true 면 적용됨
+select '036 관리자 회원 이메일' as item, exists (select 1 from information_schema.parameters where specific_schema = 'public' and parameter_name = 'email' and parameter_mode = 'OUT') as applied;
