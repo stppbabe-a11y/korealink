@@ -530,4 +530,5 @@ export default {
   "admin.cmt.reply": "回覆",
   "admin.cmt.onPost": "文章",
   "admin.cmt.delConfirm": "要刪除這則留言嗎？",
+  "home.translateNote": "登入後，一鍵即可將貼文、留言和聚會介紹翻譯成你的語言。",
 };

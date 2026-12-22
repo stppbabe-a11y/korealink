@@ -530,4 +530,5 @@ export default {
   "admin.cmt.reply": "Balasan",
   "admin.cmt.onPost": "Postingan",
   "admin.cmt.delConfirm": "Hapus komentar ini?",
+  "home.translateNote": "Masuk untuk menerjemahkan postingan, komentar, dan detail pertemuan ke bahasamu dengan sekali ketuk.",
 };

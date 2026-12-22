@@ -4,6 +4,8 @@
 .hh-text h1 { font-size: 2.15rem; line-height: 1.1; letter-spacing: -.02em; margin: 0 0 .5rem; color: var(--text); word-break: keep-all; max-width: 12em; }
 .hh-text h1::after { content: ''; display: block; width: 8.5rem; height: 7px; border-radius: 8px; background: linear-gradient(90deg, #cbb8f6, var(--pink)); margin-top: .55rem; }
 .hh-text p { color: var(--muted); font-size: 1.02rem; max-width: 26em; margin: .85rem 0 1.1rem; font-weight: 600; }
+.hh-text .hh-note { display: flex; align-items: flex-start; gap: .4rem; margin: .9rem 0 0; font-size: .86rem; font-weight: 600; color: var(--muted); max-width: 28em; }
+.hh-note svg { flex: none; margin-top: .15em; }
 .hh-actions { display: flex; flex-wrap: wrap; gap: .7rem; }
 .hh-actions .btn { min-height: 50px; padding-inline: 1.5rem; font-size: 1rem; }
 .hh-photo { position: relative; margin: 1rem -1rem 0; }

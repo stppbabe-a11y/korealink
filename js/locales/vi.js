@@ -530,4 +530,5 @@ export default {
   "admin.cmt.reply": "Trả lời",
   "admin.cmt.onPost": "Bài viết",
   "admin.cmt.delConfirm": "Xóa bình luận này?",
+  "home.translateNote": "Đăng nhập để dịch bài viết, bình luận và mô tả buổi gặp sang ngôn ngữ của bạn chỉ với một chạm.",
 };

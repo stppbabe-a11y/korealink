@@ -20,7 +20,8 @@ function hero() {
       h('p', null, t('home.sub')),
       h('div', { class: 'hh-actions' },
         h('a', { class: 'btn btn-primary', href: '#/explore' }, t('home.exploreKorea'), icon('arrow', 18)),
-        h('a', { class: 'btn btn-outline', href: '#/meetups?cat=sightseeing' }, icon('users', 18), t('home.findBuddies')))),
+        h('a', { class: 'btn btn-outline', href: '#/meetups?cat=sightseeing' }, icon('users', 18), t('home.findBuddies'))),
+      h('p', { class: 'hh-note' }, icon('globe', 16), t('home.translateNote'))),
     h('div', { class: 'hh-photo' }, h('img', { src: 'icons/art/v-hero.webp', alt: '', width: 1244, height: 784, fetchpriority: 'high', decoding: 'async' })));
 }
 

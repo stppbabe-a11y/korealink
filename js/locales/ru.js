@@ -530,4 +530,5 @@ export default {
   "admin.cmt.reply": "Ответ",
   "admin.cmt.onPost": "Пост",
   "admin.cmt.delConfirm": "Удалить этот комментарий?",
+  "home.translateNote": "Войдите, чтобы переводить публикации, комментарии и описания встреч на свой язык одним касанием.",
 };

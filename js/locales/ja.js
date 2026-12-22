@@ -530,4 +530,5 @@ export default {
   "admin.cmt.reply": "返信",
   "admin.cmt.onPost": "記事",
   "admin.cmt.delConfirm": "このコメントを削除しますか？",
+  "home.translateNote": "ログインすると、投稿・コメント・ミートアップの説明をワンタップで自分の言語に翻訳できます。",
 };

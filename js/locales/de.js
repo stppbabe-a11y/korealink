@@ -530,4 +530,5 @@ export default {
   "admin.cmt.reply": "Antwort",
   "admin.cmt.onPost": "Beitrag",
   "admin.cmt.delConfirm": "Diesen Kommentar löschen?",
+  "home.translateNote": "Melde dich an, um Beiträge, Kommentare und Treffen-Details mit einem Tipp in deine Sprache zu übersetzen.",
 };

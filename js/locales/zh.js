@@ -530,4 +530,5 @@ export default {
   "admin.cmt.reply": "回复",
   "admin.cmt.onPost": "文章",
   "admin.cmt.delConfirm": "要删除这条评论吗？",
+  "home.translateNote": "登录后，一键即可将帖子、评论和聚会介绍翻译成你的语言。",
 };

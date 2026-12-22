@@ -530,4 +530,5 @@ export default {
   "admin.cmt.reply": "답글",
   "admin.cmt.onPost": "글",
   "admin.cmt.delConfirm": "이 댓글을 삭제할까요?",
+  "home.translateNote": "로그인하면 글·댓글·모임 설명을 버튼 한 번으로 내 언어로 번역해 볼 수 있어요.",
 };

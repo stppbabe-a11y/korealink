@@ -530,4 +530,5 @@ export default {
   "admin.cmt.reply": "Reply",
   "admin.cmt.onPost": "Post",
   "admin.cmt.delConfirm": "Delete this comment?",
+  "home.translateNote": "Sign in to translate posts, comments and meetup details into your language with one tap.",
 };
