@@ -91,6 +91,17 @@ function reportsTab(host) {
 // ------------------------------------------------------------------ 회원
 const USER_PAGE = 30;
 
+// 목록 맨 아래의 "더 보기" 칸이 화면에 보이면 자동으로 다음 묶음을 불러옵니다. (버튼은 자동 불러오기가 안 되는 브라우저용으로 남김)
+function autoMore(btn, loadMore) {
+  if (typeof IntersectionObserver !== 'function') return () => {};
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting) && !btn.hidden && !btn.disabled) loadMore();
+  }, { rootMargin: '300px 0px' });
+  io.observe(btn);
+  // 다음 묶음을 받은 뒤에도 칸이 화면에 남아 있으면(목록이 짧을 때) 다시 확인하도록 관찰을 새로 시작
+  return () => { io.unobserve(btn); io.observe(btn); };
+}
+
 function usersTab(host) {
   const list = h('div', { class: 'stack' });
   const stats = h('div', { class: 'admin-stats' });
@@ -120,7 +131,7 @@ function usersTab(host) {
       offset += rows.length;
       more.hidden = rows.length < USER_PAGE;
     } catch (ex) { if (append) toast(friendlyError(ex), 'error'); else list.replaceChildren(errorBox(friendlyError(ex), () => load())); }
-    finally { more.disabled = false; }
+    finally { more.disabled = false; recheck(); }
   }
 
   function userRow(u) {
@@ -161,6 +172,7 @@ function usersTab(host) {
   q.addEventListener('input', debounce(() => load(), 350));
   sortSel.addEventListener('change', () => load());
   more.addEventListener('click', () => load(true));
+  const recheck = autoMore(more, () => load(true));
   loadStats();
   load();
 }
