@@ -32,7 +32,7 @@ export function postCard(post, { liked = false } = {}) {
       h('span', { class: 'muted small', title: formatStamp(post.created_at) }, `${timeAgo(post.created_at)} · ${formatStamp(post.created_at)}`),
       h('span', { class: 'spacer' }),
       post.author_id && post.author_id === userId() && h('a', { class: 'btn btn-text btn-sm card-edit', href: `#/posts/${post.id}/edit`, 'aria-label': t('common.edit') }, icon('edit', 14), t('common.edit')),
-      h('span', { class: 'stat', title: t('post.comments') }, icon('chat', 16), String(post.comment_count)),
-      h('span', { class: 'stat', title: t('post.views') }, icon('eye', 16), String(post.view_count ?? 0)),
-      likeButton({ liked, count: post.like_count, toggle: (v) => setPostLike(post.id, v) })));
+      likeButton({ liked, count: post.like_count, toggle: (v) => setPostLike(post.id, v) }),
+      h('span', { class: 'stat', title: t('post.comments') }, icon('comment', 16), String(post.comment_count)),
+      h('span', { class: 'stat view-stat', title: t('post.views') }, t('home.viewsN', { n: Number(post.view_count ?? 0).toLocaleString() }))));
 }

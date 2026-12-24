@@ -39,21 +39,33 @@ export async function postDetailView({ root, params }) {
     h('small', { class: 'muted' }, t('meet.placeTap'))));
 
   const commentCount = h('span', null, String(post.comment_count));
-  const viewCount = h('span', null, String(post.view_count ?? 0));
+  const fmtViews = (n) => t('home.viewsN', { n: Number(n ?? 0).toLocaleString() });
+  const viewCount = h('span', { class: 'stat view-stat', title: t('post.views') }, fmtViews(post.view_count));
   recordView(post.id).then(async (sent) => {            // 조회수 +1 (하루 한 번, 실패해도 무시) 후 숫자 갱신
     if (!sent) return;
     const n = await fetchViewCount(post.id).catch(() => null);
-    if (n != null) viewCount.textContent = String(n);
+    if (n != null) viewCount.textContent = fmtViews(n);
   });
-  const actions = h('div', { class: 'post-actions' },
-    h('span', { class: 'stat', title: t('post.views') }, icon('eye', 18), viewCount),
-    likeButton({ liked, count: post.like_count, size: 20, toggle: (v) => setPostLike(post.id, v) }),
-    h('span', { class: 'stat', title: t('post.comments') }, icon('chat', 18), commentCount),
-    h('span', { class: 'spacer' }),
+  async function sharePost() {
+    const url = location.href;
+    try {
+      if (navigator.share) await navigator.share({ title: post.title, url });
+      else { await navigator.clipboard.writeText(url); toast(t('meet.linkCopied'), 'success'); }
+    } catch { /* 사용자가 공유를 취소한 경우 */ }
+  }
+  const tools = [
     mine && h('a', { class: 'btn btn-soft btn-sm', href: `#/posts/${post.id}/edit` }, icon('edit', 16), t('common.edit')),
     (mine || isAdmin()) && h('button', { class: 'btn btn-soft btn-sm danger', type: 'button', onClick: remove }, icon('trash', 16), t('common.delete')),
     !mine && isLoggedIn() && h('button', { class: 'btn btn-text btn-sm', type: 'button', onClick: () => openReportDialog('post', post.id) }, icon('flag', 16), t('report.title')),
-    !mine && isLoggedIn() && post.author && blockButton(post.author));
+    !mine && isLoggedIn() && post.author && blockButton(post.author)].filter(Boolean);
+  const actions = h('div', { class: 'post-actions-wrap' },
+    h('div', { class: 'post-actions' },
+      likeButton({ liked, count: post.like_count, size: 22, toggle: (v) => setPostLike(post.id, v) }),
+      h('span', { class: 'stat', title: t('post.comments') }, icon('comment', 22), commentCount),
+      h('button', { class: 'share-btn', type: 'button', 'aria-label': t('meet.share'), title: t('meet.share'), onClick: sharePost }, icon('share', 22)),
+      h('span', { class: 'spacer' }),
+      viewCount),
+    tools.length > 0 && h('div', { class: 'post-tools' }, tools));
 
   const backHref = isTip(post.category) ? '#/tips' : '#/explore';
 

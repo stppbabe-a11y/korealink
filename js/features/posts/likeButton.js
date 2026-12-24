@@ -1,4 +1,4 @@
-// likeButton.js | 하트(좋아요) 버튼. 글과 댓글에서 함께 씁니다.
+// likeButton.js | 엄지(좋아요) 버튼. 글과 댓글에서 함께 씁니다.
 // 누르는 즉시 화면이 바뀌고(낙관적 갱신), 서버 요청이 실패하면 원래대로 되돌립니다.
 import { h, icon } from '../../core/dom.js';
 import { t } from '../../core/i18n.js';
@@ -13,7 +13,7 @@ export function likeButton({ liked, count, toggle, size = 18 }) {
   let busy = false;
 
   const num = h('span', { class: 'like-count' });
-  const btn = h('button', { class: 'like-btn', type: 'button', 'aria-label': t('post.like') }, icon('heart', size), num);
+  const btn = h('button', { class: 'like-btn', type: 'button', 'aria-label': t('post.like') }, icon('thumb', size), num);
   const paint = () => {
     btn.classList.toggle('liked', isLiked);
     btn.setAttribute('aria-pressed', String(isLiked));

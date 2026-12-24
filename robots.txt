@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /neon-breaker/
 
-Sitemap: https://korealink.stppbabe.workers.dev/sitemap.xml
+Sitemap: https://korealinkapp.com/sitemap.xml
