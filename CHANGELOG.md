@@ -83,3 +83,4 @@
 - **v088** (2026-12-22) 개인정보처리방침: 호스팅 업체 Netlify → Cloudflare 정정
 - **v089** (2026-12-22) 사이트 주소(canonical·sitemap·robots)를 korealinkapp.com 으로 변경
 - **v090** (2026-12-24) 친구 의견 반영: 엄지 좋아요, 댓글 아이콘, 공유 버튼, 조회 N 표기, 상태바 흰색(theme-color)
+- **v091** (2026-12-24) manifest: 시작 주소 정리(/#/explore), 배경색 흰색

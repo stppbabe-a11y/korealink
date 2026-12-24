@@ -3,7 +3,7 @@
   "name": "KoreaLink",
   "short_name": "KoreaLink",
   "description": "Korea travel community: meet locals and travelers, language exchange, meetups and real travel tips.",
-  "start_url": "./index.html#/explore",
+  "start_url": "/#/explore",
   "scope": "./",
   "display": "standalone",
   "display_override": [
@@ -11,7 +11,7 @@
     "window-controls-overlay"
   ],
   "orientation": "portrait-primary",
-  "background_color": "#f6f2ff",
+  "background_color": "#ffffff",
   "theme_color": "#ffffff",
   "lang": "en",
   "dir": "ltr",
