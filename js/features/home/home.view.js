@@ -2,7 +2,8 @@
 //   숫자와 모임은 전부 실제 DB 에서 가져옵니다. 데이터가 없으면 "없음" 안내를 보여 줍니다. (가짜 가입자/모임 표시 없음)
 import { h, icon } from '../../core/dom.js';
 import { t, formatDateTime, timeAgo } from '../../core/i18n.js';
-import { isLoggedIn } from '../../core/store.js';
+import { isLoggedIn, on } from '../../core/store.js';
+import { chatUnread } from '../chat/unread.js';
 import { emptyState, spinner, avatar } from '../../core/ui.js';
 import { catArt } from '../meetups/categories.js';
 import { imageUrl } from '../posts/posts.service.js';
@@ -140,9 +141,22 @@ function mapSection(data) {
     h('div', { class: 'map-card-art' }, koreaMap(data.byRegion)));
 }
 
+// 새 채팅 알림 띠: 안 읽은 새 메시지가 있을 때만 첫 화면 맨 위에 보임
+function chatNotice() {
+  const text = h('span', null);
+  const el = h('a', { class: 'home-chat-notice', href: '#/chat' }, icon('chat', 20), text, icon('arrow', 18));
+  const paint = () => {
+    el.hidden = chatUnread.total === 0;
+    text.textContent = t('chat.newCount', { n: chatUnread.total > 99 ? '99+' : chatUnread.total });
+  };
+  paint();
+  return { el, off: on('chatUnread', paint) };
+}
+
 export function homeView({ root }) {
   const lower = h('div', { class: 'home-lower' }, spinner());
-  root.append(hero(), ...shortcuts(), lower);
+  const notice = chatNotice();
+  root.append(notice.el, hero(), ...shortcuts(), lower);
   let alive = true;
   homeData().then((data) => {
     if (!alive) return;
@@ -150,5 +164,5 @@ export function homeView({ root }) {
   }).catch(() => {
     if (alive) lower.replaceChildren(...[discoverBoards(), FEATURES.mapTab && mapSection({ byRegion: {} })].filter(Boolean));
   });
-  return () => { alive = false; };
+  return () => { alive = false; notice.off(); };
 }

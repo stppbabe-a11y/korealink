@@ -542,4 +542,5 @@ export default {
   "signup.skip": "Omitir",
   "admin.source.title": "Origen del registro",
   "admin.source.skip": "Omitido",
+  "chat.newCount": "Mensajes nuevos en el chat: {n}",
 };

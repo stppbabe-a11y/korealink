@@ -542,4 +542,5 @@ export default {
   "signup.skip": "Skip",
   "admin.source.title": "Sign-up source",
   "admin.source.skip": "Skipped",
+  "chat.newCount": "New chat messages: {n}",
 };

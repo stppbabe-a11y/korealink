@@ -186,3 +186,8 @@
 .com-tile-light .com-info strong { color: var(--primary); text-shadow: none; }
 .com-tile-light .com-info span { color: var(--muted); opacity: 1; }
 @media (min-width: 640px) { .home-duo .mt-grid { grid-template-columns: 1fr; } }
+
+.home-chat-notice { display: flex; align-items: center; gap: .6rem; margin-bottom: 1rem; padding: .8rem 1rem; border-radius: 16px; background: #e11d48; color: #fff; font-weight: 700; position: relative; z-index: 1; }
+.home-chat-notice:hover { text-decoration: none; color: #fff; }
+.home-chat-notice > span { flex: 1; }
+.home-chat-notice[hidden] { display: none; }
