@@ -42,6 +42,13 @@ export async function userStats() {
   return Array.isArray(data) ? data[0] : data;
 }
 
+// 가입 경로별 인원 (SQL 038)
+export async function signupSources() {
+  const { data, error } = await sb.rpc('admin_signup_sources');
+  if (error) throw error;
+  return data;
+}
+
 export async function listAllRooms() {
   const { data, error } = await sb.from('chat_rooms').select('id,slug,name,description,is_active').order('created_at');
   if (error) throw error;

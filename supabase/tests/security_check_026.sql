@@ -13,12 +13,12 @@ begin
     insert into _r26 values (default, '내 글을 내가 열어도 조회수가 오른다', (select view_count = 1 from public.posts where id = p));
     perform set_config('request.jwt.claims', cb, true);
     perform public.record_post_view(p); perform public.record_post_view(p);
-    insert into _r26 values (default, '같은 사람이 20초 안에 연달아 열면 1번만', (select view_count = 2 from public.posts where id = p));
+    insert into _r26 values (default, '같은 사람이 연달아 열어도 매번 센다', (select view_count = 3 from public.posts where id = p));
     perform set_config('request.jwt.claims', '{"role":"anon"}', true); set local role anon;
     perform public.record_post_view(p, 'abcdef0123456789abcd'); perform public.record_post_view(p, 'abcdef0123456789abcd');
     perform public.record_post_view(p, 'bad key!'); perform public.record_post_view(p, null);
-    insert into _r26 values (default, '비회원은 기기번호로 세고(연달아 1번), 잘못된 번호는 무시', (select view_count = 3 from public.posts where id = p));
-    insert into _r26 values (default, 'TOP: 장소 공백 달라도 합쳐서 조회수 3', (select views = 3 and posts = 1 from public.top_places_by_views(7, 5) limit 1));
+    insert into _r26 values (default, '비회원도 매번 센다(기기번호가 없거나 잘못돼도)', (select view_count = 7 from public.posts where id = p));
+    insert into _r26 values (default, 'TOP: 장소 공백 달라도 합쳐서 조회수 7', (select views = 7 and posts = 1 from public.top_places_by_views(7, 5) limit 1));
     begin update public.posts set view_count = 999 where id = p; ok1 := false; exception when others then ok1 := true; end;
     insert into _r26 values (default, '조회수를 직접 고칠 수 없다', ok1);
     begin perform count(*) from public.post_views; ok1 := false; exception when others then ok1 := true; end;

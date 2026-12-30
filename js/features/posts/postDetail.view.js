@@ -41,7 +41,7 @@ export async function postDetailView({ root, params }) {
   const commentCount = h('span', null, String(post.comment_count));
   const fmtViews = (n) => t('home.viewsN', { n: Number(n ?? 0).toLocaleString() });
   const viewCount = h('span', { class: 'stat view-stat', title: t('post.views') }, fmtViews(post.view_count));
-  recordView(post.id).then(async (sent) => {            // 조회수 +1 (하루 한 번, 실패해도 무시) 후 숫자 갱신
+  recordView(post.id).then(async (sent) => {            // 조회수 +1 (열 때마다, 실패해도 무시) 후 숫자 갱신
     if (!sent) return;
     const n = await fetchViewCount(post.id).catch(() => null);
     if (n != null) viewCount.textContent = fmtViews(n);

@@ -27,6 +27,10 @@
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   color: var(--muted); font-size: .72rem; font-weight: 600; padding: .35rem .25rem; border-radius: 14px; flex: 1; min-width: 0;
 }
+.nav-link { position: relative; }
+.nav-badge { position: absolute; top: 0; left: calc(50% + .3rem); min-width: 1.15rem; padding: 0 .3rem; border-radius: 999px; background: #e11d48; color: #fff; font-size: .65rem; line-height: 1.15rem; text-align: center; }
+@media (min-width: 900px) { .top-nav .nav-badge { left: auto; right: -.2rem; } }
+.room-badge { flex: none; margin-left: auto; min-width: 1.5rem; padding: 0 .45rem; border-radius: 999px; background: #e11d48; color: #fff; font-size: .8rem; line-height: 1.5rem; text-align: center; }
 .nav-link > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nav-link:hover { text-decoration: none; color: var(--primary); }
 .nav-link.active { color: var(--primary); background: var(--primary-soft); }

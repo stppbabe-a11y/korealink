@@ -4,6 +4,8 @@ import { t, LANGS, getLang, setLang } from './core/i18n.js';
 import { state, on, isLoggedIn, isAdmin } from './core/store.js';
 import { notifState, startNotifications } from './features/notifications/notifications.service.js';
 import { avatar } from './core/ui.js';
+import { chatUnread, startChatUnread } from './features/chat/unread.js';
+import { startSignupSource } from './features/signup/signupSource.js';
 import { updateMyProfile } from './features/profile/profile.service.js';
 import { siteFooter } from './features/home/footer.js';
 
@@ -42,7 +44,8 @@ function langSelect() {
 
 export function mountShell(headerEl, navEl, footerEl) {
   const link = (it, size, active) => h('a', { class: `nav-link${active === it.key ? ' active' : ''}`, href: it.href, 'aria-current': active === it.key ? 'page' : null },
-    icon(it.icon, size), h('span', null, t(it.label)));
+    icon(it.icon, size), h('span', null, t(it.label)),
+    it.key === 'chat' && chatUnread.total > 0 && h('b', { class: 'nav-badge' }, chatUnread.total > 99 ? '99+' : String(chatUnread.total)));
 
   function paint() {
     const active = state.nav;
@@ -73,5 +76,8 @@ export function mountShell(headerEl, navEl, footerEl) {
   on('auth', paint);
   on('lang', paint);
   on('notif', paint);
+  on('chatUnread', paint);
   startNotifications();
+  startChatUnread();
+  startSignupSource();
 }

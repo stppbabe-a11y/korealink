@@ -11,6 +11,7 @@ import { openMapChooser } from '../map/mapChooser.js';
 import { friendlyError } from '../../core/errors.js';
 import { openReportDialog } from '../reports/reportDialog.js';
 import * as chat from './chat.service.js';
+import { chatUnread, refreshChatUnread, markRoomRead, setOpenRoom } from './unread.js';
 
 // ------------------------------------------------------------------ 로그인 안 한 방문자: 게스트로 입장
 function guestGate() {
@@ -35,7 +36,7 @@ export async function roomListView({ root }) {
     root.append(h('section', { class: 'hero hero-chat' }, h('h1', null, t('chat.title')), h('p', null, t('chat.subtitle'))), guestGate());
     return;
   }
-  const rooms = await chat.listRooms();
+  const [rooms] = await Promise.all([chat.listRooms(), refreshChatUnread().catch(() => {})]);
   root.append(
     h('section', { class: 'hero hero-chat' }, h('h1', null, t('chat.title')), h('p', null, t('chat.subtitle'))),
     rooms.length === 0
@@ -45,7 +46,8 @@ export async function roomListView({ root }) {
             h('span', { class: 'room-icon' }, icon('chat', 22)),
             h('span', { class: 'room-text' },
               h('strong', null, chat.roomName(r), !r.is_active && ` (${t('chat.closed')})`),
-              h('span', { class: 'muted' }, chat.roomDesc(r)))))));
+              h('span', { class: 'muted' }, chat.roomDesc(r))),
+            chatUnread.rooms[r.id] > 0 && h('b', { class: 'room-badge' }, chatUnread.rooms[r.id] > 99 ? '99+' : String(chatUnread.rooms[r.id]))))));
 }
 
 // ------------------------------------------------------------------ 채팅방
@@ -201,6 +203,7 @@ export async function roomView({ root, params }) {
     const el = messageEl(msg);
     rows.set(msg.id, { el, msg });
     list.append(el);
+    markRoomRead(room.id, msg.id);
     if (oldest === null || msg.id < oldest) oldest = msg.id;
   }
 
@@ -301,6 +304,7 @@ export async function roomView({ root, params }) {
     guestBanner,
     room.is_active ? form : h('p', { class: 'muted center pad' }, t('chat.closedNotice')));
 
+  setOpenRoom(room.id);
   await initial();
 
   const unsubscribe = chat.subscribe(room.id, {
@@ -317,7 +321,7 @@ export async function roomView({ root, params }) {
     onReconnect: catchUp,
   });
 
-  return () => { unsubscribe(); window.removeEventListener('resize', onResize); window.visualViewport?.removeEventListener('resize', onResize); document.removeEventListener('click', onDocClick); root.classList.remove('chat-mode'); };
+  return () => { setOpenRoom(null); unsubscribe(); window.removeEventListener('resize', onResize); window.visualViewport?.removeEventListener('resize', onResize); document.removeEventListener('click', onDocClick); root.classList.remove('chat-mode'); };
 }
 
 // 사진 크게 보기 (원본 크기 사진은 이때만 내려받음 = 데이터 절약)

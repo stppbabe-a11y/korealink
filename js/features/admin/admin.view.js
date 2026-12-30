@@ -105,11 +105,12 @@ function autoMore(btn, loadMore) {
 function usersTab(host) {
   const list = h('div', { class: 'stack' });
   const stats = h('div', { class: 'admin-stats' });
+  const sources = h('p', { class: 'muted small' });
   const more = h('button', { class: 'btn btn-soft', type: 'button', hidden: true }, t('admin.more'));
   const q = h('input', { type: 'search', class: 'search-input', placeholder: t('admin.searchUsers'), maxlength: 40, 'aria-label': t('admin.searchUsers') });
   const sortSel = h('select', { class: 'select-sm', 'aria-label': t('admin.sort') },
     ['recent', 'new', 'old', 'last_post', 'posts', 'likes', 'points'].map((k) => h('option', { value: k }, t(`admin.sort.${k}`))));
-  host.append(stats, h('div', { class: 'admin-tools' }, h('div', { class: 'search-wrap' }, icon('search', 18), q), sortSel), list, h('div', { class: 'admin-more' }, more));
+  host.append(stats, sources, h('div', { class: 'admin-tools' }, h('div', { class: 'search-wrap' }, icon('search', 18), q), sortSel), list, h('div', { class: 'admin-more' }, more));
   let offset = 0;
 
   async function loadStats() {
@@ -118,6 +119,14 @@ function usersTab(host) {
       const cell = (key, n) => h('div', { class: 'admin-stat' }, h('strong', null, String(n ?? 0)), h('span', null, t(`admin.stats.${key}`)));
       stats.replaceChildren(cell('total', s.total), cell('active24', s.active_24h), cell('active7', s.active_7d), cell('new7', s.new_7d), cell('banned', s.banned));
     } catch (ex) { stats.replaceChildren(errorBox(friendlyError(ex), loadStats)); }
+  }
+
+  async function loadSources() {
+    try {
+      const rows = await admin.signupSources();
+      const list_ = rows.map((r) => `${t(r.source === 'skip' ? 'admin.source.skip' : `signup.${r.source}`)} ${r.n}`).join(' · ');
+      sources.textContent = `${t('admin.source.title')}: ${list_ || '—'}`;
+    } catch (ex) { console.warn('[admin] signup sources failed', ex); }   // SQL 038 전이면 표시 안 함
   }
 
   async function load(append = false) {
@@ -175,6 +184,7 @@ function usersTab(host) {
   more.addEventListener('click', () => load(true));
   const recheck = autoMore(more, () => load(true));
   loadStats();
+  loadSources();
   load();
 }
 

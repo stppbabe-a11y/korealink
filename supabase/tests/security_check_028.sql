@@ -10,12 +10,12 @@ begin
     perform set_config('request.jwt.claims', ca, true); set local role authenticated;
     insert into public.posts (title, body, category) values ('Count me', 'x', 'sightseeing') returning id into p;
     perform public.record_post_view(p); perform public.record_post_view(p);
-    insert into _r28 values (default, '연달아 열면 1번', (select view_count = 1 from public.posts where id = p));
+    insert into _r28 values (default, '연달아 열면 2번', (select view_count = 2 from public.posts where id = p));
     reset role;
     update public.post_views set created_at = now() - interval '1 minute' where post_id = p;
     set local role authenticated;
     perform public.record_post_view(p);
-    insert into _r28 values (default, '시간이 지나 다시 열면 또 올라간다(같은 날이라도)', (select view_count = 2 from public.posts where id = p));
+    insert into _r28 values (default, '시간이 지나 다시 열면 또 올라간다(같은 날이라도)', (select view_count = 3 from public.posts where id = p));
     reset role;
     delete from auth.users where id = a;
   exception when others then

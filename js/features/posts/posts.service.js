@@ -183,7 +183,7 @@ export async function listMapPosts() {
   return data;
 }
 
-// 조회 1건 알리기: 글을 열 때마다 1번. (서버가 같은 사람의 20초 안 연속 새로고침만 1번으로 셉니다)
+// 조회 1건 알리기: 글을 열 때마다 1번. (서버가 누구든 매번 셉니다: SQL 037)
 export async function recordView(postId) {
   try {
     let anon = localStorage.getItem('kl_anon_id');
