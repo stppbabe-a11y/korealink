@@ -542,5 +542,4 @@ export default {
   "signup.skip": "Lewati",
   "admin.source.title": "Sumber pendaftaran",
   "admin.source.skip": "Dilewati",
-  "chat.newCount": "Pesan chat baru: {n}",
 };

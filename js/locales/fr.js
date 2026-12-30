@@ -542,5 +542,4 @@ export default {
   "signup.skip": "Passer",
   "admin.source.title": "Origine des inscriptions",
   "admin.source.skip": "Passé",
-  "chat.newCount": "Nouveaux messages du chat : {n}",
 };

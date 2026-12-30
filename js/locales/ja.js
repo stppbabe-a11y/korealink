@@ -542,5 +542,4 @@ export default {
   "signup.skip": "スキップ",
   "admin.source.title": "登録経路",
   "admin.source.skip": "スキップ",
-  "chat.newCount": "新着チャット {n}件",
 };

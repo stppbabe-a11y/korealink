@@ -542,5 +542,4 @@ export default {
   "signup.skip": "跳过",
   "admin.source.title": "注册来源",
   "admin.source.skip": "已跳过",
-  "chat.newCount": "新聊天消息 {n} 条",
 };

@@ -542,5 +542,4 @@ export default {
   "signup.skip": "ข้าม",
   "admin.source.title": "ช่องทางการสมัคร",
   "admin.source.skip": "ข้าม",
-  "chat.newCount": "ข้อความแชทใหม่ {n} รายการ",
 };

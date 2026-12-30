@@ -542,5 +542,4 @@ export default {
   "signup.skip": "건너뛰기",
   "admin.source.title": "가입 경로",
   "admin.source.skip": "건너뜀",
-  "chat.newCount": "새 채팅 {n}개",
 };

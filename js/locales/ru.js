@@ -542,5 +542,4 @@ export default {
   "signup.skip": "Пропустить",
   "admin.source.title": "Источники регистрации",
   "admin.source.skip": "Пропущено",
-  "chat.newCount": "Новые сообщения в чате: {n}",
 };

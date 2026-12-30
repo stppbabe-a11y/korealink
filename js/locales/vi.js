@@ -542,5 +542,4 @@ export default {
   "signup.skip": "Bỏ qua",
   "admin.source.title": "Nguồn đăng ký",
   "admin.source.skip": "Đã bỏ qua",
-  "chat.newCount": "Tin nhắn chat mới: {n}",
 };

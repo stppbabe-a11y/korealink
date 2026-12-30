@@ -542,5 +542,4 @@ export default {
   "signup.skip": "Überspringen",
   "admin.source.title": "Herkunft der Anmeldungen",
   "admin.source.skip": "Übersprungen",
-  "chat.newCount": "Neue Chat-Nachrichten: {n}",
 };
